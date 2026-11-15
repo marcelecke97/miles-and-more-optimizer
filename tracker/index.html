@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miles &amp; More Status-Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky status bar, then hero (status + progress), year chart, miles/card pair, levers, flights, settings. One column on phone, two on desktop. */
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f6f8fb;
+  --ink: #0c1626;
+  --muted: #5a6577;
+  --line: #dfe4ec;
+  --brand: #0a1f44;
+  --brand-ink: #ffffff;
+  --accent: #2552d0;
+  --accent-2: #0e9384;
+  --accent-soft: #e6edfc;
+  --base: #6b7a90;
+  --ftl: #8d99ae;
+  --sen: #b8892b;
+  --hon: #1d1d1f;
+  --good: #15803d;
+  --warn: #b45309;
+  --bad: #b91c1c;
+  --track: #e5e9f0;
+  --shadow: 0 1px 2px rgba(12,22,38,.06), 0 6px 20px rgba(12,22,38,.06);
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a111d; --surface: #121b2b; --surface-2: #172236; --ink: #e8eef7; --muted: #9aa8bc; --line: #24314a;
+    --brand: #0f2a5c; --accent: #7ea2ff; --accent-2: #3cc9b5; --accent-soft: #1a2a4d; --base: #93a3ba; --ftl: #b4c0d3; --sen: #e3b55a; --hon: #f2f2f2;
+    --good: #4ade80; --warn: #fbbf24; --bad: #f87171; --track: #1e2a40; --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a111d; --surface: #121b2b; --surface-2: #172236; --ink: #e8eef7; --muted: #9aa8bc; --line: #24314a;
+  --brand: #0f2a5c; --accent: #7ea2ff; --accent-2: #3cc9b5; --accent-soft: #1a2a4d; --base: #93a3ba; --ftl: #b4c0d3; --sen: #e3b55a; --hon: #f2f2f2;
+  --good: #4ade80; --warn: #fbbf24; --bad: #f87171; --track: #1e2a40; --shadow: none; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+html { overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); font-variant-numeric: tabular-nums; overflow-x: hidden; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h2 { font-size: 17px; font-weight: 700; }
+a { color: var(--accent); }
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--brand); color: var(--brand-ink); }
+.topbar-in { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.brandname { font: 700 15px/1.2 var(--display); letter-spacing: .01em; }
+.brandname small { display: block; font: 400 12px var(--body); opacity: .75; }
+.statusbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 11px; font: 600 12.5px var(--body); background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); color: #fff; white-space: nowrap; }
+.badge i { width: 9px; height: 9px; border-radius: 50%; background: var(--base); display: inline-block; }
+.badge.FTL i { background: #c9d2e0; } .badge.SEN i { background: #e3b55a; } .badge.HON i { background: #fff; box-shadow: 0 0 0 2px #e3b55a inset; }
+.badge.save { font-weight: 500; opacity: .85; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 16px 16px 48px; display: grid; gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); min-width: 0; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 880px) { .grid2 { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .grid2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.muted { color: var(--muted); }
+.note { font-size: 12.5px; color: var(--muted); }
+.eyebrow { font: 600 11.5px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.hello { font: 800 24px/1.15 var(--display); margin: 2px 0 6px; }
+.verdict { font-size: 15px; }
+.verdict b { font-weight: 600; }
+.path { display: flex; align-items: center; gap: 6px; margin: 14px 0 4px; flex-wrap: wrap; }
+.step { padding: 4px 10px; border-radius: 999px; font: 600 12px var(--body); border: 1px solid var(--line); color: var(--muted); background: var(--surface-2); }
+.step.now { color: #fff; background: var(--accent); border-color: var(--accent); }
+.step.goal { border-style: dashed; border-color: var(--accent); color: var(--accent); background: transparent; }
+.arrow { color: var(--muted); font-size: 12px; }
+.meter { margin-top: 18px; }
+.meter-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.meter-label { font-weight: 600; }
+.big { font: 800 26px/1 var(--display); }
+.big small { font: 500 12.5px var(--body); color: var(--muted); margin-left: 6px; }
+.bar { position: relative; height: 16px; background: var(--track); border-radius: 8px; margin: 10px 0 22px; }
+.bar .cur, .bar .fc { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 8px; }
+.bar .cur { background: var(--accent); }
+.bar.qp .cur { background: var(--accent-2); }
+.bar .fc { background: repeating-linear-gradient(135deg, var(--accent) 0 4px, transparent 4px 8px); opacity: .55; border: 1.5px dashed var(--accent); }
+.bar.qp .fc { background: repeating-linear-gradient(135deg, var(--accent-2) 0 4px, transparent 4px 8px); border-color: var(--accent-2); }
+.tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ftl); }
+.tick.sen { background: var(--sen); }
+.ticklabel { position: absolute; top: 20px; font-size: 11px; color: var(--muted); white-space: nowrap; transform: translateX(-50%); }
+.ticklabel.end { transform: translateX(-100%); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+.sw { display: inline-block; width: 14px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.sw.solid { background: var(--accent); }
+.sw.hatch { background: repeating-linear-gradient(135deg, var(--accent) 0 3px, transparent 3px 6px); border: 1px dashed var(--accent); }
+.chart { width: 100%; height: auto; display: block; margin-top: 8px; }
+.chart text { fill: var(--muted); font: 11.5px var(--body); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 10px; margin-top: 12px; }
+.kpi { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); min-width: 0; }
+.kpi .k { font-size: 12px; color: var(--muted); }
+.kpi .v { font: 700 19px/1.25 var(--display); margin-top: 2px; overflow-wrap: anywhere; }
+.kpi .s { font-size: 12px; color: var(--muted); }
+.pill { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.pill.ok { color: var(--good); border-color: var(--good); } .pill.warn { color: var(--warn); border-color: var(--warn); } .pill.bad { color: var(--bad); border-color: var(--bad); } .pill.info { color: var(--accent); border-color: var(--accent); }
+.offers { display: grid; gap: 10px; margin-top: 12px; }
+.offer { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.offer b { display: block; }
+.levers { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.lever { border-left: 4px solid var(--accent); padding: 8px 12px; background: var(--surface-2); border-radius: 0 10px 10px 0; }
+.lever.qp { border-left-color: var(--warn); } .lever.done { border-left-color: var(--good); }
+.lever b { display: block; } .lever span { color: var(--muted); font-size: 13.5px; }
+.plan { margin-top: 14px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; font-size: 14px; }
+.plan ol { margin: 6px 0 0; padding-left: 20px; }
+.flights { display: grid; gap: 10px; margin-top: 12px; }
+.fl { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.fl.planned { border-style: dashed; }
+.fl .date { font: 700 13px/1.2 var(--display); }
+.fl .date small { display: block; font: 400 11.5px var(--body); color: var(--muted); }
+.fl .route { font-weight: 600; overflow-wrap: anywhere; }
+.fl .meta { font-size: 12.5px; color: var(--muted); }
+.fl .nums { text-align: right; font-size: 12.5px; white-space: nowrap; }
+.fl .nums b { font: 700 14px var(--display); }
+.fl .acts { grid-column: 1 / -1; display: flex; gap: 2px 10px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 6px; }
+.fl .acts .link { padding: 2px 0; font-size: 13px; }
+.empty { color: var(--muted); padding: 8px 0; }
+details.panel > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+details.panel > summary::-webkit-details-marker { display: none; }
+details.panel > summary::after { content: "+"; font: 600 20px var(--display); color: var(--muted); }
+details.panel[open] > summary::after { content: "−"; }
+details.panel[open] > summary { margin-bottom: 12px; }
+form, .form { display: grid; gap: 12px; }
+.fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+label { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); font-weight: 500; min-width: 0; }
+input, select, textarea { font: 15px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; min-width: 0; }
+input[type="checkbox"] { width: auto; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.segs { display: grid; gap: 8px; }
+.preview { display: flex; flex-wrap: wrap; gap: 6px; }
+.fsteps { list-style: none; counter-reset: fs; margin: 0; padding: 0; display: grid; gap: 16px; }
+.fsteps > li { counter-increment: fs; position: relative; padding-left: 34px; }
+.fsteps > li::before { content: counter(fs); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font: 700 13px/24px var(--display); text-align: center; }
+.fs-h { font: 600 14.5px var(--display); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+label > span { display: inline-flex; align-items: center; gap: 5px; }
+.tip { position: relative; width: 17px; height: 17px; padding: 0; border-radius: 50%; border: 1px solid var(--muted); background: transparent; color: var(--muted); font: 600 11px/15px var(--body); font-style: italic; cursor: help; flex: none; }
+.tip:hover, .tip:focus-visible, .tip.open { border-color: var(--accent); color: var(--accent); }
+.tip::after { content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(calc(-50% + var(--tx, 0px))); width: max-content; max-width: min(260px, 80vw); display: none; padding: 8px 10px; border-radius: 10px; background: var(--ink); color: var(--surface); font: 400 12.5px/1.4 var(--body); font-style: normal; text-align: left; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 20; white-space: normal; }
+.tip:hover::after, .tip:focus-visible::after, .tip.open::after { opacity: 1; display: block; }
+.seg { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.seg .leg { font: 700 14px var(--display); white-space: nowrap; }
+.seg .leg small { display: block; font: 400 11px var(--body); color: var(--muted); }
+.seg select { padding: 6px 8px; font-size: 14px; }
+.seg .flag { font-size: 11px; color: var(--warn); }
+@media (max-width: 520px) { .seg { grid-template-columns: 1fr 1fr; } .seg .leg { grid-column: 1 / -1; } }
+.sum { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); }
+.sum .pill { background: var(--surface); }
+.preview .pill { font-size: 12.5px; padding: 3px 10px; }
+button { font: 600 14px var(--body); cursor: pointer; border-radius: 10px; padding: 9px 14px; border: 1px solid var(--accent); background: var(--accent); color: #fff; }
+button.sec { background: transparent; color: var(--accent); }
+button.link { background: none; border: none; color: var(--accent); padding: 4px 6px; font-weight: 500; }
+button.icon { background: none; border: 1px solid var(--line); color: var(--muted); padding: 7px 10px; }
+button.danger { background: transparent; border-color: var(--bad); color: var(--bad); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tabs { display: flex; gap: 6px; }
+.tab { flex: 1; padding: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; }
+.tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.banner { background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 12px; padding: 10px 14px; font-size: 14px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.onboard { border: 1px solid var(--accent); }
+.steps { margin: 12px 0 0; padding-left: 22px; display: grid; gap: 12px; }
+.steps li b { display: block; } .steps li span { color: var(--muted); font-size: 14px; }
+.explain { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.explain div { background: var(--surface-2); border-radius: 12px; padding: 10px 12px; font-size: 13.5px; }
+.explain b { display: block; font-family: var(--display); }
+textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
+@media (prefers-reduced-motion: no-preference) { .bar .cur, .bar .fc { transition: width .35s ease; } }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brandname">Miles &amp; More Status-Tracker<small id="topYear">Noch keine Daten</small></div>
+    <div class="statusbar">
+      <span class="badge" id="statusBadge"><i></i><span>Status unbekannt</span></span>
+      <span class="badge save" id="saveChip">Lokal</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="card onboard" id="onboarding" aria-labelledby="h-start" hidden>
+    <h2 id="h-start">So kommen deine Daten in den Tracker</h2>
+    <p class="note">Der Tracker ist leer und enthält keine Beispieldaten. Alle Zahlen, die hier später stehen, kommen aus deinem Miles &amp; More Konto oder von dir.</p>
+    <ol class="steps">
+      <li><b>Mit Claude einrichten (empfohlen)</b><span>Schreib in Claude: „Richte meinen Miles &amp; More Tracker ein“. Du wählst zwischen Screenshot-Upload und Login im Browser, bei dem Claude nur abliest. Claude fragt außerdem nach deinem Namen, deiner Kreditkarte und optional nach geplanten Flügen. Vor dem Eintragen siehst du alle Werte zur Bestätigung.</span></li>
+      <li><b>Selbst eintragen</b><span>Points, Qualifying Points und Meilen findest du in der Miles &amp; More App auf der Startseite. <button type="button" class="link" id="startManual">Profil und Kontostand selbst eingeben</button></span></li>
+      <li><b>Import aus Claude</b><span>Hat Claude dir einen Import-Text erstellt, füge ihn unter „Daten importieren oder exportieren“ ein. <button type="button" class="link" id="openImport">Import öffnen</button></span></li>
+    </ol>
+  </section>
+
+  <div id="dash" class="wrap" style="padding:0">
+    <div class="banner" id="profileBanner" hidden>
+      <span id="profileBannerText">Dein Profil ist noch unvollständig.</span>
+      <button type="button" class="sec" id="openProfile">Profil ergänzen</button>
+    </div>
+
+    <div class="grid2">
+      <section class="card" aria-labelledby="h-hero">
+        <div class="eyebrow" id="h-hero">Status-Prognose <span id="yearLabel"></span></div>
+        <div class="hello" id="hello">Hallo</div>
+        <div class="verdict" id="verdict"></div>
+        <div class="path" id="path"></div>
+        <div class="meter">
+          <div class="meter-head"><span class="meter-label">Points</span><span class="big" id="pBig">0</span></div>
+          <div class="bar" id="pBar"></div>
+        </div>
+        <div class="meter">
+          <div class="meter-head"><span class="meter-label">Qualifying Points</span><span class="big" id="qBig">0</span></div>
+          <div class="bar qp" id="qBar"></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw solid"></i>Im Konto und geflogen</span>
+          <span><i class="sw hatch"></i>Geplant (Prognose)</span>
+          <span><i class="sw" style="background:var(--ftl)"></i>Frequent Traveller</span>
+          <span><i class="sw" style="background:var(--sen)"></i>Senator</span>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="h-year">
+        <h2 id="h-year">Jahresverlauf</h2>
+        <p class="note" id="chartNote">Punkt: heute im Konto und geflogen. Gestrichelt: Prognose mit geplanten Flügen bis 31.12.</p>
+        <div id="chart"></div>
+        <div class="kpis" id="kpis"></div>
+      </section>
+    </div>
+
+    <div class="grid2 even">
+      <section class="card" aria-labelledby="h-miles">
+        <h2 id="h-miles">Meilen</h2>
+        <div class="kpis" id="milesKpis"></div>
+        <p class="note">Meilen aus geplanten Flügen: Flugpreis ohne Steuern × Faktor (4 ohne Status, 6 auf LH, LX, OS und Partnern mit Faktor 6, sonst 5). Partnertickets nach Meilenrechner.</p>
+      </section>
+      <section class="card" aria-labelledby="h-card">
+        <h2 id="h-card">Kreditkarte</h2>
+        <div id="cardBox"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="h-opt">
+      <h2 id="h-opt">Optimierung</h2>
+      <ul class="levers" id="levers"></ul>
+      <div class="plan" id="plan" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="h-fl">
+      <h2 id="h-fl">Flüge und Gutschriften</h2>
+      <p class="note">Hier steht nur, was noch nicht im Konto ist: geplante Flüge und geflogene, aber noch nicht gutgeschriebene.</p>
+      <div class="flights" id="log"></div>
+      <details class="panel" id="addPanel" style="margin-top:14px">
+        <summary><h2 style="font-size:15px">Eintrag hinzufügen</h2></summary>
+        <div class="tabs" role="tablist" style="margin-bottom:12px">
+          <button class="tab" role="tab" type="button" id="tabFlight" aria-selected="true">Flug</button>
+          <button class="tab" role="tab" type="button" id="tabGround" aria-selected="false">Ohne Flug</button>
+        </div>
+        <form id="flightForm" novalidate>
+          <ol class="fsteps">
+            <li>
+              <div class="fs-h">Wann und wohin? <button type="button" class="tip" data-tip="Eine Buchungsrichtung pro Eintrag. Hin- und Rückflug sind zwei Einträge, den Rückflug kannst du nach dem Speichern mit einem Klick anlegen.">i</button></div>
+              <div class="fields">
+                <label for="fDate"><span>Abflugdatum <button type="button" class="tip" data-tip="Datum der ersten Teilstrecke. Es bestimmt, in welchem Jahr der Flug zählt und wo er in der Prognose erscheint.">i</button></span><input type="date" id="fDate" required></label>
+                <label for="fRoute"><span>Strecke <button type="button" class="tip" data-tip="Flughafencodes mit Bindestrich, alle Umstiege mitgeschrieben, z. B. HAM-MUC-JFK. Daraus entstehen automatisch die Teilstrecken unten.">i</button></span><input id="fRoute" placeholder="HAM-MUC-JFK" autocomplete="off" autocapitalize="characters"></label>
+                <label for="fCabin"><span>Reiseklasse <button type="button" class="tip" data-tip="Gebuchte Kabine. Business und First bringen deutlich mehr Points und zusätzlich HON Circle Points.">i</button></span><select id="fCabin"><option value="Y">Economy</option><option value="W">Premium Economy</option><option value="J">Business</option><option value="F">First</option></select></label>
+                <label for="fState"><span>Status <button type="button" class="tip" data-tip="Geplant: noch nicht geflogen, erscheint gestrichelt in der Prognose. Geflogen: schon geflogen, aber noch nicht im Konto gutgeschrieben.">i</button></span><select id="fState"><option value="planned">geplant</option><option value="flown">geflogen, noch nicht gutgeschrieben</option></select></label>
+              </div>
+            </li>
+            <li>
+              <div class="fs-h">Wer fliegt welche Teilstrecke? <button type="button" class="tip" data-tip="Wichtig ist die durchführende Airline, nicht die Flugnummer. In deiner Buchung steht sie als „Durchgeführt von“. Nur Lufthansa Group und Miles &amp; More Airlines bringen Qualifying Points.">i</button></div>
+              <div class="segs" id="segs"></div>
+              <p class="note" id="segHint">Strecke oben eingeben, dann erscheinen hier die Teilstrecken.</p>
+            </li>
+            <li>
+              <div class="fs-h">Meilen und Bonus <span class="muted" style="font-weight:400">(optional)</span></div>
+              <div class="fields">
+                <label for="fTicket"><span>Ticket ausgestellt von <button type="button" class="tip" data-tip="Die Airline, bei der du gebucht hast bzw. deren Ticketnummer auf der Buchung steht (Lufthansa beginnt mit 220). Sie bestimmt den Meilenfaktor.">i</button></span><select id="fTicket"></select></label>
+                <label for="fFare"><span>Flugpreis ohne Steuern (€) <button type="button" class="tip" data-tip="Tarif plus Airline-Zuschläge, ohne Steuern und Gebühren. Steht in der Preisaufschlüsselung. Bei Hin- und Rückflug auf einem Ticket nur bei einer Richtung eintragen. Leer lassen, wenn unbekannt.">i</button></span><input type="number" id="fFare" min="0" step="1" placeholder="leer = unbekannt" inputmode="decimal"></label>
+                <label for="fCo2"><span>Bonuspaket <button type="button" class="tip" data-tip="CO₂-Paket bringt bis +80 % Points und QP, auch nachträglich kaufbar. PlanetBlu gibt es nur bei Eurowings. Pro Flug zählt nur ein Bonus.">i</button></span><select id="fCo2">
+                  <option value="0">kein Paket</option>
+                  <optgroup label="CO₂-Paket"><option value="20">CO₂ +20 %</option><option value="40">CO₂ +40 %</option><option value="60">CO₂ +60 %</option><option value="80">CO₂ +80 %</option></optgroup>
+                  <optgroup label="Eurowings PlanetBlu"><option value="5">PlanetBlu Light +5 %</option><option value="10">PlanetBlu Plus +10 %</option><option value="50">PlanetBlu Pro +50 %</option></optgroup></select></label>
+                <label for="fMilesOverride" id="overrideWrap" hidden><span>Meilen laut Meilenrechner <button type="button" class="tip" data-tip="Bei Tickets einer Partner-Airline (z. B. auf united.com gebucht) gibt es Meilen nach Distanz. Den Wert zeigt der Meilenrechner auf miles-and-more.com.">i</button></span><input type="number" id="fMilesOverride" min="0" inputmode="numeric"></label>
+              </div>
+              <div class="row-actions" style="margin-top:8px">
+                <label class="check" for="fGreen"><input type="checkbox" id="fGreen"> Green Fare gebucht <button type="button" class="tip" data-tip="Tarif mit +20 % in Europa und +10 % auf der Langstrecke. Nicht mit einem Bonuspaket kombinierbar.">i</button></label>
+                <label class="check" for="fMM"><input type="checkbox" id="fMM" checked> Ticket von Miles &amp; More Airline <button type="button" class="tip" data-tip="Angehakt: Meilen = Flugpreis ohne Steuern × Faktor. Nicht angehakt (Ticket einer Partner-Airline): Meilen nach Distanz, Wert aus dem Meilenrechner eintragen.">i</button></label>
+              </div>
+            </li>
+          </ol>
+          <div class="sum" id="flightPreview" aria-live="polite"></div>
+          <div class="row-actions"><button type="submit">Flug speichern</button><button type="button" class="sec" id="btnReturn" hidden>Rückflug anlegen</button></div>
+        </form>
+        <form id="groundForm" novalidate hidden>
+          <div class="fields">
+            <label for="gDate">Datum<input type="date" id="gDate" required></label>
+            <label for="gSource">Quelle<select id="gSource"></select></label>
+            <label for="gQty">Anzahl<input type="number" id="gQty" min="1" max="50" value="1" inputmode="numeric"></label>
+            <label for="gState">Status<select id="gState"><option value="planned">geplant</option><option value="flown">erledigt, noch nicht gutgeschrieben</option></select></label>
+          </div>
+          <div class="fields" id="customFields" hidden>
+            <label for="gP">Points<input type="number" id="gP" min="0" inputmode="numeric"></label>
+            <label for="gQ">Qualifying Points<input type="number" id="gQ" min="0" inputmode="numeric"></label>
+            <label for="gM">Prämienmeilen<input type="number" id="gM" inputmode="numeric"></label>
+            <label for="gNote">Notiz<input id="gNote" autocomplete="off"></label>
+          </div>
+          <div class="note" id="groundInfo"></div>
+          <div class="preview" id="groundPreview" aria-live="polite"></div>
+          <div class="row-actions"><button type="submit">Eintrag speichern</button></div>
+        </form>
+      </details>
+    </section>
+
+    <section class="card">
+      <details class="panel" id="profilePanel">
+        <summary><h2>Profil und Kontostand</h2></summary>
+        <div class="form">
+          <div class="fields">
+            <label for="pName">Vorname<input id="pName" autocomplete="given-name"></label>
+            <label for="pHome">Heimatflughafen<input id="pHome" placeholder="HAM" maxlength="3" autocomplete="off"></label>
+            <label for="aStatus">Aktueller Status<select id="aStatus"><option value="BASE">ohne Status</option><option value="FTL">Frequent Traveller</option><option value="SEN">Senator</option><option value="HON">HON Circle</option></select></label>
+            <label for="aValid">Status gültig bis<input type="date" id="aValid"></label>
+            <label for="aYear">Qualifikationsjahr<select id="aYear"></select></label>
+            <label for="aTarget">Ziel<select id="aTarget"><option value="FTL">Frequent Traveller</option><option value="SEN">Senator</option></select></label>
+          </div>
+          <div class="eyebrow">Im Konto gutgeschrieben (dieses Jahr)</div>
+          <div class="fields">
+            <label for="aP">Points<input type="number" id="aP" min="0" inputmode="numeric"></label>
+            <label for="aQ">Qualifying Points<input type="number" id="aQ" min="0" inputmode="numeric"></label>
+            <label for="aH">HON Circle Points<input type="number" id="aH" min="0" inputmode="numeric"></label>
+            <label for="aMiles">Meilenstand<input type="number" id="aMiles" min="0" inputmode="numeric"></label>
+          </div>
+          <div class="eyebrow">Kreditkarte</div>
+          <div class="fields">
+            <label for="cType">Miles &amp; More Kreditkarte<select id="cType">
+              <option value="">bitte wählen</option><option value="none">keine</option><option value="blue">Blue (Deutsche Bank)</option><option value="gold">Gold (Deutsche Bank)</option>
+              <option value="gold_business">Gold Business (Deutsche Bank)</option><option value="status">Statuskarte (FTL, Senator, HON)</option><option value="other">andere Karte mit Meilen</option></select></label>
+            <label for="cMiles">Kartenumsatz-Meilen (dieses und letztes Jahr)<input type="number" id="cMiles" min="0" inputmode="numeric"></label>
+            <label for="cUsed">Kartentausch dieses Jahr genutzt (Meilen)<select id="cUsed"><option value="0">noch nicht</option><option value="1">5.000</option><option value="2">10.000</option><option value="3">15.000</option><option value="4">20.000</option><option value="5">25.000</option></select></label>
+            <label for="cPlan"><span>Geplanter Kartenwechsel <button type="button" class="tip" data-tip="Mit Frequent Traveller Status gibt es die Statuskarte mit den Leistungen der Gold-Karte zu einem niedrigeren Monatspreis.">i</button></span><select id="cPlan"><option value="">keiner</option><option value="status">zur Statuskarte, sobald Status erreicht</option></select></label>
+            <label class="check" for="cNew" style="align-self:end"><input type="checkbox" id="cNew"> In den letzten 12 Monaten keine Miles &amp; More Karte der Deutschen Bank</label>
+          </div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <section class="card">
+    <details class="panel">
+      <summary><h2>Miles &amp; More kurz erklärt</h2></summary>
+      <div class="explain">
+        <div><b>Meilen</b>Prämienwährung. Damit buchst du Prämienflüge und Upgrades. Mit Status oder Miles &amp; More Kreditkarte verfallen sie nicht.</div>
+        <div><b>Points</b>Zählen für den Status. 650 für Frequent Traveller, 2.000 für Senator, jeweils im Kalenderjahr.</div>
+        <div><b>Qualifying Points</b>Der Engpass. Mindestens 325 (FTL) bzw. 1.000 (Senator) müssen von Lufthansa Group oder Miles &amp; More Airlines kommen.</div>
+        <div><b>HON Circle Points</b>Nur Business und First auf QP-Airlines. 6.000 im Jahr für HON Circle.</div>
+        <div><b>Punkte je Flug</b>Europa: 20 / 20 / 40 / 40 (Economy, Premium Economy, Business, First). Langstrecke: 60 / 80 / 200 / 400. Jedes Segment zählt.</div>
+        <div><b>Gültigkeit</b>Ein im Jahr erreichter Status gilt bis Ende Februar des übernächsten Jahres.</div>
+      </div>
+      <p class="note">Mehr auf <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html">miles-and-more.com</a>. Regeln Stand 15.11.2026.</p>
+    </details>
+  </section>
+
+  <section class="card">
+    <details class="panel" id="ioDetails">
+      <summary><h2>Daten importieren oder exportieren</h2></summary>
+      <p class="note">Import: Text von Claude einfügen und „Aus Textfeld importieren“ tippen. Export: JSON-Text, den du in Claude einfügen kannst, damit das Plugin „miles-and-more-optimizer“ damit rechnet.</p>
+      <textarea id="io" aria-label="JSON-Daten"></textarea>
+      <div class="row-actions" style="margin-top:8px">
+        <button type="button" id="btnExport">Export erzeugen und kopieren</button>
+        <button type="button" class="sec" id="btnImport">Aus Textfeld importieren</button>
+        <button type="button" class="danger" id="btnReset">Alles leeren</button>
+      </div>
+      <div class="note" id="ioMsg" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <p class="note">Bodenquellen nach <a href="https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/">meilenoptimieren</a>, Kartentausch und Punkte nach <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html">miles-and-more.com</a>, Kartenangebote nach <a href="https://reisetopia.de/kolumne/miles-more-kreditkarte-lohnt-sich/">reisetopia</a> (Stand 15.11.2026). Bonuspakete bringen auf HON Circle Points höchstens +20 %. Prognosen sind Schätzungen, das Miles &amp; More Konto ist verbindlich.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---------- Rules ----------
+  var TABLE = { cont: { Y: 20, W: 20, J: 40, F: 40 }, inter: { Y: 60, W: 80, J: 200, F: 400 } };
+  var TARGETS = { FTL: { p: 650, q: 325, name: "Frequent Traveller" }, SEN: { p: 2000, q: 1000, name: "Senator" } };
+  var STATUS_NAMES = { BASE: "Ohne Status", FTL: "Frequent Traveller", SEN: "Senator", HON: "HON Circle" };
+  var AIRLINES = [
+    ["LH", "Lufthansa", true, 6], ["LH-City", "Lufthansa City", true, 6], ["LX", "SWISS", true, 6],
+    ["OS", "Austrian", true, 6], ["SN", "Brussels Airlines", true, 6], ["EN", "Air Dolomiti", true, 6],
+    ["OU", "Croatia Airlines", true, 6], ["LO", "LOT", true, 6], ["AZ", "ITA Airways", true, 6],
+    ["4Y", "Discover", true, 5], ["EW", "Eurowings", true, 5], ["LG", "Luxair", true, 5], ["WK", "Edelweiss (LX8000-8499)", true, 5],
+    ["UA", "United", false, 6], ["AC", "Air Canada", false, 6], ["NH", "ANA", false, 6],
+    ["CA", "Air China", false, 5], ["SQ", "Singapore Airlines", false, 5], ["TK", "Turkish Airlines", false, 5], ["TP", "TAP", false, 5],
+    ["TG", "Thai Airways", false, 5], ["SA-OTHER", "Andere Star Alliance", false, 5]
+  ];
+  var AL = {}; AIRLINES.forEach(function (a) { AL[a[0]] = { name: a[1], qp: a[2], factor: a[3] }; });
+
+  var CARDS = {
+    none: { name: "Keine Miles & More Kreditkarte", fee: 0, rate: "", exchange: false },
+    blue: { name: "Miles & More Blue", fee: 66, rate: "1 Meile je 2 €", exchange: false },
+    gold: { name: "Miles & More Gold", fee: 138, rate: "1 Meile je 2 €", exchange: true },
+    gold_business: { name: "Miles & More Gold Business", fee: 138, rate: "1 Meile je 1 €", exchange: true },
+    status: { name: "Statuskarte (FTL, Senator, HON)", fee: 64.92, rate: "1 Meile je 2 €", exchange: true },
+    other: { name: "Andere Karte mit Meilen", fee: null, rate: "", exchange: false }
+  };
+  var OFFERS = [
+    { card: "gold", name: "Gold (privat)", fee: 138, miles: 20000, points: 40, extra: "4 Business-Lounge-Gutscheine", until: "2026-11-30" },
+    { card: "gold_business", name: "Gold Business", fee: 138, miles: 50000, points: 40, extra: "", until: "2026-11-30" },
+    { card: "blue", name: "Blue", fee: 66, miles: 500, points: 40, extra: "", until: "2026-12-31" }
+  ];
+
+  var GROUND = {
+    cc_conversion: { name: "Kartentausch (je 5.000 Kartenmeilen)", p: 20, q: 20, m: -5000, exchangeCap: true, info: "Paket: 5.000 Kartenumsatz-Meilen = 20 Points + 20 QP, bis 25.000 Meilen (5 Pakete) pro Kalenderjahr. Nur mit Gold-, Gold-Business- oder Statuskarte." },
+    cc_welcome: { name: "Kreditkarte: Willkommensbonus", p: 40, q: 0, m: 0, cap: 1, info: "Nur Neukunden. Meilen je nach Karte, siehe Kreditkarten-Bereich." },
+    uptrip: { name: "Uptrip Ready for Takeoff", p: 20, q: 20, m: 0, cap: 5, info: "Max. 5 Abschlüsse pro Jahr. 1. gratis, danach je 19,99 €. Sammelkarten aus Lufthansa-Group-Bordkarten." },
+    rail_y: { name: "Express Rail / AIRail Economy (Segment)", p: 20, q: 20, m: 0, railCap: true, info: "Nur mit LH-, OS- oder LX-Flugnummer im Ticket. QP-Deckel: 160 (FTL) bzw. 500 (Senator)." },
+    rail_j: { name: "Express Rail / AIRail Business (Segment)", p: 40, q: 40, h: 40, m: 0, railCap: true, info: "40 Points, QP und HON Circle Points. Nur mit LH-, OS- oder LX-Flugnummer." },
+    marriott: { name: "Marriott Bonvoy Aufenthalt", p: 40, q: 0, m: 0, pCap: 120, info: "40 Points je Aufenthalt, max. 120 pro Jahr, keine QP. Gutschrift nach mehreren Wochen." },
+    bundle_l: { name: "Bundle&Go Meilenpaket L", p: 100, q: 0, m: 0, bundle: true, info: "Keine QP. Max. 300 Points pro Jahr aus Bundle&Go." },
+    bundle_xl: { name: "Bundle&Go Meilenpaket XL", p: 150, q: 0, m: 0, bundle: true, info: "Keine QP. Max. 300 Points pro Jahr aus Bundle&Go." },
+    evoucher: { name: "eVoucher in Statuspunkte tauschen", p: 50, q: 50, h: 50, m: 0, info: "50 Points, QP und HON Circle Points je eVoucher, Gutschrift meist binnen 24 h." },
+    extra_benefit: { name: "Extra Benefit: Meilen in Points (ab 800 QP)", p: 125, q: 125, m: -20000, cap: 1, info: "Aktiver FTL und 800 QP im Jahr. Nicht für den erstmaligen FTL." },
+    custom: { name: "Eigene Gutschrift oder Aktion", p: 0, q: 0, m: 0, info: "Für Aktionen, Status Match oder Korrekturen." }
+  };
+
+  // ---------- State ----------
+  var KEY = "mm-tracker-v1";
+  function blank() {
+    return { version: 2, year: new Date().getFullYear(), status: "BASE", statusValidUntil: "", target: "FTL",
+      profile: { name: "", home: "", card: "", cardNew: false, cardExchangeUsed: 0, cardPlan: "" },
+      baseline: { p: 0, q: 0, h: 0 }, miles: 0, cardMiles: 0, entries: [], started: false, source: "" };
+  }
+  function migrate(o) {
+    var s = Object.assign(blank(), JSON.parse(JSON.stringify(o || {})));
+    s.profile = Object.assign(blank().profile, s.profile || {});
+    s.baseline = Object.assign({ p: 0, q: 0, h: 0 }, s.baseline || {});
+    s.entries = (s.entries || []).map(function (e) {
+      if (e.kind === "flight" && !Array.isArray(e.segments)) {
+        var segs = [];
+        for (var i = 0; i < (+e.cont || 0); i++) segs.push({ airline: e.airline, region: "cont" });
+        for (var j = 0; j < (+e.inter || 0); j++) segs.push({ airline: e.airline, region: "inter" });
+        e.segments = segs; e.ticketAirline = e.ticketAirline || e.airline;
+      }
+      return e;
+    });
+    delete s.isExample; delete s.updatedAt; s.version = 2;
+    return s;
+  }
+  function uid() { return Math.random().toString(36).slice(2, 10); }
+  var state = null;
+  function isEmpty(s) { return !s.started && !s.entries.length && !(s.baseline.p || s.baseline.q || s.baseline.h) && !s.miles; }
+
+  // ---------- Calculations ----------
+  function factorFor(code, status) { if (status === "BASE") return 4; return (AL[code] || { factor: 5 }).factor; }
+  function flightCalc(e, status) {
+    var co2 = (+e.co2 || 0) / 100, gOn = e.green && !co2;
+    var p = 0, q = 0, h = 0, baseP = 0, baseQ = 0;
+    (e.segments || []).forEach(function (sg) {
+      var base = TABLE[sg.region === "inter" ? "inter" : "cont"][e.cabin] || 0;
+      var g = gOn ? (sg.region === "inter" ? 0.1 : 0.2) : 0;
+      var val = Math.round(base * (1 + co2 + g));
+      var isQ = !!(AL[sg.airline] && AL[sg.airline].qp);
+      p += val; baseP += base;
+      if (isQ) { q += val; baseQ += base; }
+      if (isQ && (e.cabin === "J" || e.cabin === "F")) h += Math.round(base * (1 + Math.min(co2 / 4, 0.2) + (gOn ? g / 2 : 0)));
+    });
+    var factor = factorFor(e.ticketAirline || (e.segments[0] || {}).airline, status);
+    var m = e.mm ? Math.round((+e.fare || 0) * factor) : (e.milesOverride != null && e.milesOverride !== "" ? +e.milesOverride : 0);
+    return { p: p, q: q, h: h, m: m, factor: e.mm ? factor : null, baseP: baseP, baseQ: baseQ };
+  }
+  function groundRaw(e) {
+    var g = GROUND[e.source] || GROUND.custom, n = +e.qty || 1;
+    if (e.source === "custom") return { p: +e.p || 0, q: +e.q || 0, h: 0, m: +e.m || 0 };
+    return { p: g.p * n, q: g.q * n, h: (g.h || 0) * n, m: g.m * n };
+  }
+  function inYear(e, s) { return !e.date || e.date.slice(0, 4) === String(s.year); }
+  function evaluate(s, includePlanned) {
+    var list = s.entries.filter(function (e) { return inYear(e, s) && (includePlanned || e.state === "flown"); })
+      .slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+    var used = {}, railQ = 0, marriottP = 0, bundleP = 0, exch = +s.profile.cardExchangeUsed || 0;
+    var railCap = s.target === "SEN" ? 500 : 160;
+    var tot = { p: s.baseline.p || 0, q: s.baseline.q || 0, h: s.baseline.h || 0, m: 0 };
+    var rows = {}, timeline = [];
+    list.forEach(function (e) {
+      var r;
+      if (e.kind === "flight") r = flightCalc(e, s.status);
+      else {
+        r = groundRaw(e);
+        var g = GROUND[e.source] || GROUND.custom, n = +e.qty || 1;
+        if (g.cap || g.exchangeCap) {
+          var cap = g.exchangeCap ? 5 - exch : g.cap - (used[e.source] || 0);
+          var allowed = Math.max(0, Math.min(n, cap));
+          if (g.exchangeCap) exch += allowed; else used[e.source] = (used[e.source] || 0) + n;
+          var f = n ? allowed / n : 0;
+          r = { p: Math.round(r.p * f), q: Math.round(r.q * f), h: Math.round(r.h * f), m: Math.round(r.m * f), capped: f < 1 };
+        }
+        if (g.railCap) { var aQ = Math.min(r.q, Math.max(0, railCap - railQ)); railQ += aQ; r.capped = aQ < r.q; r.q = aQ; r.p = aQ; }
+        if (g.pCap) { var aP = Math.min(r.p, Math.max(0, g.pCap - marriottP)); marriottP += aP; r.capped = aP < r.p; r.p = aP; }
+        if (g.bundle) { var aB = Math.min(r.p, Math.max(0, 300 - bundleP)); bundleP += aB; r.capped = aB < r.p; r.p = aB; }
+        used[e.source] = used[e.source] || 0; if (!g.cap) used[e.source] += n;
+      }
+      rows[e.id] = r;
+      tot.p += r.p; tot.q += r.q; tot.h += r.h; tot.m += r.m;
+      timeline.push({ date: e.date, p: tot.p, q: tot.q, planned: e.state === "planned" });
+    });
+    return { tot: tot, rows: rows, used: used, exch: exch, railQ: railQ, marriottP: marriottP, bundleP: bundleP, timeline: timeline };
+  }
+  function reachedDate(ev, t, s) {
+    if ((s.baseline.p || 0) >= t.p && (s.baseline.q || 0) >= t.q) return "bereits";
+    for (var i = 0; i < ev.timeline.length; i++) if (ev.timeline[i].p >= t.p && ev.timeline[i].q >= t.q) return ev.timeline[i].date;
+    return null;
+  }
+
+  // ---------- Formatting ----------
+  var nf = new Intl.NumberFormat("de-DE");
+  function n(x) { return nf.format(Math.round(x || 0)); }
+  function d(iso) { if (!iso || iso.length < 10) return iso || ""; var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+  function dShort(iso) { if (!iso || iso.length < 10) return ""; var p = iso.split("-"); return p[2] + "." + p[1] + "."; }
+  function el(id) { return document.getElementById(id); }
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function today() { return new Date().toISOString().slice(0, 10); }
+
+  // ---------- Render ----------
+  function renderBar(node, cur, fc, tFtl, tSen, target) {
+    var max = target === "SEN" ? Math.max(tSen * 1.05, fc * 1.05) : Math.max(tFtl * 1.35, fc * 1.05);
+    function pct(v) { return Math.min(100, v / max * 100); }
+    var h = '<div class="fc" style="width:' + pct(fc) + '%"></div><div class="cur" style="width:' + pct(cur) + '%"></div>';
+    [[tFtl, "FTL", ""], [tSen, "SEN", "sen"]].forEach(function (t) {
+      if (t[0] > max) return;
+      var x = pct(t[0]);
+      h += '<div class="tick ' + t[2] + '" style="left:' + x + '%"></div><div class="ticklabel' + (x > 85 ? " end" : "") + '" style="left:' + x + '%">' + t[1] + " " + n(t[0]) + "</div>";
+    });
+    node.innerHTML = h;
+    node.setAttribute("role", "img");
+    node.setAttribute("aria-label", "Jetzt " + n(cur) + ", Prognose " + n(fc));
+  }
+
+  function renderChart(s, cur, fc) {
+    var W = Math.max(300, Math.min(640, el("chart").clientWidth || 560)), H = W < 420 ? 230 : 220, L = 40, R = 10, T = 14, B = 26;
+    var y0 = new Date(s.year + "-01-01T00:00:00"), y1 = new Date(s.year + "-12-31T00:00:00");
+    var t = TARGETS[s.target];
+    var maxV = Math.max(t.p * 1.1, fc.tot.p * 1.08, 100);
+    function X(date) { var dt = new Date(date + "T00:00:00"); var f = (dt - y0) / (y1 - y0); return L + Math.max(0, Math.min(1, f)) * (W - L - R); }
+    function Y(v) { return T + (1 - v / maxV) * (H - T - B); }
+    var nowIso = String(s.year) === today().slice(0, 4) ? today() : (s.year < +today().slice(0, 4) ? s.year + "-12-31" : s.year + "-01-01");
+    var g = "";
+    [0, 0.25, 0.5, 0.75, 1].forEach(function (f) { var v = Math.round(maxV * f / 50) * 50; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(--line)"/><text x="' + (L - 6) + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + n(v) + "</text>"; });
+    ["01", "03", "05", "07", "09", "11"].forEach(function (m) { var x = X(s.year + "-" + m + "-01"); g += '<text x="' + x + '" y="' + (H - 8) + '" text-anchor="middle">' + ["Jan", "", "Mär", "", "Mai", "", "Jul", "", "Sep", "", "Nov"][+m - 1] + "</text>"; });
+    [[t.p, "Ziel Points " + n(t.p), "var(--accent)"], [t.q, "Ziel QP " + n(t.q), "var(--accent-2)"]].forEach(function (th) {
+      g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + Y(th[0]) + '" y2="' + Y(th[0]) + '" stroke="' + th[2] + '" stroke-dasharray="2 4" opacity=".7"/><text x="' + (W - R) + '" y="' + (Y(th[0]) - 4) + '" text-anchor="end">' + th[1] + "</text>";
+    });
+    var xn = X(nowIso);
+    g += '<line x1="' + xn + '" x2="' + xn + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-dasharray="1 3"/><text x="' + xn + '" y="' + (T + 10) + '" text-anchor="' + (xn > W - 70 ? "end" : "start") + '" dx="' + (xn > W - 70 ? -4 : 4) + '">heute</text>';
+    function series(key, color) {
+      var start = key === "p" ? cur.tot.p : cur.tot.q;
+      var solid = "";
+      var pts = [[xn, Y(start)]], v = start;
+      var planned = s.entries.filter(function (e) { return inYear(e, s) && e.state === "planned"; }).sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+      planned.forEach(function (e) { var r = fc.rows[e.id]; if (!r) return; var x = Math.max(xn, X(e.date || nowIso)); pts.push([x, Y(v)]); v += key === "p" ? r.p : r.q; pts.push([x, Y(v)]); });
+      pts.push([W - R, Y(v)]);
+      var path = pts.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join(" ");
+      return solid + '<path d="' + path + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-dasharray="6 5"/>' +
+        '<circle cx="' + xn + '" cy="' + Y(start) + '" r="5" fill="' + color + '"/>' +
+        '<circle cx="' + (W - R) + '" cy="' + Y(v) + '" r="4" fill="var(--surface)" stroke="' + color + '" stroke-width="2"/>';
+    }
+    g += series("p", "var(--accent)") + series("q", "var(--accent-2)");
+    el("chart").innerHTML = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Points und QP: heute ' + n(cur.tot.p) + " und " + n(cur.tot.q) + ", Prognose 31.12. " + n(fc.tot.p) + " und " + n(fc.tot.q) + '">' + g + "</svg>" +
+      '<div class="legend" style="margin-top:6px"><span><i class="sw" style="background:var(--accent)"></i>Points</span><span><i class="sw" style="background:var(--accent-2)"></i>Qualifying Points</span><span>● heute · ○ Prognose 31.12.</span></div>';
+  }
+
+  function render() {
+    var s = state, empty = isEmpty(s);
+    el("onboarding").hidden = !empty; el("dash").hidden = empty;
+    var b = el("statusBadge");
+    b.className = "badge " + s.status;
+    b.querySelector("span").textContent = empty ? "Status unbekannt" : STATUS_NAMES[s.status] + (s.statusValidUntil ? " · bis " + d(s.statusValidUntil) : "");
+    el("topYear").textContent = empty ? "Noch keine Daten" : (s.profile.name ? s.profile.name + " · " : "") + "Qualifikationsjahr " + s.year;
+    syncProfile();
+    if (empty) return;
+
+    var t = TARGETS[s.target], cur = evaluate(s, false), fc = evaluate(s, true);
+    var gapP = Math.max(0, t.p - fc.tot.p), gapQ = Math.max(0, t.q - fc.tot.q), ok = !gapP && !gapQ;
+    var rd = reachedDate(fc, t, s);
+    el("yearLabel").textContent = s.year;
+    el("hello").textContent = s.profile.name ? "Hallo " + s.profile.name : "Dein Status " + s.year;
+    var v;
+    if (ok && rd === "bereits") v = "<b>" + t.name + " ist erreicht.</b> Der Status gilt bis 28.02." + (s.year + 2) + ".";
+    else if (ok) v = "<b>" + t.name + " wird am " + d(rd) + " erreicht</b>, wenn alle geplanten Flüge stattfinden. Gültig bis 28.02." + (s.year + 2) + ".";
+    else v = "<b>Es fehlen " + n(gapP) + " Points und " + n(gapQ) + " QP</b> bis " + t.name + ". Vorschläge unten.";
+    el("verdict").innerHTML = v;
+    var order = ["BASE", "FTL", "SEN", "HON"], ci = order.indexOf(s.status);
+    el("path").innerHTML = order.slice(0, 3).map(function (k, i) {
+      var cls = i === ci ? "now" : (k === s.target ? "goal" : "");
+      return '<span class="step ' + cls + '">' + STATUS_NAMES[k] + (i === ci ? " · aktuell" : (k === s.target ? " · Ziel" : "")) + "</span>";
+    }).join('<span class="arrow">→</span>');
+    renderBar(el("pBar"), cur.tot.p, fc.tot.p, 650, 2000, s.target);
+    renderBar(el("qBar"), cur.tot.q, fc.tot.q, 325, 1000, s.target);
+    el("pBig").innerHTML = n(fc.tot.p) + "<small>Prognose · jetzt " + n(cur.tot.p) + "</small>";
+    el("qBig").innerHTML = n(fc.tot.q) + "<small>Prognose · jetzt " + n(cur.tot.q) + "</small>";
+    renderChart(s, cur, fc);
+    el("kpis").innerHTML = [
+      ["Lücke Points", gapP ? n(gapP) : "keine", t.name],
+      ["Lücke QP", gapQ ? n(gapQ) : "keine", t.name],
+      ["HON Circle Points", n(fc.tot.h), "von 6.000"]
+    ].map(kpi).join("");
+    var cardKnown = s.profile.card;
+    el("milesKpis").innerHTML = [
+      ["Meilenstand", n(s.miles), "laut Konto"],
+      ["Aus Einträgen", (fc.tot.m >= 0 ? "+" : "") + n(fc.tot.m), "geplant und geflogen"],
+      ["Prognose", n((s.miles || 0) + fc.tot.m), "nach allen Einträgen"]
+    ].map(kpi).join("");
+    renderCard(s, fc);
+    var missing = [];
+    if (!s.profile.name) missing.push("Name");
+    if (!cardKnown) missing.push("Kreditkarte");
+    if (s.status !== "BASE" && !s.statusValidUntil) missing.push("Status gültig bis");
+    el("profileBanner").hidden = !missing.length;
+    el("profileBannerText").textContent = "Profil unvollständig: " + missing.join(", ") + " fehlt.";
+    renderLevers(s, fc, gapP, gapQ);
+    renderLog(s, fc);
+  }
+  function kpi(k) { return '<div class="kpi"><div class="k">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div><div class="s">' + esc(k[2] || "") + "</div></div>"; }
+
+  function renderCard(s, fc) {
+    var c = s.profile.card, box = el("cardBox");
+    if (!c) { box.innerHTML = '<p class="muted">Noch nicht angegeben. Davon hängen Kartentausch und Willkommensbonus ab.</p><button type="button" class="sec" data-open-profile>Kreditkarte angeben</button>'; return; }
+    var info = CARDS[c], h = '<div class="kpis">';
+    h += kpi(["Karte", info.name.replace("Miles & More ", ""), info.fee != null ? (info.fee ? n(info.fee) + " € pro Jahr" : "keine Gebühr") : "Gebühr laut Vertrag"]);
+    var planNote = "";
+    if (s.profile.cardPlan === "status" && (c === "gold" || c === "gold_business")) {
+      var ev2 = evaluate(s, true), rd2 = reachedDate(ev2, TARGETS.FTL, s);
+      var when = s.status !== "BASE" ? "jetzt möglich, du hast den Status" : (rd2 === "bereits" ? "jetzt möglich" : (rd2 ? "voraussichtlich ab " + d(rd2) + ", wenn der Status im Konto steht" : "sobald du den Frequent Traveller Status hast"));
+      planNote = '<div class="offer" style="margin-top:12px"><b>Geplant: Wechsel zur Frequent Traveller Karte</b><span class="note">5,41 € statt 11,50 € pro Monat, rund 73 € pro Jahr gespart. Leistungen wie Gold, Kartentausch bleibt möglich. Wechsel ' + esc(when) + ". Ein Statuswechsel gilt nicht als Produktwechsel für die Rückforderung des Willkommensbonus.</span></div>";
+    }
+    if (c !== "none") {
+      var used = +s.profile.cardExchangeUsed || 0, left = info.exchange ? 5 - used : 0;
+      var possible = info.exchange ? Math.min(left, Math.floor((s.cardMiles || 0) / 5000)) : 0;
+      h += kpi(["Kartenumsatz-Meilen", n(s.cardMiles), info.rate || ""]);
+      h += kpi(["Kartentausch", info.exchange ? (!left ? "genutzt" : (possible ? "+" + n(possible * 20) + " P/QP" : "noch nicht möglich")) : "nicht möglich", info.exchange ? (left && !possible ? n(s.cardMiles || 0) + " von 5.000 Kartenmeilen für das erste Paket" : "noch " + n(left * 5000) + " Meilen tauschbar") : "nur Gold, Gold Business, Statuskarte"]);
+    }
+    h += "</div>";
+    var canWelcome = c === "none" || s.profile.cardNew;
+    if (canWelcome) {
+      var t = today();
+      h += '<div class="offers"><div class="eyebrow">Willkommensbonus für Neukunden</div>';
+      OFFERS.forEach(function (o) {
+        var active = t <= o.until;
+        var net = o.miles * 0.01 - o.fee;
+        h += '<div class="offer"><b>' + esc(o.name) + ": " + n(o.miles) + " Meilen + " + o.points + " Points" + (o.extra ? " + " + esc(o.extra) : "") + "</b>" +
+          '<span class="note">' + n(o.fee) + " € Jahresgebühr (" + (o.fee / 12).toFixed(2).replace(".", ",") + " € pro Monat). " + (active ? "Antrag bis " + d(o.until) + "." : "Aktion abgelaufen, aktuelles Angebot prüfen.") +
+          " Bei 1 Cent je Meile im ersten Jahr " + (net >= 0 ? "+" : "") + n(net) + " € netto.</span> " +
+          '<span class="pill ' + (active ? "ok" : "warn") + '">' + (active ? "verfügbar" : "abgelaufen") + "</span></div>";
+      });
+      h += '<p class="note">Neukunde ist, wer in den letzten 12 Monaten keine Miles &amp; More Karte der Deutschen Bank hatte. Stand 15.11.2026.</p></div>';
+    } else {
+      h += '<p class="note">Willkommensbonus: nicht möglich, er gilt nur für Neukunden ohne Miles &amp; More Karte der Deutschen Bank in den letzten 12 Monaten.</p>';
+    }
+    box.innerHTML = h + planNote;
+  }
+
+  function renderLevers(s, fc, gapP, gapQ) {
+    var L = [], plan = [], t = TARGETS[s.target];
+    if (!gapP && !gapQ) {
+      var rdx = reachedDate(fc, t, s);
+      if (rdx && rdx !== "bereits" && rdx >= s.year + "-12-01") {
+        var firstPlanned = s.entries.filter(function (e) { return e.kind === "flight" && inYear(e, s) && e.date < rdx && !(+e.co2) && !e.green; }).sort(function (a, b) { return flightCalc(b, s.status).baseP - flightCalc(a, s.status).baseP; })[0];
+        if (firstPlanned) { var bp = flightCalc(firstPlanned, s.status).baseP; }
+        L.push({ c: "qp", b: "Knapp: Status erst am " + d(rdx) + " erreicht", s: "Gutschriften, besonders für Partner-Airlines, können Tage bis Wochen dauern. Ein CO₂-Paket auf einen früheren Flug" + (firstPlanned ? " (z. B. " + firstPlanned.route + " am " + d(firstPlanned.date) + ")" : "") + " bringt bis +" + n(firstPlanned ? Math.round(bp * 0.8) : 0) + " Points, zieht den Termin nach vorn und schafft Puffer." });
+      }
+      L.push({ c: "done", b: t.name + " ist mit der Planung erreicht.", s: "Puffer: " + n(fc.tot.p - t.p) + " Points, " + n(fc.tot.q - t.q) + " QP. Geplante Flüge nicht knapp ans Jahresende legen." });
+      if (s.target === "FTL") L.push({ c: "", b: "Senator: es fehlen " + n(Math.max(0, 2000 - fc.tot.p)) + " Points und " + n(Math.max(0, 1000 - fc.tot.q)) + " QP.", s: "Eine Langstrecke Business hin und zurück ab Deutschland mit Zubringer bringt 480 Points und QP, mit CO₂-Paket +80 % 864." });
+      if (fc.tot.q >= 700) L.push({ c: "", b: "Ab 700 QP: Extra Benefit eVoucher.", s: "Für ein Upgrade nutzen oder in 50 Points, QP und HCP tauschen." });
+    }
+    var yearFlights = s.entries.filter(function (e) { return e.kind === "flight" && inYear(e, s); });
+    var co2PotP = 0, co2PotQ = 0, greenPot = 0;
+    yearFlights.forEach(function (e) {
+      var r = flightCalc(e, s.status), c0 = +e.co2 || 0;
+      if (c0 < 80) {
+        var gExtra = e.green && !c0 ? (r.baseP ? (r.p - r.baseP) / r.baseP : 0) : 0;
+        var extra = 0.8 - c0 / 100 - gExtra;
+        if (extra > 0) { co2PotP += Math.round(r.baseP * extra); co2PotQ += Math.round(r.baseQ * extra); }
+      }
+      if (e.state === "planned" && !e.green && !c0) greenPot += Math.round(e.segments.reduce(function (a, sg) { return a + (AL[sg.airline] && AL[sg.airline].qp ? TABLE[sg.region][e.cabin] * (sg.region === "inter" ? 0.1 : 0.2) : 0); }, 0));
+    });
+    var card = CARDS[s.profile.card] || { exchange: false };
+    var exLeft = card.exchange ? Math.max(0, 5 - fc.exch) : 0;
+    var exPossible = Math.min(exLeft, Math.floor((s.cardMiles || 0) / 5000));
+    var upUsed = fc.used.uptrip || 0, railLeft = Math.max(0, (s.target === "SEN" ? 500 : 160) - fc.railQ);
+    var marLeft = Math.max(0, 120 - fc.marriottP), bunLeft = Math.max(0, 300 - fc.bundleP);
+    var needQ = gapQ, needP = gapP;
+    function take(qa, pa) { needQ = Math.max(0, needQ - qa); needP = Math.max(0, needP - pa); }
+    function seg(k) { return k === 1 ? "Segment" : "Segmente"; }
+    if (gapP || gapQ) {
+      if (co2PotP > 0) L.push({ c: "qp", b: "CO₂-Pakete: bis +" + n(co2PotP) + " Points und +" + n(co2PotQ) + " QP", s: "Bis +80 % je Flug, kein Jahresdeckel, teils unter 0,50 € je Punkt. Auch nachträglich für geflogene Flüge dieses Jahres. Nicht mit Green Fare kombinierbar." });
+      if (greenPot > 0 && co2PotQ === 0) L.push({ c: "qp", b: "Green Fare: bis +" + n(greenPot) + " QP und Points", s: "+20 % Europa, +10 % Langstrecke. Nur bei Buchung." });
+      if (card.exchange && exLeft) L.push({ c: "qp", b: "Kartentausch: bis +" + n(exLeft * 20) + " Points und QP", s: "Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP. Mit deinen Kartenmeilen möglich: " + exPossible + " Paket" + (exPossible === 1 ? "" : "e") + "." });
+      if (!s.profile.card || s.profile.card === "none") L.push({ c: "qp", b: "Mit Gold-Karte: Kartentausch bis +100 Points und QP", s: "Setzt Kartenumsatz voraus. Kosten und Willkommensbonus siehe Kreditkarte." });
+      if (upUsed < 5) L.push({ c: "qp", b: "Uptrip: +" + n((5 - upUsed) * 20) + " Points und QP", s: (5 - upUsed) + " Abschlüsse frei, ab dem zweiten je 19,99 € (ca. 0,80 € je Punkt)." });
+      if (railLeft > 0 && gapQ) L.push({ c: "qp", b: "Express Rail: bis +" + n(railLeft) + " QP und Points", s: "20 je Economy-Segment, nur mit LH-, OS- oder LX-Flugnummer im Ticket." });
+      if (gapQ) { var e1 = Math.ceil(gapQ / 20), e2 = Math.ceil(gapQ / 36); L.push({ c: "qp", b: "Zusätzliche Flüge auf QP-Airlines", s: n(e1) + " Europa-" + seg(e1) + " Economy, mit CO₂-Paket nur " + n(e2) + ". Alternativ " + n(Math.ceil(gapQ / 40)) + " in Business oder " + n(Math.ceil(gapQ / 60)) + " auf der Langstrecke." }); }
+      if (gapP > gapQ) {
+        if (marLeft) L.push({ c: "", b: "Marriott Bonvoy: +" + n(marLeft) + " Points (ohne QP)", s: "40 je Aufenthalt, max. 120 pro Jahr. Gutschrift dauert Wochen." });
+        if (bunLeft) L.push({ c: "", b: "Bundle&Go: bis +" + n(bunLeft) + " Points", s: "Nur mit konkretem Meilenziel sinnvoll. Keine QP." });
+        L.push({ c: "", b: "Star Alliance Partnerflüge zählen für Points", s: "Keine QP. Reine Points-Lücke: " + n(gapP - gapQ) + "." });
+      }
+      var uP = Math.min(co2PotP, Math.max(needP, co2PotP ? Math.ceil(needQ * co2PotP / Math.max(co2PotQ, 1)) : 0));
+      var uQ = co2PotP ? Math.min(co2PotQ, Math.round(uP * co2PotQ / co2PotP)) : 0;
+      if (uP || uQ) { plan.push("CO₂-Pakete auf deine Flüge: +" + n(uP) + " Points und +" + n(uQ) + " QP"); take(uQ, uP); }
+      if (!co2PotQ && greenPot) { var u = Math.min(greenPot, Math.max(needQ, needP)); if (u) { plan.push("Green Fare bei offenen Buchungen: +" + n(u)); take(u, u); } }
+      if ((needQ || needP) && exPossible) { var k0 = Math.min(exPossible, Math.ceil(Math.max(needQ, needP) / 20)); plan.push("Kartentausch: " + n(k0 * 5000) + " Meilen = +" + n(k0 * 20) + " Points und QP"); take(k0 * 20, k0 * 20); }
+      if (needQ && upUsed < 5) { var k = Math.min(5 - upUsed, Math.ceil(needQ / 20)); plan.push("Uptrip: " + k + " Abschluss" + (k > 1 ? "e" : "") + " = +" + n(k * 20)); take(k * 20, k * 20); upUsed += k; }
+      if (needQ) { var sq = Math.ceil(needQ / 36); plan.push(sq + " Europa-" + seg(sq) + " auf LH/LX/OS/LO mit CO₂-Paket = +" + n(sq * 36)); take(sq * 36, sq * 36); }
+      if (needP && marLeft) { var mk = Math.min(marLeft, Math.ceil(needP / 40) * 40); plan.push("Marriott: " + (mk / 40) + " Aufenthalt" + (mk > 40 ? "e" : "") + " = +" + n(mk) + " Points"); take(0, mk); }
+      if (needP) { var ps = Math.ceil(needP / 20); plan.push(ps + " Europa-" + seg(ps) + " (auch Star Alliance) = +" + n(ps * 20) + " Points"); take(0, ps * 20); }
+    }
+    el("levers").innerHTML = L.map(function (x) { return '<li class="lever ' + x.c + '"><b>' + esc(x.b) + "</b><span>" + esc(x.s) + "</span></li>"; }).join("");
+    var pl = el("plan");
+    if (plan.length) { pl.hidden = false; pl.innerHTML = "<b>Günstigster Weg zum Ziel</b><ol>" + plan.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ol>"; } else pl.hidden = true;
+  }
+
+  function renderLog(s, fc) {
+    var list = s.entries.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+    if (!list.length) { el("log").innerHTML = '<p class="empty">Keine offenen Einträge. Geplante Flüge kannst du unten hinzufügen, dann erscheinen sie gestrichelt in der Prognose.</p>'; return; }
+    el("log").innerHTML = list.map(function (e) {
+      var r = fc.rows[e.id] || { p: 0, q: 0, m: 0 }, other = !inYear(e, s), title, meta;
+      if (e.kind === "flight") {
+        var names = []; (e.segments || []).forEach(function (sg) { var nm = (AL[sg.airline] || { name: sg.airline }).name; if (names.indexOf(nm) < 0) names.push(nm); });
+        title = e.route || "Flug";
+        meta = { Y: "Economy", W: "Premium Economy", J: "Business", F: "First" }[e.cabin] + " · " + (e.segments || []).length + " " + ((e.segments || []).length === 1 ? "Segment" : "Segmente") + " · " + names.join(", ") +
+          (e.co2 ? " · Bonus +" + e.co2 + " %" : "") + (e.green ? " · Green Fare" : "") + (e.mm ? (e.fare ? " · " + n(e.fare) + " € × " + r.factor : " · Preis fehlt") : " · Partnerticket");
+      } else {
+        var g = GROUND[e.source] || GROUND.custom;
+        title = g.name; meta = (e.qty || 1) + "×" + (r.capped ? " · Jahresdeckel greift" : "") + (e.note ? " · " + e.note : "");
+      }
+      return '<div class="fl ' + e.state + '"><div class="date">' + esc(dShort(e.date)) + "<small>" + (other ? "anderes Jahr" : (e.state === "flown" ? "geflogen" : "geplant")) + "</small></div>" +
+        '<div><div class="route">' + esc(title) + '</div><div class="meta">' + esc(meta) + "</div></div>" +
+        '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + " Meilen</div>" +
+        '<div class="acts"><button class="link" type="button" data-act="toggle" data-id="' + e.id + '">' + (e.state === "flown" ? "geplant" : "geflogen") + "</button>" +
+        '<button class="link" type="button" data-act="credit" data-id="' + e.id + '" title="Werte in den Kontostand übernehmen und Eintrag entfernen">gutgeschrieben</button>' +
+        '<button class="link" type="button" data-act="del" data-id="' + e.id + '">löschen</button></div></div>';
+    }).join("");
+  }
+
+  // ---------- Forms ----------
+  function alOptions(sel) {
+    function opt(a) { return '<option value="' + a[0] + '"' + (a[0] === sel ? " selected" : "") + ">" + esc(a[1]) + "</option>"; }
+    return '<optgroup label="Points + QP">' + AIRLINES.filter(function (a) { return a[2]; }).map(opt).join("") + '</optgroup><optgroup label="Nur Points">' + AIRLINES.filter(function (a) { return !a[2]; }).map(opt).join("") + "</optgroup>";
+  }
+  var REG = {};
+  [["EU","HAM MUC FRA BER DUS CGN STR HAJ NUE LEJ DRS BRE FMO PAD FDH SCN ZRH GVA BSL VIE SZG INN GRZ LNZ AMS RTM EIN BRU LUX CDG ORY NCE LYS MRS TLS BOD NTE LHR LGW LCY STN MAN BHX EDI GLA DUB CPH BLL AAL ARN GOT OSL BGO SVG TRD HEL KEF RIX VNO TLL WAW KRK GDN WRO KTW POZ PRG BUD OTP CLJ SOF VAR ZAG SPU DBV BEG LJU SKP TIA ATH SKG HER RHO CFU MAD BCN AGP PMI ALC VLC SVQ BIO IBZ TFS TFN LPA ACE FUE LIS OPO FAO FNC FCO MXP LIN BGY VCE BLQ NAP FLR PSA CTA PMO BRI CAG OLB TRN GOA VRN MLA LCA PFO IST SAW AYT ESB ADB DLM BJV KBP ODS KIV"],
+   ["AS","PEK PKX PVG SHA XMN CAN SZX CTU TFU CKG XIY HGH NKG WUH TSN KMG HKG MFM TPE KHH NRT HND KIX NGO FUK CTS ICN GMP PUS SIN BKK DMK HKT KUL PEN CGK DPS MNL CEB HAN SGN DAD PNH REP RGN DEL BOM BLR MAA HYD CCU COK AMD CMB MLE KTM DAC ALA NQZ TAS"],
+   ["NA","JFK EWR LGA BOS ORD IAD DCA BWI PHL CLT ATL MIA FLL MCO TPA DFW IAH AUS DEN PHX LAS LAX SFO SJC SAN SEA PDX MSP DTW SLC HNL YYZ YUL YVR YYC YOW YHZ"],
+   ["ME","DXB DWC AUH DOH BAH KWI MCT RUH JED DMM TLV AMM BEY"],
+   ["AF","CAI HRG SSH RAK CMN TUN ALG JNB CPT DUR NBO ADD LOS ABV ACC DKR DAR ZNZ MRU SEZ WDH LAD"],
+   ["SA","MEX CUN PTY SJO BOG MDE UIO LIM GRU GIG EZE SCL MVD CCS HAV PUJ SDQ"],
+   ["OC","SYD MEL BNE PER ADL AKL CHC"]].forEach(function (r) { r[1].split(" ").forEach(function (c) { REG[c] = r[0]; }); });
+  function regionOf(a, b) { var ra = REG[a], rb = REG[b]; if (!ra || !rb) return { region: "cont", sure: false }; return { region: ra === rb ? "cont" : "inter", sure: true }; }
+  function parseRoute(t) { return (t || "").toUpperCase().split(/[^A-Z]+/).filter(function (x) { return x.length === 3; }); }
+  function buildSegs(keep) {
+    var codes = parseRoute(el("fRoute").value), box = el("segs");
+    var old = keep || Array.prototype.map.call(box.children, function (r) { return { from: r.dataset.from, to: r.dataset.to, airline: r.querySelector(".sAir").value, region: r.querySelector(".sReg").value }; });
+    box.innerHTML = "";
+    var legs = [];
+    if (codes.length >= 2) for (var i = 0; i < codes.length - 1; i++) legs.push([codes[i], codes[i + 1]]);
+    else legs.push(["", ""]);
+    legs.forEach(function (lg, i) {
+      var prev = old.filter(function (o) { return o.from === lg[0] && o.to === lg[1]; })[0] || (keep ? keep[i] : null);
+      var guess = regionOf(lg[0], lg[1]);
+      addSegRow(lg[0], lg[1], prev ? prev.airline : el("fTicket").value || "LH", prev && keep ? prev.region : guess.region, guess.sure || !lg[0]);
+    });
+    el("segHint").hidden = codes.length >= 2;
+  }
+  function addSegRow(from, to, airline, region, sure) {
+    var row = document.createElement("div"); row.className = "seg"; var id = uid();
+    row.dataset.from = from || ""; row.dataset.to = to || "";
+    row.innerHTML = '<div class="leg">' + (from ? esc(from) + " → " + esc(to) : "Teilstrecke") + "<small>" + (sure ? "" : '<span class="flag">Region prüfen</span>') + "</small></div>" +
+      '<label for="sa' + id + '"><span>Durchgeführt von</span><select id="sa' + id + '" class="sAir">' + alOptions(airline || "LH") + "</select></label>" +
+      '<label for="sr' + id + '"><span>Strecke</span><select id="sr' + id + '" class="sReg"><option value="cont">kontinental</option><option value="inter">interkontinental</option></select></label>';
+    row.querySelector(".sReg").value = region || "cont";
+    el("segs").appendChild(row);
+  }
+  function defaultDate() { var t = today(); return t.slice(0, 4) === String(state.year) ? t : state.year + "-01-15"; }
+  function fillSelects() {
+    var y0 = new Date().getFullYear();
+    el("aYear").innerHTML = [y0 - 1, y0, y0 + 1, y0 + 2].map(function (y) { return "<option>" + y + "</option>"; }).join("");
+    el("fTicket").innerHTML = alOptions("LH");
+    el("gSource").innerHTML = Object.keys(GROUND).map(function (k) { return '<option value="' + k + '">' + esc(GROUND[k].name) + "</option>"; }).join("");
+    el("fDate").value = defaultDate(); el("gDate").value = defaultDate();
+    el("segs").innerHTML = ""; buildSegs([]);
+  }
+  function readFlight() {
+    var segs = Array.prototype.map.call(el("segs").children, function (r) { return { from: r.dataset.from || "", to: r.dataset.to || "", airline: r.querySelector(".sAir").value, region: r.querySelector(".sReg").value }; });
+    return { id: uid(), kind: "flight", date: el("fDate").value, route: el("fRoute").value.trim().toUpperCase(), cabin: el("fCabin").value, segments: segs,
+      ticketAirline: el("fTicket").value, fare: Math.max(0, +el("fFare").value || 0), co2: +el("fCo2").value || 0, green: el("fGreen").checked,
+      mm: el("fMM").checked, milesOverride: el("fMilesOverride").value === "" ? null : +el("fMilesOverride").value, state: el("fState").value };
+  }
+  function readGround() {
+    return { id: uid(), kind: "ground", date: el("gDate").value, source: el("gSource").value, qty: Math.max(1, +el("gQty").value || 1), state: el("gState").value,
+      p: +el("gP").value || 0, q: +el("gQ").value || 0, m: +el("gM").value || 0, note: el("gNote").value.trim() };
+  }
+  function chip(t) { return '<span class="pill info">' + esc(t) + "</span>"; }
+  function previewFlight() {
+    var e = readFlight(), r = flightCalc(e, state.status);
+    el("overrideWrap").hidden = e.mm;
+    var noQ = e.segments.filter(function (sg) { return sg.from && !(AL[sg.airline] && AL[sg.airline].qp); }).length;
+    el("flightPreview").innerHTML = '<span class="eyebrow" style="width:100%">Dieser Flug bringt</span>' + chip(n(r.p) + " Points") + chip(n(r.q) + " QP") + (r.h ? chip(n(r.h) + " HCP") : "") + (noQ ? '<span class="note" style="width:100%">' + noQ + (noQ === 1 ? " Teilstrecke" : " Teilstrecken") + " ohne QP, weil nicht von einer QP-Airline durchgeführt.</span>" : "") +
+      chip(e.mm ? (e.fare ? n(r.m) + " Meilen (" + n(e.fare) + " € × " + r.factor + ")" : "Meilen: Flugpreis fehlt") : (e.milesOverride != null ? n(e.milesOverride) + " Meilen" : "Meilen laut Meilenrechner eintragen"));
+  }
+  function previewGround() {
+    var e = readGround(), g = GROUND[e.source];
+    el("customFields").hidden = e.source !== "custom";
+    el("groundInfo").textContent = g.info || "";
+    var r = groundRaw(e);
+    el("groundPreview").innerHTML = chip(n(r.p) + " Points") + chip(n(r.q) + " QP") + (r.h ? chip(n(r.h) + " HCP") : "") + (r.m ? chip((r.m > 0 ? "+" : "") + n(r.m) + " Meilen") : "");
+  }
+  function setVal(id, v) { var x = el(id); if (document.activeElement === x) return; if (x.type === "checkbox") x.checked = !!v; else x.value = v; }
+  function syncProfile() {
+    var s = state;
+    setVal("pName", s.profile.name); setVal("pHome", s.profile.home); setVal("aStatus", s.status); setVal("aValid", s.statusValidUntil || "");
+    setVal("aYear", s.year); setVal("aTarget", s.target);
+    setVal("aP", s.baseline.p || ""); setVal("aQ", s.baseline.q || ""); setVal("aH", s.baseline.h || ""); setVal("aMiles", s.miles || "");
+    setVal("cType", s.profile.card); setVal("cPlan", s.profile.cardPlan || ""); setVal("cMiles", s.cardMiles || ""); setVal("cUsed", String(s.profile.cardExchangeUsed || 0)); setVal("cNew", s.profile.cardNew);
+  }
+
+  function bind() {
+    el("tabFlight").onclick = function () { tab(true); };
+    el("tabGround").onclick = function () { tab(false); };
+    function tab(f) { el("tabFlight").setAttribute("aria-selected", f); el("tabGround").setAttribute("aria-selected", !f); el("flightForm").hidden = !f; el("groundForm").hidden = f; }
+    el("fRoute").addEventListener("input", function () { buildSegs(); previewFlight(); });
+    function placeTip(t) {
+      var r = t.getBoundingClientRect(), w = Math.min(260, window.innerWidth * 0.8), cx = r.left + r.width / 2, shift = 0;
+      if (cx - w / 2 < 8) shift = 8 - (cx - w / 2); else if (cx + w / 2 > window.innerWidth - 8) shift = (window.innerWidth - 8) - (cx + w / 2);
+      t.style.setProperty("--tx", Math.round(shift) + "px");
+    }
+    ["mouseover", "focusin"].forEach(function (evn) { document.addEventListener(evn, function (ev) { var t = ev.target.closest && ev.target.closest(".tip"); if (t) placeTip(t); }); });
+    document.addEventListener("click", function (ev) { var t = ev.target.closest(".tip"); if (t) placeTip(t); document.querySelectorAll(".tip.open").forEach(function (x) { if (x !== t) x.classList.remove("open"); }); if (t) { ev.preventDefault(); t.classList.toggle("open"); } });
+    var lastSaved = null;
+    el("btnReturn").onclick = function () {
+      if (!lastSaved) return;
+      var segs = lastSaved.segments.slice().reverse().map(function (sg) { return { from: sg.to, to: sg.from, airline: sg.airline, region: sg.region }; });
+      el("fRoute").value = parseRoute(lastSaved.route).reverse().join("-"); el("fDate").value = ""; el("fFare").value = ""; el("fCabin").value = lastSaved.cabin;
+      buildSegs(segs); el("btnReturn").hidden = true; previewFlight(); el("fDate").focus();
+      el("segHint").hidden = false; el("segHint").textContent = "Rückflug vorbereitet. Prüfe die durchführenden Airlines, sie sind oft andere als auf dem Hinflug. Den Flugpreis nur eintragen, wenn er nicht schon beim Hinflug steht.";
+    };
+    ["input", "change"].forEach(function (ev) { el("flightForm").addEventListener(ev, previewFlight); el("groundForm").addEventListener(ev, previewGround); });
+    el("fTicket").addEventListener("change", function () { if (!el("fRoute").value) return; Array.prototype.forEach.call(el("segs").querySelectorAll(".sAir"), function (x) { if (!x.dataset.touched) x.value = el("fTicket").value; }); previewFlight(); });
+    el("segs").addEventListener("change", function (ev) { if (ev.target.classList.contains("sAir")) ev.target.dataset.touched = "1"; });
+    el("flightForm").addEventListener("submit", function (ev) {
+      ev.preventDefault(); var e = readFlight();
+      if (!e.date) { el("fDate").focus(); return; }
+      if (!e.segments.length || !e.segments[0].from) { el("fRoute").focus(); el("segHint").hidden = false; el("segHint").textContent = "Bitte die Strecke mit Flughafencodes eingeben, z. B. HAM-MUC-JFK."; return; }
+      mutate(function (s) { s.entries.push(e); s.started = true; });
+      lastSaved = e;
+      el("fRoute").value = ""; el("fFare").value = ""; el("fMilesOverride").value = "";
+      el("segs").innerHTML = ""; buildSegs([]); el("segHint").textContent = "Gespeichert. Strecke für den nächsten Flug eingeben oder den Rückflug anlegen.";
+      el("btnReturn").hidden = false; previewFlight();
+    });
+    el("groundForm").addEventListener("submit", function (ev) {
+      ev.preventDefault(); var e = readGround(); if (!e.date) { el("gDate").focus(); return; }
+      if (e.source !== "custom") { delete e.p; delete e.q; delete e.m; }
+      mutate(function (s) { s.entries.push(e); s.started = true; });
+    });
+    var map = [
+      ["pName", function (s, v) { s.profile.name = v.trim(); }], ["pHome", function (s, v) { s.profile.home = v.trim().toUpperCase(); }],
+      ["aStatus", function (s, v) { s.status = v; }], ["aValid", function (s, v) { s.statusValidUntil = v; }],
+      ["aYear", function (s, v) { s.year = +v; }], ["aTarget", function (s, v) { s.target = v; }],
+      ["aP", function (s, v) { s.baseline.p = +v || 0; }], ["aQ", function (s, v) { s.baseline.q = +v || 0; }], ["aH", function (s, v) { s.baseline.h = +v || 0; }],
+      ["aMiles", function (s, v) { s.miles = +v || 0; }], ["cType", function (s, v) { s.profile.card = v; }], ["cMiles", function (s, v) { s.cardMiles = +v || 0; }],
+      ["cUsed", function (s, v) { s.profile.cardExchangeUsed = +v || 0; }], ["cPlan", function (s, v) { s.profile.cardPlan = v; }], ["cNew", function (s, v, x) { s.profile.cardNew = x.checked; }]
+    ];
+    map.forEach(function (m) { el(m[0]).addEventListener("change", function (ev) { var x = ev.target; mutate(function (s) { m[1](s, x.value, x); s.started = true; }); if (m[0] === "aYear") { el("fDate").value = defaultDate(); el("gDate").value = defaultDate(); } previewFlight(); }); });
+    el("log").addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-act]"); if (!b) return;
+      var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
+      mutate(function (s) {
+        var i = s.entries.findIndex(function (e) { return e.id === id; }); if (i < 0) return;
+        var e = s.entries[i];
+        if (act === "del") s.entries.splice(i, 1);
+        else if (act === "toggle") e.state = e.state === "flown" ? "planned" : "flown";
+        else if (act === "credit") { var r = evaluate(s, true).rows[id] || { p: 0, q: 0, h: 0, m: 0 }; s.baseline.p += r.p; s.baseline.q += r.q; s.baseline.h += r.h || 0; s.miles = Math.max(0, (s.miles || 0) + r.m); s.entries.splice(i, 1); }
+      });
+    });
+    document.addEventListener("click", function (ev) { if (ev.target.closest("[data-open-profile]")) openProfile(); });
+    el("openProfile").onclick = openProfile;
+    function openProfile() { el("profilePanel").open = true; el("profilePanel").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    el("startManual").onclick = function () { mutate(function (s) { s.started = true; s.source = s.source || "manuell"; }); openProfile(); el("pName").focus(); };
+    el("openImport").onclick = function () { el("ioDetails").open = true; el("io").focus(); };
+    el("btnExport").onclick = function () {
+      var t = JSON.stringify(exportObj(), null, 2); el("io").value = t;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { el("ioMsg").textContent = "Export kopiert."; }, function () { el("ioMsg").textContent = "Export steht im Textfeld. Bitte manuell kopieren."; });
+      else el("ioMsg").textContent = "Export steht im Textfeld. Bitte manuell kopieren.";
+    };
+    el("btnImport").onclick = function () {
+      try {
+        var o = JSON.parse(el("io").value), data = o.state || o;
+        if (!data || !Array.isArray(data.entries)) throw new Error("Kein Tracker-Text: Feld 'entries' fehlt.");
+        mutate(function (s) { var m = migrate(data); m.started = true; Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, m); });
+        el("ioMsg").textContent = "Import übernommen.";
+      } catch (err) { el("ioMsg").textContent = "Import fehlgeschlagen: " + err.message; }
+    };
+    el("btnReset").onclick = function () {
+      var b = el("btnReset");
+      if (b.dataset.armed) { delete b.dataset.armed; b.textContent = "Alles leeren"; mutate(function (s) { Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, blank()); }); el("ioMsg").textContent = "Alle Daten geleert."; }
+      else { b.dataset.armed = "1"; b.textContent = "Wirklich leeren? Nochmal tippen"; }
+    };
+  }
+  function exportObj() {
+    var t = TARGETS[state.target], fc = evaluate(state, true), cur = evaluate(state, false);
+    return { exportedAt: new Date().toISOString(), tool: "mm-status-tracker", state: state,
+      summary: { year: state.year, status: state.status, target: state.target, current: cur.tot, forecast: fc.tot,
+        gapPoints: Math.max(0, t.p - fc.tot.p), gapQP: Math.max(0, t.q - fc.tot.q) } };
+  }
+
+  // ---------- Persistence ----------
+  var docRef = null, saving = false, pending = false, saveTimer = null;
+  function setSave(t) { el("saveChip").textContent = t; }
+  function mutate(fn) { fn(state); render(); scheduleSave(); }
+  function scheduleSave() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+    if (!docRef) return; clearTimeout(saveTimer); saveTimer = setTimeout(flush, 600);
+  }
+  function flush() {
+    if (!docRef) return; if (saving) { pending = true; return; }
+    saving = true; setSave("Speichert …");
+    var body = JSON.parse(JSON.stringify(state)); body.updatedAt = new Date().toISOString();
+    docRef.set(body).then(function () { setSave("Gespeichert"); }, function (e) { setSave(e && e.code === "invalid_argument" ? "Nur lesen" : "Nicht gespeichert"); })
+      .then(function () { saving = false; if (pending) { pending = false; flush(); } });
+  }
+  function loadLocal() { try { var t = localStorage.getItem(KEY); if (t) { var o = JSON.parse(t); if (o && Array.isArray(o.entries) && !o.isExample) return migrate(o); } } catch (e) {} return null; }
+
+  function init() {
+    state = loadLocal() || blank();
+    fillSelects(); bind(); render(); previewFlight(); previewGround();
+    if (!window.claude || typeof window.claude.use !== "function") { setSave("Nur in diesem Browser"); return; }
+    var timer = setTimeout(function () { setSave("Cloud nicht erreichbar"); }, 10000);
+    window.claude.use("db").then(function (ns) {
+      if (!ns) { clearTimeout(timer); setSave("Nur in diesem Browser"); return; }
+      docRef = ns.doc("tracker/state");
+      return docRef.get().then(function (snap) {
+        clearTimeout(timer);
+        var data = snap.exists ? snap.data() : null;
+        if (data && Array.isArray(data.entries) && !data.isExample) { state = migrate(data); fillSelects(); render(); previewFlight(); setSave("Gespeichert"); }
+        else if (!isEmpty(state)) flush(); else setSave("Leer");
+      });
+    }).catch(function () { clearTimeout(timer); setSave("Nur in diesem Browser"); });
+  }
+  var rz = null;
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (state && !isEmpty(state)) render(); }, 200); });
+  init();
+})();
+</script>
+</body>
+</html>

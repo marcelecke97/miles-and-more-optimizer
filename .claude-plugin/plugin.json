@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "miles-and-more-optimizer",
+  "version": "2.0.0",
+  "description": "Miles & More Optimizer für alle: persönlicher Status-Tracker, Statusplanung für Points und Qualifying Points, Prämiensuche über Seats.aero, Cash-vs-Meilen-Rechner, Buchungs-Check und Jahresend-Check. Inoffiziell, Regeln mit Quellen.",
+  "author": {
+    "name": "Marcel Ecke",
+    "url": "https://marcelecke.de"
+  },
+  "license": "MIT",
+  "keywords": [
+    "miles-and-more",
+    "lufthansa",
+    "star-alliance",
+    "award-travel",
+    "status"
+  ],
+  "repository": "https://github.com/marcelecke97/miles-and-more-optimizer",
+  "homepage": "https://github.com/marcelecke97/miles-and-more-optimizer"
+}

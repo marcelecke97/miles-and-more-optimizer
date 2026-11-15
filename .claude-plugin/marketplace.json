@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "marcelecke",
+  "description": "Claude-Plugins von Marcel Ecke.",
+  "owner": {
+    "name": "Marcel Ecke"
+  },
+  "plugins": [
+    {
+      "name": "miles-and-more-optimizer",
+      "source": "./",
+      "description": "Miles & More Prämiensuche, Statusplaner und Meilenrechner.",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}
