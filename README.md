@@ -49,7 +49,7 @@ Claude Code nutzt dafür deinen GitHub-Zugang (z. B. `gh auth login`). Danach Cl
 
 ### Claude (Web, Desktop, App)
 
-1. Unter [Releases](../../releases) die Datei `miles-and-more-optimizer.zip` herunterladen.
+1. Oben auf dieser Seite **Code → Download ZIP** wählen.
 2. In Claude als eigenes Plugin hochladen (dort, wo du auch andere Plugins verwaltest).
 3. In einem neuen Chat schreiben: **„Richte meinen Miles & More Tracker ein.“**
 
