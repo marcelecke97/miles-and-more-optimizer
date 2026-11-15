@@ -68,6 +68,15 @@ Miles & More ändert Regeln mehrmals im Jahr. Jede Regel in `data/mm-rules.json`
 
 Stand der Regeln: 15.11.2026.
 
+## Rechtliches
+
+- **Inoffiziell:** Dieses Projekt steht in keiner Verbindung zur Deutschen Lufthansa AG, zu Miles & More GmbH oder zur Deutschen Bank. „Lufthansa“, „Miles & More“ und alle Airline- und Kartennamen sind Marken ihrer Inhaber und werden nur genannt, um zu beschreiben, wofür das Plugin gedacht ist. Es werden keine Logos verwendet.
+- **Keine Beratung:** Alle Angaben zu Meilen, Statuspunkten, Kreditkarten und Kosten sind ohne Gewähr. Verbindlich sind die Bedingungen von Miles & More und der jeweiligen Anbieter. Prüfe wichtige Entscheidungen immer dort.
+- **Quellen:** Regeln sind als Fakten mit eigenen Worten zusammengefasst und mit Quelle verlinkt. Es werden keine Texte von Drittseiten wiedergegeben.
+- **Seats.aero:** Die Prämiensuche nutzt den öffentlichen MCP-Server von Seats.aero. Die Pro-API von Seats.aero ist laut deren Bedingungen nur für nicht-kommerzielle Nutzung erlaubt. Wer das Plugin kommerziell einsetzen will, muss das vorher mit Seats.aero klären.
+- **Open Source:** Teile der Struktur und der Seats.aero-Anleitung stammen aus [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit), Copyright (c) 2026 Michael Borohovski, veröffentlicht unter der MIT-Lizenz. Der Lizenz- und Copyright-Hinweis ist in [LICENSE](LICENSE) enthalten.
+- **Haftung:** Die Software wird ohne Gewährleistung bereitgestellt, siehe MIT-Lizenz.
+
 ## Credits
 
 Abgeleitet aus [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit) (MIT), auf Miles & More reduziert und neu geschrieben. Regeln und Quellen u. a. von miles-and-more.com, meilenoptimieren.com, reisetopia.de, pointsmag.com, travel-dealz.de.
