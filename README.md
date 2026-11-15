@@ -14,6 +14,7 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 | „70.000 Meilen + 450 € oder 2.900 € bar?“ | Wert je Meile in Cent, inklusive der Meilen, die dir beim Barzahlen entgehen |
 | „Ich muss nach Mailand, die Firma zahlt. Was soll ich buchen?“ | Vergleich der Verbindungen nach Points, QP und Meilen, mit Kosten je Statuspunkt |
 | „Jahresend-Check“ | Datierte To-do-Liste bis 31.12., damit nichts verfällt |
+| „Was kann ich noch optimieren?“ | Alle 57 Hebel bewertet und nach deinem Profil gefiltert, Erledigtes abgehakt |
 
 ## Enthalten
 
@@ -21,6 +22,7 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 |---|---|
 | `mm-setup` | Erster Schritt: Tracker anlegen, Profil (Name, Heimatflughafen, Kreditkarte), Kontostand, optional geplante Flüge |
 | `mm-status-planner` | Statusprognose, Lücke zu Frequent Traveller oder Senator, günstigste Points und QP |
+| `mm-optimizations` | Katalog aller Hebel (Status, Meilen sammeln, Einlösen, Kreditkarte) mit Bewertung, Filter und Abhaken |
 | `mm-year-end-check` | Ab Oktober: Hebel nach Frist und Gutschriftdauer |
 | `mm-booking-check` | Vor jeder Buchung: Airline, Bonuspaket, Zubringer, Kosten je Statuspunkt |
 | `mm-award-search` | Prämienplätze über den Seats.aero MCP-Server (gratis bis 60 Tage im Voraus) |

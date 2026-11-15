@@ -1,0 +1,977 @@
+{
+ "_meta": {
+  "description": "Katalog aller Miles & More Optimierungen mit Bewertung (1 bis 5) aus Sicht Wert pro Aufwand. Basis: meilenoptimieren.com und weitere Quellen.",
+  "last_verified": "2026-11-15",
+  "rating_scale": "5 = fast immer lohnend, 1 = nur im Sonderfall",
+  "categories": {
+   "status": "Status: Points und QP",
+   "sammeln": "Meilen sammeln",
+   "einloesen": "Meilen einlösen",
+   "karte": "Kreditkarte und Kosten"
+  },
+  "requires_keys": {
+   "flight": "setzt eigene Flüge voraus",
+   "card": "nur mit diesen Kartentypen",
+   "cardNone": "nur ohne Deutsche-Bank-Karte in 12 Monaten",
+   "status": "nur mit diesem Status",
+   "minQP": "ab diesen QP im Jahr",
+   "statusOrPlanned": "Status vorhanden oder Wechsel geplant"
+  }
+ },
+ "levers": [
+  {
+   "id": "co2",
+   "cat": "status",
+   "title": "CO₂-Paket auf jeden QP-Flug",
+   "what": "Bis +80 % Points und QP je Flug, auch nachträglich für Flüge des laufenden Jahres, auch für Star Alliance (dort nur Points).",
+   "gain": "bis +80 % Points/QP, bis +20 % HCP",
+   "cost": "teils unter 0,50 € je Punkt",
+   "rating": 5,
+   "effort": "gering",
+   "freq": "pro Flug",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "qp_airlines",
+   "cat": "status",
+   "title": "Flüge auf QP-Airlines lenken",
+   "what": "Lufthansa Group, LOT, ITA, Croatia, Luxair bringen QP. Star Alliance Partner nur Points.",
+   "gain": "20 bis 400 QP je Segment",
+   "cost": "kein Aufpreis, ggf. höherer Ticketpreis",
+   "rating": 5,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "segments",
+   "cat": "status",
+   "title": "Umsteigen statt nonstop",
+   "what": "Jedes Segment zählt einzeln. Mit Umstieg über einen Hub verdoppeln sich Points und QP.",
+   "gain": "doppelte Points/QP je Richtung",
+   "cost": "mehr Reisezeit",
+   "rating": 4,
+   "effort": "mittel",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "business",
+   "cat": "status",
+   "title": "Business statt Economy",
+   "what": "Europa 40 statt 20, Langstrecke 200 statt 60 Points/QP je Segment, dazu HON Circle Points.",
+   "gain": "+20 bzw. +140 je Segment",
+   "cost": "Aufpreis je nach Strecke",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "green_fare",
+   "cat": "status",
+   "title": "Green Fare buchen",
+   "what": "+20 % in Europa, +10 % auf der Langstrecke. Nur bei Buchung, nicht mit CO₂-Paket kombinierbar.",
+   "gain": "+10 bis +20 %",
+   "cost": "Tarifaufpreis",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "planetblu",
+   "cat": "status",
+   "title": "Eurowings PlanetBlu",
+   "what": "Nur Eurowings: Light +5 %, Plus +10 %, Pro +50 % Points/QP. Sweet Spot BIZclass.",
+   "gain": "+5 bis +50 %",
+   "cost": "teils unter 1 € je Punkt",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Flug",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "rail",
+   "cat": "status",
+   "title": "Lufthansa Express Rail als Zubringer",
+   "what": "Bahn mit LH-, OS- oder LX-Flugnummer im Ticket zählt wie ein Segment.",
+   "gain": "20 Points/QP je Segment (Business 40), max. 160 QP für FTL",
+   "cost": "im Ticketpreis",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "card_exchange",
+   "cat": "status",
+   "title": "Kartentausch: Meilen in Statuspunkte",
+   "what": "Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP, bis 25.000 Meilen pro Jahr.",
+   "gain": "bis 100 Points/QP pro Jahr",
+   "cost": "5.000 bis 25.000 Kartenmeilen",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "jährlich",
+   "requires": {
+    "card": [
+     "gold",
+     "gold_business",
+     "status"
+    ]
+   },
+   "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "uptrip",
+   "cat": "status",
+   "title": "Uptrip „Ready for Takeoff“",
+   "what": "Sammelkarten aus Lufthansa-Group-Bordkarten abschließen.",
+   "gain": "5 × 20 Points/QP",
+   "cost": "1. gratis, danach je 19,99 €",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "jährlich",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "evoucher_swap",
+   "cat": "status",
+   "title": "eVoucher in Statuspunkte tauschen",
+   "what": "Je eVoucher 50 Points, QP und HCP, Gutschrift meist binnen 24 h. FTL erhalten ab 700 QP einen eVoucher.",
+   "gain": "50 Points/QP/HCP je eVoucher",
+   "cost": "Upgrade-Wert entfällt",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "jährlich",
+   "requires": {
+    "minQP": 700
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "extra_benefit",
+   "cat": "status",
+   "title": "Extra Benefit ab 800 QP",
+   "what": "Bis 20.000 Meilen zu 160 Meilen je Punkt in bis zu 125 Points + 125 QP tauschen. Nicht für den erstmaligen FTL.",
+   "gain": "bis 125 Points/QP",
+   "cost": "bis 20.000 Meilen",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "jährlich",
+   "requires": {
+    "status": [
+     "FTL",
+     "SEN",
+     "HON"
+    ],
+    "minQP": 800
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": [
+    "qp"
+   ]
+  },
+  {
+   "id": "marriott_pts",
+   "cat": "status",
+   "title": "Marriott-Aufenthalt für Points",
+   "what": "40 Points je Aufenthalt, max. 120 pro Jahr, keine QP. Gutschrift dauert Wochen.",
+   "gain": "bis 120 Points",
+   "cost": "Hotelpreis",
+   "rating": 2,
+   "effort": "mittel",
+   "freq": "jährlich",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "CHECK",
+   "tags": []
+  },
+  {
+   "id": "bundle_pts",
+   "cat": "status",
+   "title": "Bundle&Go mit Points",
+   "what": "Meilenpakete L/XL bringen 100/150 Points, max. 300 pro Jahr, keine QP.",
+   "gain": "bis 300 Points",
+   "cost": "ab ca. 1,18 Cent je Meile",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "jährlich",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "partner_points",
+   "cat": "status",
+   "title": "Star Alliance Partnerflüge für Points",
+   "what": "United, Turkish, Singapore usw. bringen Points nach Tabelle, aber keine QP. Füllt die Points-Lücke.",
+   "gain": "Points nach Tabelle",
+   "cost": "Ticketpreis",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "points_run",
+   "cat": "status",
+   "title": "Statuspunkte-Run",
+   "what": "Gezielte Business-Reisen mit vielen Segmenten, z. B. Europa–Naher Osten mit Zubringer.",
+   "gain": "ca. 400 bis 480 Points/QP je Reise",
+   "cost": "ab ca. 0,9 bis 1,3 € je Punkt",
+   "rating": 2,
+   "effort": "hoch",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-run/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "status_extend",
+   "cat": "status",
+   "title": "Bezahlte Statusverlängerung",
+   "what": "Für Statusinhaber, die die Requalifikation verfehlen. 2025: FTL 650 € oder 80.000 Meilen, Senator 2.500 € oder 300.000 Meilen.",
+   "gain": "Status bis Feb. 2028",
+   "cost": "650 € / 80.000 Meilen (FTL, Stand 2025)",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {
+    "status": [
+     "FTL",
+     "SEN",
+     "HON"
+    ]
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-bezahlte-statusverlaengerung/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "status_buy",
+   "cat": "status",
+   "title": "Statuskauf mit Gold-Karte",
+   "what": "Aktion für Gold-Karteninhaber ohne Status: FTL für 650 € oder 80.000 Meilen.",
+   "gain": "FTL-Status",
+   "cost": "650 € oder 80.000 Meilen",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {
+    "card": [
+     "gold",
+     "gold_business"
+    ],
+    "status": [
+     "BASE"
+    ]
+   },
+   "until": "2026-09-30",
+   "source": "https://meilenoptimieren.com/miles-and-more-kreditkarteninhaber-koennen-den-frequent-traveller-status-kaufen/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "lh_channels",
+   "cat": "sammeln",
+   "title": "Über Lufthansa-Kanäle buchen",
+   "what": "Tickets der Lufthansa Group bringen umsatzbasierte Meilen: Flugpreis × 4, mit Status × 6 bzw. × 5.",
+   "gain": "4 bis 6 Meilen je €",
+   "cost": "keine",
+   "rating": 5,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {
+    "flight": true
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-executive-bonus/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "card_daily",
+   "cat": "sammeln",
+   "title": "Miles & More Kreditkarte für alle Ausgaben",
+   "what": "Privat 1 Meile je 2 €, Business 1 je 1 €. Zählt auch für den Kartentausch.",
+   "gain": "0,5 bis 1 Meile je €",
+   "cost": "Jahresgebühr",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {
+    "card": [
+     "blue",
+     "gold",
+     "gold_business",
+     "status"
+    ]
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "card_paypal",
+   "cat": "sammeln",
+   "title": "PayPal mit Meilenkarte verknüpfen",
+   "what": "Meilenkarte als PayPal-Zahlungsquelle, dann sammeln auch PayPal-Zahlungen Meilen. Ausnahmen: Freunde und Familie.",
+   "gain": "wie Kartenrate",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {
+    "card": [
+     "blue",
+     "gold",
+     "gold_business",
+     "status",
+     "other"
+    ]
+   },
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "card_welcome",
+   "cat": "sammeln",
+   "title": "Willkommensbonus Kreditkarte",
+   "what": "Gold: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Nur Neukunden ohne DB-Karte in 12 Monaten.",
+   "gain": "20.000 Meilen + 40 Points",
+   "cost": "138 € pro Jahr",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {
+    "cardNone": true
+   },
+   "until": "2026-11-30",
+   "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "app",
+   "cat": "sammeln",
+   "title": "Miles & More App und My Challenge",
+   "what": "500 Meilen nach dem ersten Login, dazu persönliche Aufgaben mit Bonusmeilen. Bordkarten per Scan nachtragen.",
+   "gain": "500 Meilen + Aufgaben",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "retro_credit",
+   "cat": "sammeln",
+   "title": "Fehlende Meilen nachtragen",
+   "what": "Flüge und Partner lassen sich bis 6 Monate rückwirkend nachtragen, in der App per Bordkarte.",
+   "gain": "fehlende Meilen und Punkte",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://www.miles-and-more.com/row/de/program/at-a-glance/app.html",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "payback",
+   "cat": "sammeln",
+   "title": "Payback in Meilen umwandeln",
+   "what": "Payback-Punkte 1:1 ab 200 Punkten, manuell statt Meilenabo. 1 bis 2 Mal pro Jahr Transferbonus.",
+   "gain": "1 Meile je Payback-Punkt",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/payback-punkte-in-miles-more-meilen-umwandeln-praxisanleitung/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "payback_amex",
+   "cat": "sammeln",
+   "title": "Payback American Express",
+   "what": "1 Payback-Punkt je 3 €, mit PLUS (35 € pro Jahr) 2 je 3 €. Willkommensbonus 1.000 Punkte.",
+   "gain": "0,33 bis 0,67 Meilen je €",
+   "cost": "0 € bzw. 35 € pro Jahr",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/payback-american-express-kreditkarte/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "payback_voucher",
+   "cat": "sammeln",
+   "title": "Payback-Wunschgutschein",
+   "what": "Gutscheine für Händler, die du ohnehin nutzt, bringen in Aktionen bis 5 Payback-Punkte je €.",
+   "gain": "bis 5 Meilen je €",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/payback-wunschgutschein/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "shopping",
+   "cat": "sammeln",
+   "title": "Miles & More Shopping-Portal",
+   "what": "Online-Shops über das Portal aufrufen, mind. 1 Meile je €, Aktionen bis 40 je €.",
+   "gain": "1 bis 40 Meilen je €",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-shopping-meile/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "amazon",
+   "cat": "sammeln",
+   "title": "Amazon über Miles & More",
+   "what": "Regelmäßig 3 Meilen je € in Kategorien, Neukunden 2.000 Meilen, Aktionen bis 12 je €.",
+   "gain": "2 bis 12 Meilen je €",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-mit-amazon-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "cadooz",
+   "cat": "sammeln",
+   "title": "cadooz-Gutscheine",
+   "what": "Gutscheine für Alltagshändler mit 6 bis 10 Meilen je € in Aktionen.",
+   "gain": "6 bis 10 Meilen je €",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "booking",
+   "cat": "sammeln",
+   "title": "Hotels über booking.com-Landingpage",
+   "what": "Mind. 1 Meile je €, Aktionen bis 4 je €. Gutschrift binnen 60 Tagen.",
+   "gain": "1 bis 4 Meilen je €",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/booking-com-miles-and-more-meilen-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "marriott_miles",
+   "cat": "sammeln",
+   "title": "Marriott mit Miles & More als Programm",
+   "what": "Bis 2 Meilen je USD, Aktionen bis 8 bis 10 je USD.",
+   "gain": "2 bis 10 Meilen je USD",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Aufenthalt",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-marriott-bonvoy/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "hrs",
+   "cat": "sammeln",
+   "title": "HRS mit myHRS",
+   "what": "1 Meile je € bei hinterlegter Miles & More Nummer.",
+   "gain": "1 Meile je €",
+   "cost": "keine",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "pro Aufenthalt",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "rental",
+   "cat": "sammeln",
+   "title": "Mietwagen bei Partnern",
+   "what": "Hertz mind. 500 Meilen je Anmietung, Sixt, Avis, Europcar als Partner.",
+   "gain": "ab 500 Meilen je Miete",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Miete",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "getyourguide",
+   "cat": "sammeln",
+   "title": "GetYourGuide über Miles & More",
+   "what": "4 Meilen je € bei Buchung über den Miles & More Link.",
+   "gain": "4 Meilen je €",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Buchung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "airport",
+   "cat": "sammeln",
+   "title": "Einkaufen am Flughafen FRA und MUC",
+   "what": "1 Meile je € in teilnehmenden Shops, Restaurants und beim Parken.",
+   "gain": "1 Meile je €",
+   "cost": "keine",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "pro Reise",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "fuel",
+   "cat": "sammeln",
+   "title": "Tanken und Laden (Aral, Shell)",
+   "what": "Aral über Payback, Shell ClubSmart 2:1 in Meilen, Shell Recharge 5 Punkte je kWh.",
+   "gain": "variabel",
+   "cost": "keine",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "magazines",
+   "cat": "sammeln",
+   "title": "Zeitschriften-Abos",
+   "what": "Meilen gegen Abo, effektiv ab ca. 1,0 Cent je Meile.",
+   "gain": "je nach Abo",
+   "cost": "ca. 1,0 bis 1,5 Cent je Meile",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/zeitschriften-miles-more-meilen-sammeln/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "bundle_miles",
+   "cat": "sammeln",
+   "title": "Meilen kaufen mit Bundle&Go",
+   "what": "Bis 250.000 Meilen pro Jahr, mit Bonus ab ca. 1,18 Cent je Meile. Nur mit konkretem Einlöseziel.",
+   "gain": "bis 250.000 Meilen",
+   "cost": "ab ca. 1,18 Cent je Meile",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "multiply",
+   "cat": "sammeln",
+   "title": "Multiply&Go",
+   "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, mit Rabatt ab ca. 1,12 Cent je Meile.",
+   "gain": "je nach Paket",
+   "cost": "ab ca. 1,12 Cent je Meile",
+   "rating": 2,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-vervielfachen/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "pooling",
+   "cat": "sammeln",
+   "title": "Meilenpooling mit Familie",
+   "what": "Kostenlos mit bis zu 2 Erwachsenen und 5 Kindern Meilen bündeln.",
+   "gain": "schneller zur Prämie",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilenpooling/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "premium_longhaul",
+   "cat": "einloesen",
+   "title": "Meilen für Business oder First auf der Langstrecke",
+   "what": "Hier liegt der Wert. Sachprämien und Economy liegen meist darunter.",
+   "gain": "Ø 1,7 Cent (Business) bis 2,3 Cent (First) je Meile",
+   "cost": "Zuzahlung bar",
+   "rating": 5,
+   "effort": "mittel",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "floor_1ct",
+   "cat": "einloesen",
+   "title": "Nie unter 1 Cent je Meile einlösen",
+   "what": "Vor jeder Einlösung den Wert je Meile prüfen. Europa-Economy und Worldshop liegen meist darunter.",
+   "gain": "vermeidet Wertverlust",
+   "cost": "keine",
+   "rating": 5,
+   "effort": "gering",
+   "freq": "laufend",
+   "requires": {},
+   "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "sweetspots",
+   "cat": "einloesen",
+   "title": "Partner-Sweetspots mit fester Tabelle",
+   "what": "Z. B. ANA Tokio–Honolulu Business 37.500, Ethiopian FRA–Kilimandscharo Business 37.500, United US-Inland Business 20.000.",
+   "gain": "hoher Wert je Meile",
+   "cost": "Zuzahlung je Airline",
+   "rating": 5,
+   "effort": "mittel",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "calendar",
+   "cat": "einloesen",
+   "title": "Kalendersuche für günstige Tage",
+   "what": "Dynamische Preise schwanken stark. Die Kalendersuche zeigt Meilenpreise je Tag über Monate.",
+   "gain": "spürbar weniger Meilen an günstigen Tagen",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-kalendersuche/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "departure",
+   "cat": "einloesen",
+   "title": "Günstigen Abflugort wählen",
+   "what": "Zuzahlungen hängen vom Abflugland ab. Brasilien verbietet Treibstoffzuschläge, Richtung beachten.",
+   "gain": "deutlich geringere Zuzahlung",
+   "cost": "Positionierung",
+   "rating": 3,
+   "effort": "hoch",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "bargains",
+   "cat": "einloesen",
+   "title": "Meilenschnäppchen",
+   "what": "Monatliche Rabatte bei Brussels, Discover, Eurowings, LOT, z. B. Europa–Nordamerika 61.000 statt 125.000.",
+   "gain": "bis ca. 50 % weniger Meilen",
+   "cost": "feste Reisezeiträume",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "Aktion",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "stopover",
+   "cat": "einloesen",
+   "title": "Stopover und Open Jaw",
+   "what": "Bei Rundreisen zwei Stopover ohne Mehrpreis, sofern nicht mehr als zwei Regionen berührt werden.",
+   "gain": "zwei Ziele zum Preis von einem",
+   "cost": "keine",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "three_region",
+   "cat": "einloesen",
+   "title": "3-Regionen-Prämie",
+   "what": "Für Reisen über mehr als zwei Regionen, z. B. Europa–Südostasien–Australien.",
+   "gain": "mehrere Ziele mit einer Prämie",
+   "cost": "feste Tabelle",
+   "rating": 3,
+   "effort": "hoch",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-3-regionen-flugpraemie/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "rtw",
+   "cat": "einloesen",
+   "title": "Round-the-World-Prämie",
+   "what": "Business 400.000, Economy 195.000, First 540.000 Meilen. Max. 7 Stopover, telefonisch.",
+   "gain": "Weltreise mit einer Prämie",
+   "cost": "400.000 Meilen (Business)",
+   "rating": 3,
+   "effort": "hoch",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/round-the-world-miles-and-more-erfahrungsbericht/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "upgrade_by",
+   "cat": "einloesen",
+   "title": "Upgrades nur aus B oder Y",
+   "what": "Upgrades aus Economy B oder Y kosten deutlich weniger Meilen als aus K, L, T.",
+   "gain": "weniger Meilen je Upgrade",
+   "cost": "teurerer Economy-Tarif",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "pro Buchung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/lufthansa-upgrade-miles-and-more/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "hold",
+   "cat": "einloesen",
+   "title": "Prämie 5 Tage halten",
+   "what": "Seltene Plätze telefonisch bis zu 5 Tage reservieren, dann Urlaub und Zuzahlung klären.",
+   "gain": "Platz gesichert",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://travel-dealz.com/blog/miles-and-more-finding-availability/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "flex_award",
+   "cat": "einloesen",
+   "title": "Flex-Prämien nutzen",
+   "what": "Flex-Prämien in Economy, Premium Economy und Business sind seit Juni 2026 wieder kostenlos stornierbar.",
+   "gain": "risikofrei buchen",
+   "cost": "ggf. mehr Meilen",
+   "rating": 3,
+   "effort": "gering",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-praemienflug-stornieren-oder-umbuchen/",
+   "confidence": "LIKELY",
+   "tags": []
+  },
+  {
+   "id": "seats_aero",
+   "cat": "einloesen",
+   "title": "Verfügbarkeit mit Seats.aero suchen",
+   "what": "Prämienplätze über viele Tage auf einen Blick, gratis bis 60 Tage im Voraus.",
+   "gain": "spart Suchzeit",
+   "cost": "gratis, Pro 12,99 USD/Monat",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "pro Einlösung",
+   "requires": {},
+   "source": "https://seats.aero",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "card_to_status",
+   "cat": "karte",
+   "title": "Gold-Karte zur Statuskarte wechseln",
+   "what": "Mit Status gibt es die Frequent Traveller Karte mit Gold-Leistungen für 5,41 € statt 11,50 € pro Monat.",
+   "gain": "ca. 73 € pro Jahr gespart",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {
+    "card": [
+     "gold"
+    ],
+    "statusOrPlanned": true
+   },
+   "source": "https://meilenoptimieren.com/?p=4738",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "miles_protect",
+   "cat": "karte",
+   "title": "Meilen vor Verfall schützen",
+   "what": "Mit Status oder Miles & More Kreditkarte verfallen Meilen nicht. Ohne beides 36 Monate Gültigkeit.",
+   "gain": "Meilen bleiben erhalten",
+   "cost": "keine",
+   "rating": 4,
+   "effort": "gering",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://awardwallet.com/airlines/do-lufthansa-miles-expire/",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "card_exchange_plan",
+   "cat": "karte",
+   "title": "Kartenumsatz für den Tausch planen",
+   "what": "Für 25.000 Kartenmeilen brauchst du privat ca. 50.000 € Umsatz. Umsatz aus Vorjahr und laufendem Jahr zählt.",
+   "gain": "bis 100 Points/QP",
+   "cost": "Umsatz",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "jährlich",
+   "requires": {
+    "card": [
+     "gold",
+     "gold_business",
+     "status"
+    ]
+   },
+   "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html",
+   "confidence": "VERIFIED",
+   "tags": []
+  },
+  {
+   "id": "business_card",
+   "cat": "karte",
+   "title": "Business-Karte für Firmenausgaben",
+   "what": "Gold Business bringt 1 Meile je 1 € statt je 2 €, wenn Ausgaben darüber laufen dürfen.",
+   "gain": "doppelte Kartenmeilen",
+   "cost": "138 € pro Jahr",
+   "rating": 3,
+   "effort": "mittel",
+   "freq": "einmalig",
+   "requires": {},
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "confidence": "LIKELY",
+   "tags": []
+  }
+ ]
+}
