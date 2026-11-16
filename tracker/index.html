@@ -3,48 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miles &amp; More Status-Tracker</title>
+<title>Miles &amp; More Cockpit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: sticky status bar, then hero (status + progress), year chart, miles/card pair, levers, flights, settings. One column on phone, two on desktop. */
+/* Layout: dark cockpit. Sidebar with three views (Dashboard, Meilen optimieren, Quick Guide), bottom tab bar on phone. */
 :root {
-  --bg: #eef1f6;
-  --surface: #ffffff;
-  --surface-2: #f6f8fb;
-  --ink: #0c1626;
-  --muted: #5a6577;
-  --line: #dfe4ec;
-  --brand: #0a1f44;
-  --brand-ink: #ffffff;
-  --accent: #2552d0;
-  --accent-2: #0e9384;
-  --accent-soft: #e6edfc;
-  --base: #6b7a90;
-  --ftl: #8d99ae;
-  --sen: #b8892b;
-  --hon: #1d1d1f;
-  --good: #15803d;
-  --warn: #b45309;
-  --bad: #b91c1c;
-  --track: #e5e9f0;
-  --shadow: 0 1px 2px rgba(12,22,38,.06), 0 6px 20px rgba(12,22,38,.06);
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --bg: #f4f4f4; --side: #ffffff; --surface: #ffffff; --surface-2: #f6f7fa; --ink: #071d49; --muted: #5b6785; --line: #e1e5ee;
+  --brand: #071d49; --brand-ink: #fff; --navy: #071d49; --accent: #071d49; --accent-2: #4f86d8; --accent-soft: #e3ecfb;
+  --base: #8a94ad; --ftl: #8d99ae; --sen: #c49a3a; --hon: #071d49; --good: #1f7a4a; --warn: #a8670a; --bad: #c0392b; --pink: #c0392b;
+  --track: #e8ebf2; --shadow: 0 1px 2px rgba(7,29,73,.05), 0 8px 24px rgba(7,29,73,.06);
+  --display: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif; --body: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a111d; --surface: #121b2b; --surface-2: #172236; --ink: #e8eef7; --muted: #9aa8bc; --line: #24314a;
-    --brand: #0f2a5c; --accent: #7ea2ff; --accent-2: #3cc9b5; --accent-soft: #1a2a4d; --base: #93a3ba; --ftl: #b4c0d3; --sen: #e3b55a; --hon: #f2f2f2;
-    --good: #4ade80; --warn: #fbbf24; --bad: #f87171; --track: #1e2a40; --shadow: none; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0a111d; --surface: #121b2b; --surface-2: #172236; --ink: #e8eef7; --muted: #9aa8bc; --line: #24314a;
-  --brand: #0f2a5c; --accent: #7ea2ff; --accent-2: #3cc9b5; --accent-soft: #1a2a4d; --base: #93a3ba; --ftl: #b4c0d3; --sen: #e3b55a; --hon: #f2f2f2;
-  --good: #4ade80; --warn: #fbbf24; --bad: #f87171; --track: #1e2a40; --shadow: none; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -200,21 +171,375 @@ label.inline select { width: auto; padding: 5px 8px; font-size: 14px; }
 .explain b { display: block; font-family: var(--display); }
 textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
 @media (prefers-reduced-motion: no-preference) { .bar .cur, .bar .fc { transition: width .35s ease; } }
+
+/* ===== Cockpit shell: Miles & More palette (navy #071d49, white, light grey, sky blue, gold) ===== */
+body { background: var(--bg); font-size: 14.5px; }
+.app { display: grid; grid-template-columns: 252px minmax(0, 1fr); min-height: 100vh; }
+.side { position: sticky; top: 0; height: 100vh; background: var(--side); border-right: 1px solid var(--line); padding: 22px 14px; display: flex; flex-direction: column; gap: 24px; }
+.logo { display: flex; align-items: center; gap: 10px; padding: 0 6px; }
+.logo b { display: block; font: 800 15px/1.2 var(--display); color: var(--navy); }
+.logo small { display: block; font-size: 11.5px; color: var(--muted); }
+.logo-m { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font: 800 16px var(--display); color: #fff; background: var(--navy); flex: none; }
+.nav { display: grid; gap: 4px; }
+.nav-b { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 600 14px var(--body); }
+.nav-b svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.nav-b:hover { color: var(--navy); background: var(--surface-2); }
+.nav-b[aria-selected="true"] { color: #fff; background: var(--navy); }
+.nav-b span { white-space: nowrap; }
+.nav-n { margin-left: auto; font: 700 11px var(--body); font-style: normal; padding: 2px 7px; border-radius: 999px; background: var(--accent-2); color: #fff; }
+.side-foot { margin-top: auto; display: grid; gap: 3px; font-size: 12px; color: var(--muted); border-radius: 10px; padding: 12px; background: var(--surface-2); }
+.side-foot b { color: var(--navy); font: 700 12.5px var(--display); margin-bottom: 2px; }
+.side-foot .muted-s { opacity: .75; margin-top: 6px; }
+.main { padding: 28px 34px 60px; min-width: 0; display: grid; gap: 20px; align-content: start; }
+.main > #dash, .view { display: grid; gap: 20px; min-width: 0; }
+.head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.h1 { font: 800 30px/1.15 var(--display); letter-spacing: -.01em; color: var(--navy); }
+.grad { color: var(--accent-2); }
+.card { background: var(--surface); border: 0; border-radius: 8px; padding: 22px; box-shadow: var(--shadow); }
+.card-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.card-h h2 { font: 700 16px var(--display); color: var(--navy); }
+.card-sub { font-size: 12px; color: var(--muted); }
+.grid2 { gap: 20px; }
+@media (min-width: 1100px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); } }
+/* Hero: navy panel like the Miles & More member card */
+.hero { position: relative; overflow: hidden; border-radius: 8px; padding: 30px 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; color: #fff; background: var(--navy); }
+.hero::after { content: ""; position: absolute; right: -120px; top: -160px; width: 520px; height: 520px; border-radius: 50%; border: 70px solid rgba(255,255,255,.035); pointer-events: none; }
+.hero > * { position: relative; z-index: 1; }
+.kicker { font: 700 11.5px var(--body); letter-spacing: .14em; text-transform: uppercase; color: #8fb6ee; }
+.hero-title { font: 800 30px/1.15 var(--display); margin: 8px 0 8px; letter-spacing: -.01em; color: #fff; }
+.hero .grad { color: #8fb6ee; }
+.hero-sub { font-size: 14.5px; color: #d3dcef; max-width: 62ch; }
+.hero-sub b { color: #fff; }
+.hero .path { margin-top: 18px; }
+.reach { margin-left: 6px; }
+.rp { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px 2px 7px; border-radius: 999px; font: 600 11.5px var(--body); vertical-align: 2px; white-space: nowrap; }
+.rp svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.rp.ok { background: var(--good); color: #fff; }
+.rp.due { border: 1.5px dashed var(--good); color: var(--good); background: transparent; }
+.prog-verdict { margin: -2px 0 6px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); font-size: 14px; }
+.hero .step { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); color: #d3dcef; }
+.hero .step.now { background: #fff; border-color: #fff; color: var(--navy); }
+.hero .step.goal { background: transparent; border-color: #8fb6ee; color: #8fb6ee; }
+.hero .arrow { color: #8fb6ee; }
+.step.now { background: var(--navy); border-color: var(--navy); color: #fff; }
+.hero-vis { display: flex; align-items: center; gap: 18px; }
+.hero-vis svg { display: block; width: 190px; height: 190px; flex: none; }
+.hero-vis text { font-family: var(--display); }
+#tiles.tiles { grid-template-columns: minmax(0, .8fr) minmax(0, .8fr) minmax(0, 1.4fr) minmax(0, 1.4fr) minmax(0, 1.05fr); }
+@media (max-width: 1400px) and (min-width: 1001px) { #tiles.tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); } #tiles .tile { grid-column: span 2; } #tiles .fltile { grid-column: span 3; order: 5; } }
+.cardtile .ccwrap { position: relative; width: 100%; max-width: 190px; aspect-ratio: 1.586; margin: 8px 0 8px; }
+.ccimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; z-index: 2; box-shadow: 0 6px 16px rgba(7,29,73,.18); }
+.ccard { position: absolute; inset: 0; border-radius: 8px; padding: 9px 11px; display: grid; grid-template-rows: auto 1fr auto auto; color: #fff; box-shadow: 0 6px 16px rgba(7,29,73,.18); overflow: hidden; }
+.ccard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.28), transparent 45%); pointer-events: none; }
+.cc-top { font: 700 9px var(--display); letter-spacing: .04em; text-align: right; opacity: .9; }
+.cc-chip { width: 22px; height: 16px; border-radius: 3px; background: linear-gradient(135deg, #e9d9a6, #b89a52); align-self: center; }
+.cc-name { font: 700 12px/1.1 var(--display); }
+.cc-sub { font-size: 8.5px; opacity: .8; letter-spacing: .05em; text-transform: uppercase; }
+.k-gold, .k-gold_business { background: linear-gradient(135deg, #d8b36a, #a9803a 60%, #8c6a2f); }
+.k-myflex { background: linear-gradient(135deg, #5d7fb8, #2d4f8f); }
+.k-blue, .k-other { background: linear-gradient(135deg, #1b3a7a, #071d49); }
+.k-FTL { background: linear-gradient(135deg, #d9dde3, #a7aeb8 60%, #8e96a1); color: #1d2a44; }
+.k-SEN { background: linear-gradient(135deg, #e0b36c, #b8843b 60%, #96672b); }
+.k-HON { background: linear-gradient(135deg, #3a3a3c, #1b1b1d); }
+.cc-t { font: 700 13px/1.25 var(--display); color: var(--navy); }
+@media (max-width: 1000px) { #tiles.tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } #tiles .fltile { grid-column: 1 / -1; } }
+.fltile .t-v small { font: 600 12px var(--body); color: var(--muted); }
+.flbar { display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; margin: 6px 0 8px; background: var(--track); }
+.flbar i { display: block; height: 100%; }
+.flrows { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 3px; font-size: 12px; color: #3c4868; }
+.flrows li { display: grid; grid-template-columns: 9px 1fr auto; gap: 6px; align-items: center; }
+.flrows i { width: 8px; height: 8px; border-radius: 2px; }
+.flrows b { font: 700 12.5px var(--display); color: var(--navy); white-space: nowrap; }
+.t-plus { display: inline-block; margin-left: 8px; font: 700 12.5px var(--body); color: var(--good); vertical-align: 3px; }
+.fllist { list-style: none; margin: 8px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: 12px; color: #3c4868; }
+.fllist li { display: grid; grid-template-columns: 40px 1fr auto; gap: 6px; align-items: baseline; }
+.fllist .d { color: var(--muted); }
+.fllist em { font-style: normal; font-weight: 600; color: var(--accent-2); }
+.fllist b { font: 700 12px var(--display); color: var(--navy); white-space: nowrap; }
+.flrows em { font-style: normal; font-weight: 600; color: var(--accent-2); }
+.ring-lg { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 12.5px; color: #d3dcef; min-width: 190px; }
+.ring-lg li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
+.ring-lg i { width: 10px; height: 10px; border-radius: 50%; }
+.ring-lg b { color: #fff; font: 700 13px var(--display); }
+.ring-lg .ring-note { display: block; font-size: 11px; color: #8fa3c9; margin-top: 2px; }
+.opt-hero, .guide-hero { grid-template-columns: 1fr; }
+/* KPI tiles */
+.tiles { display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.tiles.seven { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tiles.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tile { position: relative; background: var(--surface); border-radius: 8px; padding: 16px 16px 14px; min-width: 0; overflow: hidden; box-shadow: var(--shadow); }
+.tile::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tc, var(--navy)); }
+.tile.c1 { --tc: #071d49; } .tile.c2 { --tc: #1f7a4a; } .tile.c3 { --tc: #4f86d8; } .tile.c4 { --tc: #c49a3a; } .tile.c5 { --tc: #c0392b; } .tile.c6 { --tc: #8fb6ee; }
+.t-k { font: 600 10.5px var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.t-v { font: 800 clamp(19px, 1.7vw, 24px)/1.15 var(--display); margin: 8px 0 4px; overflow-wrap: anywhere; color: var(--navy); }
+.t-v.sm { font-size: 18px; }
+.t-v.good { color: var(--good); } .t-v.warn { color: var(--warn); }
+.t-s { font-size: 12px; color: var(--muted); }
+@media (max-width: 1400px) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tiles.seven { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (max-width: 1280px) { .tiles.seven { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .tiles.four, .tiles.seven { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles.seven .tile:last-child { grid-column: span 2; } }
+@media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .t-v { font-size: 21px; } .tile { padding: 14px 12px 12px; } }
+/* Components */
+.kpi { background: var(--surface-2); border: 0; border-radius: 8px; }
+.kpi .v { color: var(--navy); }
+.big { color: var(--navy); }
+.bar { background: var(--track); }
+.bar .cur { background: var(--navy); }
+.bar.qp .cur { background: var(--accent-2); }
+.bar .fc { background: repeating-linear-gradient(135deg, var(--navy) 0 4px, transparent 4px 8px); border-color: var(--navy); opacity: .45; }
+.lever { background: var(--surface-2); border-left-color: var(--navy); }
+.lever.qp { border-left-color: var(--sen); }
+.plan { border-color: var(--line); background: var(--accent-soft); }
+.fl { background: var(--surface); border-color: var(--line); }
+.fl.planned { border-color: #9db8e3; }
+.fl .route, .fl .nums b { color: var(--navy); }
+.offer { background: var(--surface-2); border-color: var(--line); }
+.lv { background: var(--surface); border-color: var(--line); transition: border-color .15s, box-shadow .15s; }
+.lv:hover { border-color: var(--accent-2); box-shadow: var(--shadow); }
+.lv .lv-t { color: var(--navy); }
+.lv .stars { color: var(--sen); }
+.lv .stars .o { color: #d6dbe6; }
+input, select, textarea { background: #fff; border-color: #ccd3e1; border-radius: 6px; color: var(--navy); }
+button { border-color: var(--navy); background: var(--navy); border-radius: 6px; }
+button.sec { background: #fff; color: var(--navy); border-color: var(--navy); }
+button.link { color: var(--navy); text-decoration: underline; text-underline-offset: 2px; }
+.chipbtn { background: #fff; color: var(--navy); border-color: #ccd3e1; }
+.chipbtn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.pill.info { color: var(--navy); border-color: #9db8e3; background: var(--accent-soft); }
+.banner { background: var(--accent-soft); border: 0; border-radius: 8px; }
+.sum { background: var(--accent-soft); border-radius: 8px; }
+.sum .pill { background: #fff; }
+.fsteps > li::before { background: var(--navy); color: #fff; }
+.tip::after { background: var(--navy); color: #fff; }
+.addbtn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 6px; background: var(--navy); color: #fff; font: 700 14px var(--body); }
+details#addPanel > summary::after { content: none; }
+details.panel > summary h2 { font: 700 16px var(--display); color: var(--navy); }
+.onboard { border: 0; box-shadow: inset 4px 0 0 var(--navy), var(--shadow); }
+.main[data-active="guide"] #onboarding, .main[data-active="data"] #onboarding { display: none; }
+.is-empty #view-dash, .is-empty #view-opt, .is-empty #view-cards, .is-empty #view-data > section.card:first-of-type { display: none !important; }
+.chart text { fill: var(--muted); }
+a { color: var(--navy); }
+/* Guide */
+.tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 4px 0 10px; }
+.tbl th { text-align: left; font: 600 10.5px var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.tbl td { padding: 10px; border-bottom: 1px solid var(--line); color: var(--navy); }
+.tbl td:not(:first-child), .tbl th:not(:first-child) { text-align: right; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; }
+.dot.ftl { background: var(--ftl); } .dot.sen { background: var(--sen); } .dot.hon { background: var(--navy); }
+.formula { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 12px; }
+.formula span { padding: 7px 12px; border-radius: 6px; background: var(--accent-soft); font-weight: 600; font-size: 13px; color: var(--navy); }
+.formula b { color: var(--accent-2); font: 800 16px var(--display); }
+.rules { margin: 0; padding-left: 20px; display: grid; gap: 9px; font-size: 13.5px; color: #3c4868; }
+.rules b { color: var(--navy); }
+.gloss { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); }
+.gloss div { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-size: 13px; color: #3c4868; }
+.gloss b { display: block; color: var(--navy); font: 700 13.5px var(--display); margin-bottom: 3px; }
+.feat { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); }
+.feat > div { display: grid; gap: 6px; align-content: start; background: var(--surface-2); border-radius: 8px; padding: 14px; font-size: 13px; color: #3c4868; }
+.feat b { color: var(--navy); font: 700 14px var(--display); }
+.feat code { font: 12.5px var(--body); color: var(--navy); background: var(--accent-soft); border-radius: 6px; padding: 6px 9px; margin-top: 2px; }
+.f-ic { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; background: var(--navy); color: #fff; }
+.f-ic.c4 { background: var(--sen); } .f-ic.c3, .f-ic.c6 { background: var(--accent-2); }
+.f-ic svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.foot { margin: 4px 0 0; }
+.mvs { display: grid; gap: 0; margin-top: 14px; border-top: 1px solid var(--line); }
+.mv { display: flex; justify-content: space-between; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line); font-size: 13.5px; color: #3c4868; }
+.mv b { font: 700 15px var(--display); color: var(--navy); white-space: nowrap; }
+.mv b.muted { color: var(--muted); }
+.nexts { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; counter-reset: nx; }
+.nexts li { counter-increment: nx; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 44px; position: relative; background: var(--surface-2); border-radius: 8px; }
+.nexts li::before { content: counter(nx); position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 22px; height: 22px; border-radius: 6px; background: var(--navy); color: #fff; font: 800 12px/22px var(--display); text-align: center; }
+.nexts li.empty::before { content: none; }
+.nexts li > div { min-width: 0; }
+.nexts b { display: block; font: 700 13.5px var(--display); color: var(--navy); }
+.nexts span { font-size: 12px; color: var(--muted); }
+.nexts .check { flex: none; font-size: 12.5px; white-space: nowrap; color: var(--muted); }
+.nexts .check input { flex: none; }
+
+/* Profile button + modal */
+.profbtn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--navy); border: 1px solid #ccd3e1; border-radius: 999px; padding: 8px 14px 8px 10px; font: 600 13.5px var(--body); box-shadow: var(--shadow); }
+.profbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.profbtn:hover { border-color: var(--navy); }
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
+.modal-bg { position: absolute; inset: 0; background: rgba(7,29,73,.45); }
+.modal-box { position: relative; background: #fff; border-radius: 10px; width: min(760px, 100%); max-height: 88vh; overflow: auto; padding: 22px; box-shadow: 0 20px 60px rgba(7,29,73,.3); }
+.modal-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.modal-h h2 { font: 700 18px var(--display); color: var(--navy); }
+body.modal-open { overflow: hidden; }
+/* Flugbuch */
+.cnum { display: inline-block; min-width: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: rgba(7,29,73,.08); font-size: 11.5px; }
+.chipbtn[aria-pressed="true"] .cnum { background: rgba(255,255,255,.25); }
+#flFilter { margin: 0 0 12px; }
+.fl { border-left-width: 4px; }
+.fl.planned { border-left-color: var(--accent-2); }
+.fl.flown { border-style: solid; border-left-color: var(--sen); background: #fffbf3; }
+.fl.credited { border-style: solid; border-left-color: var(--good); background: #f5faf7; }
+.stp { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--body); vertical-align: 2px; white-space: nowrap; }
+.st-plan { border: 1.5px dashed var(--accent-2); color: var(--accent-2); }
+.st-flown { background: #f6e7c8; color: #7a5410; }
+.st-cred { background: var(--good); color: #fff; }
+.fl .acts { gap: 6px; }
+button.mini { display: inline-flex; align-items: center; gap: 4px; padding: 5px 10px; font: 600 12.5px var(--body); border-radius: 6px; background: #fff; color: var(--navy); border: 1px solid #ccd3e1; }
+button.mini svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+button.mini.strong { background: var(--good); border-color: var(--good); color: #fff; }
+button.mini.ghost { border-color: transparent; color: var(--muted); }
+button.mini:hover { border-color: var(--navy); }
+.arch { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.arch summary h2 { font: 700 15px var(--display); color: var(--navy); }
+/* Backup */
+.io-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); margin: 12px 0; }
+.io-box { display: grid; gap: 8px; align-content: start; background: var(--surface-2); border-radius: 8px; padding: 14px; font-size: 13px; color: #3c4868; }
+.io-box b { font: 700 14px var(--display); color: var(--navy); }
+.io-box button { justify-self: start; }
+.danger-zone { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+/* Card cockpit */
+.cc-hero { grid-template-columns: minmax(0, 1fr) auto; }
+.cc-stats { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); gap: 10px 26px; margin-top: 18px; }
+.cc-stats span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #8fb6ee; }
+.cc-stats b { font: 700 16px var(--display); color: #fff; }
+.cc-big { display: flex; align-items: center; gap: 16px; }
+.ccwrap.big { width: 260px; max-width: 60vw; margin: 0; }
+.ccwrap.big .cc-top { font-size: 12px; } .ccwrap.big .cc-chip { width: 34px; height: 24px; } .ccwrap.big .cc-name { font-size: 18px; } .ccwrap.big .cc-sub { font-size: 11px; }
+.ccwrap.big .ccard { padding: 16px 18px; border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+.cc-next { display: flex; align-items: center; gap: 10px; color: #8fb6ee; font: 700 20px var(--display); opacity: .85; }
+.cc-next .ccwrap { width: 120px; margin: 0; }
+.k-none { background: repeating-linear-gradient(135deg, rgba(255,255,255,.08) 0 8px, transparent 8px 16px); border: 2px dashed rgba(255,255,255,.4); display: grid; place-items: center; }
+.ccwrap { position: relative; width: 120px; aspect-ratio: 1.586; flex: none; }
+.cardtile .ccwrap { width: 100%; max-width: 190px; }
+.exch { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; }
+.exch-h { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted); }
+.exch-h b { color: var(--navy); font: 700 14px var(--display); }
+.exch-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0 8px; }
+.exch-dots i { height: 10px; border-radius: 5px; background: var(--track); }
+.exch-dots i.used { background: var(--navy); } .exch-dots i.ready { background: var(--good); }
+.ccuse { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ccuse li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; align-items: start; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); }
+.ccuse li.done { opacity: .6; }
+.ccuse li.done b { text-decoration: line-through; }
+.ccuse b { display: block; font: 700 13.5px var(--display); color: var(--navy); }
+.ccuse span { font-size: 12.5px; color: #3c4868; }
+.ccuse .ti { width: 20px; height: 20px; border-radius: 50%; background: var(--accent-2); color: #fff; font: 700 12px/20px var(--body); text-align: center; font-style: italic; }
+.ccuse li.tip-i { background: var(--accent-soft); }
+.ccpath { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; position: relative; }
+.ccpath li { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; padding: 12px; border-radius: 8px; background: var(--surface-2); position: relative; }
+.ccpath li .ccwrap { width: 96px; }
+.ccpath li.now { background: var(--accent-soft); }
+.ccpath li + li::before { content: ""; position: absolute; left: 59px; top: -11px; height: 12px; border-left: 2px dashed #9db8e3; }
+.ccpath b { display: block; font: 700 14px var(--display); color: var(--navy); margin-bottom: 2px; }
+.ccpath span { font-size: 12.5px; color: #3c4868; }
+.vd { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font: 600 11px var(--body); vertical-align: 1px; }
+.vd.yes { background: var(--good); color: #fff; } .vd.maybe { border: 1.5px dashed var(--sen); color: #7a5410; } .vd.now { background: var(--navy); color: #fff; }
+.ccpath .ccard, .cmp .ccard, .cc-next .ccard { padding: 6px 8px; border-radius: 6px; }
+.ccpath .cc-top, .cmp .cc-top, .cc-next .cc-top { font-size: 6.5px; }
+.ccpath .cc-chip, .cmp .cc-chip, .cc-next .cc-chip { width: 14px; height: 10px; border-radius: 2px; }
+.ccpath .cc-name, .cmp .cc-name, .cc-next .cc-name { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ccpath .cc-sub, .cmp .cc-sub, .cc-next .cc-sub { font-size: 5.5px; }
+.cmp { table-layout: fixed; }
+.cmp col.lab { width: 200px; }
+.cmp td:first-child { padding-right: 16px; }
+.cmp th .ccwrap { width: 100% !important; max-width: 104px !important; }
+.cmp-wrap { overflow-x: auto; margin: 0 -4px; }
+.cmp { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
+.cmp th { vertical-align: bottom; padding: 8px 8px 12px; text-align: left; font-weight: 400; }
+.cmp th .ccwrap { width: 100%; max-width: 110px; margin-bottom: 8px; }
+.cmp th b { display: block; font: 700 13px var(--display); color: var(--navy); }
+.cmp td { padding: 9px 8px; border-top: 1px solid var(--line); color: #3c4868; vertical-align: top; }
+.cmp td:first-child { font-weight: 600; color: var(--navy); white-space: nowrap; }
+.cmp .me { background: var(--accent-soft); }
+.cmp th.me { border-radius: 8px 8px 0 0; }
+.cmp .yes { color: var(--good); font-weight: 800; } .cmp .no { color: var(--muted); }
+@media (max-width: 1100px) { .cc-hero { grid-template-columns: 1fr; } .cc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .profbtn span { display: none; } .profbtn { padding: 8px; } .ccpath li { grid-template-columns: 72px 1fr; } .ccpath li .ccwrap { width: 72px; } .ccpath li + li::before { left: 47px; } .cc-next { display: none; } }
+
+/* Tools */
+.tool-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.tool-nav a { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #ccd3e1; text-decoration: none; font: 600 13px var(--body); color: var(--navy); }
+.tool-nav a:hover { border-color: var(--navy); }
+.tool { scroll-margin-top: 16px; }
+.tool-out { margin-top: 12px; }
+.tool-out:empty { display: none; }
+.filebtn { display: inline-flex; align-items: center; padding: 9px 14px; border-radius: 6px; background: var(--navy); color: #fff; font: 600 14px var(--body); cursor: pointer; }
+.filebtn input { display: none; }
+.busy { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
+.busy i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--navy); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.tool-err { padding: 10px 12px; border-radius: 8px; background: #fdf3e2; color: #6b4a0c; font-size: 13.5px; }
+.tool-err code, .tool-nav code { background: #fff; padding: 2px 6px; border-radius: 4px; }
+.tool-ok { padding: 10px 12px; border-radius: 8px; background: #e8f4ed; color: var(--good); font-weight: 600; }
+.tbl.conf td:nth-child(2), .tbl.conf td:nth-child(3) { text-align: right; }
+.tbl.awards td:nth-child(3), .tbl.awards td:nth-child(4) { text-align: right; }
+.tbl em { font-style: normal; color: var(--accent-2); font-weight: 600; }
+.tbl tr.best td { background: #e8f4ed; }
+.verdict-box { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; border-radius: 8px; background: var(--surface-2); border-left: 4px solid var(--muted); }
+.verdict-box span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.verdict-box b { font: 800 20px var(--display); color: var(--navy); }
+.verdict-box.ok { border-left-color: var(--good); } .verdict-box.mid { border-left-color: var(--sen); } .verdict-box.bad { border-left-color: var(--bad); }
+.bopts { display: grid; gap: 8px; margin: 10px 0; }
+.bopt { display: grid; grid-template-columns: 80px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
+.bopt b { font: 700 13px var(--display); color: var(--navy); }
+@media (max-width: 640px) { .bopt { grid-template-columns: 1fr 1fr; } .bopt b { grid-column: 1 / -1; } .bopt .tbR { grid-column: 1 / -1; } }
+.year-head { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.year-head div { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; }
+.year-head span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.year-head b { font: 800 20px var(--display); color: var(--navy); }
+.todo { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.todo li { padding: 8px 12px; border-radius: 8px; background: var(--surface-2); border-left: 3px solid var(--accent-2); font-size: 13.5px; }
+.todo li.ok { border-left-color: var(--good); } .todo li.warn { border-left-color: var(--sen); }
+.ai { background: var(--surface-2); border-radius: 8px; padding: 12px 14px; font-size: 14px; color: #2b3757; }
+.ai p { margin: 0 0 8px; } .ai ul { margin: 0 0 8px; padding-left: 18px; } .ai b { color: var(--navy); }
+textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
+/* Phone: bottom tab bar */
+@media (max-width: 1100px) { .hero { grid-template-columns: 1fr; } .hero-vis { justify-self: start; } }
+@media (max-width: 899px) {
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .side { position: fixed; z-index: 30; top: auto; bottom: 0; left: 0; right: 0; height: auto; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); flex-direction: row; border-right: 0; border-top: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 -4px 18px rgba(7,29,73,.08); }
+  .logo, .side-foot { display: none; }
+  .nav { grid-template-columns: repeat(6, 1fr); width: 100%; }
+  .nav-b span { white-space: normal; line-height: 1.15; font-size: 10.5px; }
+  .nav-b { position: relative; flex-direction: column; gap: 3px; padding: 7px 4px; font-size: 11.5px; text-align: center; justify-content: center; }
+  .nav-n { position: absolute; margin: 0; top: 3px; left: calc(50% + 6px); padding: 1px 6px; font-size: 10px; }
+  .main { padding: 18px 14px 96px; gap: 14px; }
+  .main > #dash, .view { gap: 14px; }
+  .h1 { font-size: 22px; }
+  .hero { padding: 22px 18px; }
+  .hero-title { font-size: 24px; }
+  .hero-vis { flex-direction: column; align-items: stretch; justify-self: stretch; }
+  .hero-vis svg { width: 160px; height: 160px; align-self: center; }
+  .card { padding: 16px; }
+}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="topbar-in">
-    <div class="brandname">Miles &amp; More Status-Tracker<small id="topYear">Noch keine Daten</small></div>
-    <div class="statusbar">
-      <span class="badge" id="statusBadge"><i></i><span>Status unbekannt</span></span>
-      <span class="badge save" id="saveChip">Lokal</span>
+<div class="app">
+  <aside class="side" aria-label="Navigation">
+    <div class="logo"><span class="logo-m">M</span><div><b>M&amp;M Cockpit</b><small id="sideName">Miles &amp; More</small></div></div>
+    <nav class="nav" role="tablist" aria-label="Bereiche">
+      <button type="button" class="nav-b" role="tab" data-nav="dash" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Dashboard</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="data" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-7-5.5 13-3.5-5.5z"/><path d="M12.5 14l9-7.5"/></svg><span>Flugbuch &amp; Daten</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="cards" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg><span>Kreditkarten</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="tools" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5L17 4l3 3-2.5 2.5"/></svg><span>Tools</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="opt" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Meilen optimieren</span><em class="nav-n" id="navCount" hidden></em></button>
+      <button type="button" class="nav-b" role="tab" data-nav="guide" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/></svg><span>Quick Guide</span></button>
+    </nav>
+    <div class="side-foot">
+      <b>Datenstand</b>
+      <span id="topYear">Noch keine Daten</span>
+      <span id="sideSource"></span>
+      <span class="save-l">Speicher: <span id="saveChip">Lokal</span></span>
+      <span class="muted-s">Regeln Stand 15.11.2026</span>
     </div>
-  </div>
-</div>
+  </aside>
 
-<div class="wrap">
-  <section class="card onboard" id="onboarding" aria-labelledby="h-start" hidden>
+  <main class="main" id="main" data-active="dash">
+
+    <header class="head">
+      <div>
+        <h1 class="h1">Miles &amp; More <span class="grad">Cockpit</span> <span id="headYear"></span></h1>
+      </div>
+      <button type="button" class="profbtn" id="profBtn" data-open-profile><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profil &amp; Kontostand</span></button>
+    </header>
+
+    <section class="card onboard" id="onboarding" aria-labelledby="h-start" hidden>
     <h2 id="h-start">So kommen deine Daten in den Tracker</h2>
     <p class="note">Der Tracker ist leer und enthält keine Beispieldaten. Alle Zahlen, die hier später stehen, kommen aus deinem Miles &amp; More Konto oder von dir.</p>
     <ol class="steps">
@@ -224,24 +549,34 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     </ol>
   </section>
 
-  <div id="dash" class="wrap" style="padding:0">
-    <div class="banner" id="profileBanner" hidden>
+    <div id="dash">
+      <section class="view" data-view="dash" id="view-dash">
+        <div class="banner" id="profileBanner" hidden>
       <span id="profileBannerText">Dein Profil ist noch unvollständig.</span>
       <button type="button" class="sec" id="openProfile">Profil ergänzen</button>
     </div>
 
-    <div class="grid2">
-      <section class="card" aria-labelledby="h-hero">
-        <div class="eyebrow" id="h-hero">Status-Prognose <span id="yearLabel"></span></div>
-        <div class="hello" id="hello">Hallo</div>
-        <div class="verdict" id="verdict"></div>
-        <div class="path" id="path"></div>
-        <div class="meter">
-          <div class="meter-head"><span class="meter-label">Points</span><span class="big" id="pBig">0</span></div>
+
+        <div class="hero">
+          <div class="hero-txt">
+            <div class="kicker" id="h-hero">Miles &amp; More · Status <span id="yearLabel"></span></div>
+            <div class="hero-title" id="hello">Hallo</div>
+            <div class="hero-sub" id="verdict"></div>
+          </div>
+          <div class="hero-vis" id="heroRing"></div>
+        </div>
+
+        <div class="tiles four" id="tiles"></div>
+
+        <div class="grid2">
+          <section class="card" aria-labelledby="h-prog">
+            <div class="card-h"><h2 id="h-prog">Prognose</h2><span class="card-sub">mit geplanten Flügen bis 31.12.</span></div>
+            <div class="meter">
+          <div class="meter-head"><span class="meter-label">Points <span class="reach" id="pReach"></span></span><span class="big" id="pBig">0</span></div>
           <div class="bar" id="pBar"></div>
         </div>
         <div class="meter">
-          <div class="meter-head"><span class="meter-label">Qualifying Points</span><span class="big" id="qBig">0</span></div>
+          <div class="meter-head"><span class="meter-label">Qualifying Points <span class="reach" id="qReach"></span></span><span class="big" id="qBig">0</span></div>
           <div class="bar qp" id="qBar"></div>
         </div>
         <div class="legend">
@@ -250,59 +585,30 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
           <span><i class="sw" style="background:var(--ftl)"></i>Frequent Traveller</span>
           <span><i class="sw" style="background:var(--sen)"></i>Senator</span>
         </div>
-      </section>
-
-      <section class="card" aria-labelledby="h-year">
-        <h2 id="h-year">Jahresverlauf</h2>
-        <p class="note" id="chartNote">Punkt: heute im Konto und geflogen. Gestrichelt: Prognose mit geplanten Flügen bis 31.12.</p>
-        <div id="chart"></div>
-        <div class="kpis" id="kpis"></div>
-      </section>
-    </div>
-
-    <div class="grid2 even">
-      <section class="card" aria-labelledby="h-miles">
-        <h2 id="h-miles">Meilen</h2>
-        <div class="kpis" id="milesKpis"></div>
-        <p class="note">Meilen aus geplanten Flügen: Flugpreis ohne Steuern × Faktor (4 ohne Status, 6 auf LH, LX, OS und Partnern mit Faktor 6, sonst 5). Partnertickets nach Meilenrechner.</p>
-      </section>
-      <section class="card" aria-labelledby="h-card">
-        <h2 id="h-card">Kreditkarte</h2>
-        <div id="cardBox"></div>
-      </section>
-    </div>
-
-    <section class="card" aria-labelledby="h-opt">
-      <h2 id="h-opt">Optimierung</h2>
-      <ul class="levers" id="levers"></ul>
-      <div class="plan" id="plan" hidden></div>
-    </section>
-
-    <section class="card" aria-labelledby="h-all" id="allLevers">
-      <h2 id="h-all">Alle Optimierungen</h2>
-      <p class="note" id="lvSummary"></p>
-      <div class="lvbars" id="lvBars"></div>
-      <div class="lvfilter" role="group" aria-label="Filter">
-        <div class="chips" id="lvCats"></div>
-        <div class="row-actions">
-          <label for="lvMin" class="inline"><span>Bewertung</span><select id="lvMin"><option value="1">alle</option><option value="3">ab ★★★</option><option value="4">ab ★★★★</option><option value="5">nur ★★★★★</option></select></label>
-          <label class="check" for="lvFit"><input type="checkbox" id="lvFit" checked> nur passende</label>
-          <label for="lvSort" class="inline"><span>Sortierung</span><select id="lvSort"><option value="rating">Bewertung</option><option value="effort">Aufwand</option><option value="cat">Kategorie</option></select></label>
+          </section>
+          <section class="card" aria-labelledby="h-year">
+            <div class="card-h"><h2 id="h-year">Jahresverlauf</h2><span class="card-sub" id="chartNote">gestrichelt: Prognose</span></div>
+            <div id="chart"></div>
+          </section>
         </div>
-      </div>
-      <div class="lvlist" id="lvList"></div>
-      <details class="panel" id="lvArchive" style="margin-top:14px">
-        <summary><h2 style="font-size:15px" id="lvArchiveTitle">Erledigt</h2></summary>
-        <div class="lvlist" id="lvDone"></div>
-      </details>
-    </section>
 
-    <section class="card" aria-labelledby="h-fl">
-      <h2 id="h-fl">Flüge und Gutschriften</h2>
-      <p class="note">Hier steht nur, was noch nicht im Konto ist: geplante Flüge und geflogene, aber noch nicht gutgeschriebene.</p>
+      </section>
+
+      <section class="view keep-empty-view" data-view="data" id="view-data" hidden>
+        <div class="hero opt-hero">
+          <div class="hero-txt">
+            <div class="kicker">Flugbuch &amp; Daten</div>
+            <div class="hero-title">Alles, was in dein Cockpit kommt. <span class="grad"></span></div>
+            <div class="hero-sub">Geflogene und geplante Flüge, Gutschriften ohne Flug, Kontostand und Profil sowie Import und Export.</div>
+          </div>
+        </div>
+        <section class="card" aria-labelledby="h-fl">
+      <div class="card-h"><h2 id="h-fl">Flugbuch</h2><span class="card-sub" id="flSub"></span></div>
+      <div class="chips" id="flFilter" role="group" aria-label="Filter"></div>
+      <p class="note">„Geflogen“ zählt sofort im Dashboard. „Gutgeschrieben“ übernimmt die Werte in deinen Kontostand und legt den Eintrag ins Archiv.</p>
       <div class="flights" id="log"></div>
       <details class="panel" id="addPanel" style="margin-top:14px">
-        <summary><h2 style="font-size:15px">Eintrag hinzufügen</h2></summary>
+        <summary><span class="addbtn">+ Flug oder Gutschrift hinzufügen</span></summary>
         <div class="tabs" role="tablist" style="margin-bottom:12px">
           <button class="tab" role="tab" type="button" id="tabFlight" aria-selected="true">Flug</button>
           <button class="tab" role="tab" type="button" id="tabGround" aria-selected="false">Ohne Flug</button>
@@ -361,16 +667,290 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
           <div class="row-actions"><button type="submit">Eintrag speichern</button></div>
         </form>
       </details>
+      <details class="panel arch" id="flArchive"><summary><h2 id="flArchTitle">Archiv</h2></summary><p class="note">Gutgeschriebene Einträge. „Zurückholen“ nimmt die Werte wieder aus dem Kontostand.</p><div class="flights" id="logArch"></div></details>
     </section>
 
-    <section class="card">
-      <details class="panel" id="profilePanel">
-        <summary><h2>Profil und Kontostand</h2></summary>
-        <div class="form">
+        <section class="card">
+    <div id="ioDetails">
+      <div class="card-h"><h2>Sicherung und Übertragung</h2><span class="card-sub">für Notfälle und für Claude</span></div>
+      <p class="note">Normal brauchst du das nicht: Das Cockpit speichert jede Änderung automatisch (unten links unter „Speicher“). Dieser Bereich ist für zwei Fälle da.</p>
+      <div class="io-grid">
+        <div class="io-box">
+          <b>1. Sicherung kopieren</b>
+          <span>Kopiert alle Daten des Cockpits als Text: Kontostand, Profil, Flüge, Haken. Nutze ihn als Backup oder füge ihn in einen Chat mit Claude ein, damit Claude mit deinen echten Zahlen rechnet.</span>
+          <button type="button" id="btnExport">Sicherung kopieren</button>
+        </div>
+        <div class="io-box">
+          <b>2. Sicherung einspielen</b>
+          <span>Füge einen solchen Text unten ein und tippe auf „Einspielen“. Achtung: Er ersetzt alle aktuellen Daten im Cockpit.</span>
+          <button type="button" class="sec" id="btnImport">Einspielen</button>
+        </div>
+      </div>
+      <textarea id="io" aria-label="Sicherungstext" placeholder="Hier erscheint die Sicherung, oder du fügst eine ein."></textarea>
+      <div class="note" id="ioMsg" aria-live="polite"></div>
+      <div class="danger-zone"><span>Alles löschen und neu anfangen</span><button type="button" class="danger" id="btnReset">Alles leeren</button></div>
+    </div>
+  </section>
+      </section>
+
+      <section class="view" data-view="cards" id="view-cards" hidden>
+        <div class="hero cc-hero" id="ccHero"></div>
+        <div class="grid2">
+          <section class="card" aria-labelledby="h-ccuse">
+            <div class="card-h"><h2 id="h-ccuse">So holst du das Maximum raus</h2><span class="card-sub">abhaken wie bei „Meilen optimieren“</span></div>
+            <div id="ccExch"></div>
+            <ul class="ccuse" id="ccUse"></ul>
+          </section>
+          <section class="card" aria-labelledby="h-ccpath">
+            <div class="card-h"><h2 id="h-ccpath">Nächstes Kartenlevel</h2><span class="card-sub">lohnt sich das?</span></div>
+            <ol class="ccpath" id="ccPath"></ol>
+          </section>
+        </div>
+        <section class="card" aria-labelledby="h-cccmp">
+          <div class="card-h"><h2 id="h-cccmp">Alle Miles &amp; More Kreditkarten im Vergleich</h2><span class="card-sub">Deutsche Bank, Stand 16.11.2026</span></div>
+          <div class="cmp-wrap" id="ccCompare"></div>
+          <p class="note">Das volle Versicherungspaket (Reiserücktritt, Auslandskranken, Mietwagen) haben die Gold- und Statuskarten. Gebühren für Senator- und HON-Circle-Karte und aktuelle Boni bitte beim Anbieter prüfen. Quellen: <a href="https://reisetopia.de/kreditkarten/miles-and-more-kreditkarte/" target="_blank" rel="noopener">reisetopia</a>, <a href="https://meilenoptimieren.com/aktuelle-angebote/" target="_blank" rel="noopener">meilenoptimieren</a>.</p>
+        </section>
+          <section class="card" aria-labelledby="h-miles">
+        <div class="card-h"><h2 id="h-miles">Meilen</h2><span class="card-sub">Prämienwährung</span></div>
+        <div class="kpis" id="milesKpis"></div>
+        <div class="mvs" id="milesValue"></div>
+        <p class="note">Meilen aus geplanten Flügen: Flugpreis ohne Steuern × Faktor (4 als Member, 6 auf LH, LX, OS und Partnern mit Faktor 6, sonst 5). Partnertickets nach Meilenrechner.</p>
+      </section>
+      </section>
+
+      <section class="view" data-view="tools" id="view-tools" hidden>
+        <div class="hero opt-hero">
+          <div class="hero-txt">
+            <div class="kicker">Tools</div>
+            <div class="hero-title">Die Plugin-Workflows. <span class="grad">Direkt hier.</span></div>
+            <div class="hero-sub">Einrichten, Prämien suchen, Meilen oder bar, Buchung prüfen, Jahresend-Check und Fragen an Claude. Rechnen läuft direkt im Cockpit, für Screenshots, Suche und Fragen nutzt das Cockpit Claude.</div>
+          </div>
+        </div>
+        <div class="tool-nav" id="toolNav">
+          <a href="#t-setup">Einrichten</a><a href="#t-award">Prämiensuche</a><a href="#t-cash">Meilen oder bar</a><a href="#t-book">Buchung prüfen</a><a href="#t-year">Jahresend-Check</a><a href="#t-ask">Frag Claude</a>
+        </div>
+
+        <section class="card tool" id="t-setup">
+          <div class="card-h"><h2>Einrichten und Kontostand aktualisieren</h2><span class="card-sub">Skill mm-setup</span></div>
+          <p class="note">Lade einen Screenshot der Miles &amp; More Startseite oder der App hoch. Claude liest Status, Points, Qualifying Points, HON Circle Points und Meilen ab. Du bestätigst, bevor etwas übernommen wird. Keine Passwörter, keine Kartennummern.</p>
+          <div class="row-actions"><label class="filebtn"><input type="file" id="tsFile" accept="image/*" multiple>Screenshot wählen</label><button type="button" class="sec" data-open-profile>Selbst eintragen</button></div>
+          <div class="tool-out" id="tsOut"></div>
+        </section>
+
+        <section class="card tool" id="t-award">
+          <div class="card-h"><h2>Prämienflug suchen</h2><span class="card-sub">Skill mm-award-search · Seats.aero, bis 60 Tage im Voraus</span></div>
+          <div class="fields">
+            <label for="taFrom">Von<input id="taFrom" value="FRA" maxlength="40" autocapitalize="characters"></label>
+            <label for="taTo">Nach<input id="taTo" placeholder="JFK, NRT" maxlength="40" autocapitalize="characters"></label>
+            <label for="taStart">Ab<input type="date" id="taStart"></label>
+            <label for="taEnd">Bis<input type="date" id="taEnd"></label>
+            <label for="taCabin">Kabine<select id="taCabin"><option value="business">Business</option><option value="first">First</option><option value="premium">Premium Economy</option><option value="economy">Economy</option></select></label>
+            <label for="taRate"><span>USD je EUR <button type="button" class="tip" data-tip="Steuern kommen in USD. Umrechnung mit diesem Kurs, bitte bei Bedarf an den aktuellen EZB-Kurs anpassen.">i</button></span><input type="number" id="taRate" value="1.10" step="0.01" min="0.5"></label>
+          </div>
+          <div class="row-actions" style="margin-top:10px"><button type="button" id="taGo">Suchen</button><span class="note">Mehrere Flughäfen mit Komma. Nur Miles &amp; More Prämien.</span></div>
+          <div class="tool-out" id="taOut"></div>
+        </section>
+
+        <section class="card tool" id="t-cash">
+          <div class="card-h"><h2>Meilen oder bar?</h2><span class="card-sub">Skill mm-cash-vs-miles</span></div>
+          <div class="fields">
+            <label for="tcCash">Barpreis (€)<input type="number" id="tcCash" min="0" inputmode="decimal" placeholder="2900"></label>
+            <label for="tcMiles">Meilenpreis<input type="number" id="tcMiles" min="0" inputmode="numeric" placeholder="70000"></label>
+            <label for="tcFee">Zuzahlung bei Prämie (€)<input type="number" id="tcFee" min="0" inputmode="decimal" placeholder="450"></label>
+            <label for="tcFare"><span>Flugpreis ohne Steuern (€) <button type="button" class="tip" data-tip="Für die Meilen, die dir beim Barzahlen entgehen. Leer lassen, dann rechne ich mit 70 % des Barpreises.">i</button></span><input type="number" id="tcFare" min="0" inputmode="decimal" placeholder="optional"></label>
+          </div>
+          <div class="tool-out" id="tcOut"></div>
+        </section>
+
+        <section class="card tool" id="t-book">
+          <div class="card-h"><h2>Buchung prüfen und Meilen berechnen</h2><span class="card-sub">Skills mm-booking-check und mm-earn-miles</span></div>
+          <p class="note">Bis zu drei Verbindungen vergleichen. Strecke mit allen Umstiegen, z. B. HAM-MUC-JFK. Airline ist die durchführende.</p>
+          <div class="bopts" id="tbOpts"></div>
+          <div class="row-actions"><label for="tbCabin" class="inline"><span>Kabine</span><select id="tbCabin"><option value="Y">Economy</option><option value="W">Premium Economy</option><option value="J">Business</option><option value="F">First</option></select></label><label for="tbCo2" class="inline"><span>CO₂-Paket</span><select id="tbCo2"><option value="0">ohne</option><option value="40">+40 %</option><option value="80">+80 %</option></select></label></div>
+          <div class="tool-out" id="tbOut"></div>
+        </section>
+
+        <section class="card tool" id="t-year">
+          <div class="card-h"><h2>Jahresend-Check und Statusplan</h2><span class="card-sub">Skills mm-year-end-check und mm-status-planner</span></div>
+          <div class="tool-out" id="tyOut"></div>
+          <div class="row-actions"><button type="button" class="sec" id="tyAsk">Ausführlichen Plan von Claude</button></div>
+          <div class="tool-out" id="tyAi"></div>
+        </section>
+
+        <section class="card tool" id="t-ask">
+          <div class="card-h"><h2>Frag Claude</h2><span class="card-sub">Skill mm-booking-rules und alles andere</span></div>
+          <p class="note">Claude kennt deinen Stand aus dem Cockpit. Beispiele: „Kann ich mit Meilen auf Air China upgraden?“, „Lohnt sich ein Stopover in Tokio?“</p>
+          <textarea id="tqIn" class="ask" placeholder="Deine Frage"></textarea>
+          <div class="row-actions"><button type="button" id="tqGo">Fragen</button></div>
+          <div class="tool-out" id="tqOut"></div>
+        </section>
+      </section>
+
+      <section class="view" data-view="opt" id="view-opt" hidden>
+        <div class="hero opt-hero">
+          <div class="hero-txt">
+            <div class="kicker">Meilen optimieren</div>
+            <div class="hero-title">Jeder Hebel. <span class="grad">Bewertet.</span></div>
+            <div class="hero-sub" id="lvSummary"></div>
+          </div>
+        </div>
+        <div class="tiles four" id="optTiles"></div>
+        <div class="grid2">
+          <section class="card" aria-labelledby="h-opt">
+      <div class="card-h"><h2 id="h-opt">Dein Weg zum Status</h2><span class="card-sub">aus deinen Flügen berechnet</span></div>
+      <ul class="levers" id="levers"></ul>
+      <div class="plan" id="plan" hidden></div>
+    </section>
+          <section class="card" aria-labelledby="h-lvp">
+            <div class="card-h"><h2 id="h-lvp">Fortschritt je Kategorie</h2><span class="card-sub">erledigt vs. offen</span></div>
+            <div class="lvbars" id="lvBars"></div>
+            <div class="eyebrow" style="margin-top:18px">Als Nächstes, passend zu dir</div>
+            <ol class="nexts" id="lvNext"></ol>
+          </section>
+        </div>
+        <section class="card" aria-labelledby="h-all" id="allLevers">
+      <div class="card-h"><h2 id="h-all">Alle Optimierungen</h2><span class="card-sub">Filter und abhaken</span></div>
+      <div class="lvfilter" role="group" aria-label="Filter">
+        <div class="chips" id="lvCats"></div>
+        <div class="row-actions">
+          <label for="lvMin" class="inline"><span>Bewertung</span><select id="lvMin"><option value="1">alle</option><option value="3">ab ★★★</option><option value="4">ab ★★★★</option><option value="5">nur ★★★★★</option></select></label>
+          <label class="check" for="lvFit"><input type="checkbox" id="lvFit" checked> nur passende</label>
+          <label for="lvSort" class="inline"><span>Sortierung</span><select id="lvSort"><option value="rating">Bewertung</option><option value="effort">Aufwand</option><option value="cat">Kategorie</option></select></label>
+        </div>
+      </div>
+      <div class="lvlist" id="lvList"></div>
+      <details class="panel" id="lvArchive" style="margin-top:14px">
+        <summary><h2 style="font-size:15px" id="lvArchiveTitle">Erledigt</h2></summary>
+        <div class="lvlist" id="lvDone"></div>
+      </details>
+    </section>
+      </section>
+    </div>
+
+      <section class="view" data-view="guide" id="view-guide" aria-labelledby="h-guide" hidden>
+        <div class="hero guide-hero">
+          <div class="hero-txt">
+            <div class="kicker">Quick Guide</div>
+            <h2 class="hero-title" id="h-guide">Miles &amp; More in <span class="grad">5 Minuten.</span></h2>
+            <p class="hero-sub">Die Basics, die wichtigsten Begriffe und was dieses Cockpit für dich rechnet. Stand der Regeln: 15.11.2026.</p>
+          </div>
+        </div>
+
+        <div class="tiles four">
+          <div class="tile c1"><div class="t-k">Zwei Währungen</div><div class="t-v sm">Meilen ≠ Points</div><div class="t-s">Meilen zum Einlösen, Points für den Status</div></div>
+          <div class="tile c2"><div class="t-k">Kalenderjahr</div><div class="t-v sm">1.1. bis 31.12.</div><div class="t-s">Points und QP starten jedes Jahr bei null</div></div>
+          <div class="tile c3"><div class="t-k">Engpass</div><div class="t-v sm">Qualifying Points</div><div class="t-s">nur von Lufthansa Group und Miles &amp; More Airlines</div></div>
+          <div class="tile c4"><div class="t-k">Bester Wert</div><div class="t-v sm">ab 1,5 Cent</div><div class="t-s">je Meile, meist Business auf der Langstrecke</div></div>
+        </div>
+
+        <div class="grid2 even">
+          <section class="card">
+            <div class="card-h"><h2>Status-Schwellen</h2><span class="card-sub">pro Kalenderjahr</span></div>
+            <table class="tbl">
+              <thead><tr><th>Status</th><th>Points</th><th>davon QP</th></tr></thead>
+              <tbody>
+                <tr><td><span class="dot ftl"></span>Frequent Traveller</td><td>650</td><td>325</td></tr>
+                <tr><td><span class="dot sen"></span>Senator</td><td>2.000</td><td>1.000</td></tr>
+                <tr><td><span class="dot hon"></span>HON Circle</td><td colspan="2">6.000 HON Circle Points</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Ein erreichter Status gilt bis Ende Februar des übernächsten Jahres. Wer 2026 qualifiziert, hat Status bis 28.02.2028.</p>
+          </section>
+          <section class="card">
+            <div class="card-h"><h2>Points je Segment</h2><span class="card-sub">QP-Airlines</span></div>
+            <table class="tbl">
+              <thead><tr><th></th><th>Economy</th><th>Premium Eco</th><th>Business</th><th>First</th></tr></thead>
+              <tbody>
+                <tr><td>Europa</td><td>20</td><td>20</td><td>40</td><td>40</td></tr>
+                <tr><td>Langstrecke</td><td>60</td><td>80</td><td>200</td><td>400</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Jedes Segment zählt einzeln. HAM-MUC-JFK sind zwei Segmente. Business und First bringen zusätzlich HON Circle Points.</p>
+          </section>
+        </div>
+
+        <div class="grid2 even">
+          <section class="card">
+            <div class="card-h"><h2>Meilen pro Flug</h2><span class="card-sub">Lufthansa-Group-Tickets</span></div>
+            <div class="formula"><span>Flugpreis ohne Steuern</span><b>×</b><span>Faktor</span><b>=</b><span>Prämienmeilen</span></div>
+            <table class="tbl">
+              <thead><tr><th>Dein Status</th><th>Faktor</th></tr></thead>
+              <tbody>
+                <tr><td>Member</td><td>4</td></tr>
+                <tr><td>mit Status, Lufthansa, SWISS, Austrian und Partner mit Faktor 6</td><td>6</td></tr>
+                <tr><td>mit Status, übrige Miles &amp; More Airlines</td><td>5</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Tickets einer Partner-Airline (z. B. auf united.com gebucht) bringen Meilen nach Distanz. Den Wert zeigt der Meilenrechner auf miles-and-more.com.</p>
+          </section>
+          <section class="card">
+            <div class="card-h"><h2>Faustregeln</h2><span class="card-sub">die wichtigsten acht</span></div>
+            <ol class="rules">
+              <li><b>QP-Airline wählen.</b> Lufthansa, SWISS, Austrian, Brussels, Eurowings, LOT, ITA, Croatia und Luxair bringen QP. Partner wie United nur Points.</li>
+              <li><b>Umsteigen zählt doppelt.</b> Zwei Segmente bringen doppelte Points und QP.</li>
+              <li><b>CO₂-Paket gezielt nutzen.</b> Bis +80 % Points und QP, auch nachträglich für Flüge des laufenden Jahres.</li>
+              <li><b>Kartentausch ab 5.000 Kartenmeilen.</b> Je Paket 20 Points und 20 QP, bis 100 im Jahr.</li>
+              <li><b>Nicht knapp ans Jahresende planen.</b> Gutschriften dauern Tage bis Wochen.</li>
+              <li><b>Fehlende Flüge nachtragen.</b> Bis 6 Monate rückwirkend, in der App per Bordkarte.</li>
+              <li><b>Nie unter 1 Cent je Meile einlösen.</b> Sachprämien und Europa-Economy liegen meist darunter.</li>
+              <li><b>Meilen nur mit Ziel kaufen.</b> Bundle&amp;Go lohnt sich nur für eine konkrete Prämie.</li>
+            </ol>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-h"><h2>Begriffe</h2><span class="card-sub">von A wie Award bis Z wie Zuzahlung</span></div>
+          <div class="gloss">
+            <div><b>Prämienmeilen</b>Die Währung zum Einlösen für Flüge, Upgrades und Prämien. Mit Status oder Miles &amp; More Kreditkarte verfallen sie nicht.</div>
+            <div><b>Points</b>Zählen für den Status im Kalenderjahr. Kommen aus Flügen, Kartentausch und einigen Partnern.</div>
+            <div><b>Qualifying Points (QP)</b>Der Teil der Points, der von Lufthansa Group oder Miles &amp; More Airlines stammt. Die Mindestmenge ist der eigentliche Engpass.</div>
+            <div><b>HON Circle Points (HCP)</b>Nur aus Business und First auf QP-Airlines. 6.000 im Jahr für HON Circle.</div>
+            <div><b>Segment</b>Ein einzelner Start und eine Landung. Jedes Segment bringt eigene Points.</div>
+            <div><b>Durchführende Airline</b>Wer das Flugzeug wirklich fliegt („Durchgeführt von“). Sie entscheidet über QP.</div>
+            <div><b>Ausstellende Airline</b>Wessen Ticketnummer auf der Buchung steht. Sie entscheidet über die Meilenformel.</div>
+            <div><b>Faktor</b>Meilen je Euro Flugpreis ohne Steuern: 4, 5 oder 6 je nach Status und Airline.</div>
+            <div><b>CO₂-Paket</b>Kompensation gegen Aufpreis. Bringt bis +80 % Points und QP, bei HCP höchstens +20 %.</div>
+            <div><b>Green Fare</b>Tarif mit +20 % in Europa und +10 % auf der Langstrecke. Nicht mit dem CO₂-Paket kombinierbar.</div>
+            <div><b>PlanetBlu</b>Bonuspaket nur bei Eurowings: +5, +10 oder +50 % Points und QP.</div>
+            <div><b>Kartentausch</b>Kartenumsatz-Meilen in Statuspunkte: 5.000 Meilen = 20 Points + 20 QP.</div>
+            <div><b>eVoucher</b>Upgrade-Gutschein für Statuskunden. Alternativ in 50 Points, QP und HCP tauschbar.</div>
+            <div><b>Express Rail</b>Bahnfahrt mit Lufthansa-Flugnummer. Zählt wie ein Segment.</div>
+            <div><b>Meilenschnäppchen</b>Monatlich rabattierte Prämienflüge auf ausgewählten Strecken.</div>
+            <div><b>Flex-Prämie</b>Prämienflug, der kostenlos storniert werden kann. Kostet oft etwas mehr Meilen.</div>
+            <div><b>Stopover</b>Zwischenstopp von mehr als 24 Stunden auf einer Prämienreise.</div>
+            <div><b>Cent je Meile</b>(Barpreis − Zuzahlung) ÷ Meilen. Der Maßstab, ob sich eine Einlösung lohnt.</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><h2>Was dieses Cockpit kann</h2><span class="card-sub">und was du Claude fragen kannst</span></div>
+          <div class="feat">
+            <div><span class="f-ic c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Dashboard</b><span>Kontostand, Prognose bis 31.12., geplante Flüge gestrichelt, Kreditkarte und Kartentausch.</span><code>„Trag meinen Flug HAM-MUC-JFK am 3.3. ein.“</code></div>
+            <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Meilen optimieren</b><span>57 Hebel mit Bewertung, gefiltert nach deinem Profil. Erledigtes abhaken und archivieren.</span><code>„Was kann ich noch optimieren?“</code></div>
+            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Buchung prüfen</b><span>Vor dem Kauf: welche Airline, welches Bonuspaket, Kosten je Statuspunkt.</span><code>„Ich muss nach Mailand. Was soll ich buchen?“</code></div>
+            <div><span class="f-ic c4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><b>Prämien finden</b><span>Freie Prämienplätze über Seats.aero und der Wert je Meile in Cent.</span><code>„Business-Prämien FRA–Tokio im März?“</code></div>
+            <div><span class="f-ic c5"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><b>Jahresend-Check</b><span>Ab Oktober eine datierte To-do-Liste, damit der Status nicht knapp verpasst wird.</span><code>„Reicht es dieses Jahr noch?“</code></div>
+            <div><span class="f-ic c6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.5z"/></svg></span><b>Daten aktualisieren</b><span>Neuer Kontostand per Screenshot oder Login, bei dem Claude nur abliest.</span><code>„Aktualisiere meinen Tracker.“</code></div>
+          </div>
+        </section>
+
+        <p class="note foot">Quellen: <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html" target="_blank" rel="noopener">miles-and-more.com</a>, <a href="https://meilenoptimieren.com/" target="_blank" rel="noopener">meilenoptimieren.com</a>, <a href="https://reisetopia.de/guides/wert-einer-miles-and-more-meile/" target="_blank" rel="noopener">reisetopia</a>. Prognosen sind Schätzungen, das Miles &amp; More Konto ist verbindlich. Inoffizielles Werkzeug, keine Verbindung zu Lufthansa oder Miles &amp; More.</p>
+      </section>
+  </main>
+</div>
+
+<div class="modal" id="profileModal" hidden role="dialog" aria-modal="true" aria-labelledby="h-prof">
+  <div class="modal-bg" data-close-modal></div>
+  <div class="modal-box">
+    <div class="modal-h"><h2 id="h-prof">Profil &amp; Kontostand</h2><button type="button" class="icon" data-close-modal aria-label="Schließen">✕</button></div>
+    <p class="note">Änderungen speichern sofort. Den Kontostand findest du in der Miles &amp; More App auf der Startseite.</p>
+    <details class="panel" id="profilePanel" open hidden><summary>Profil</summary></details>
+    <div class="form">
           <div class="fields">
             <label for="pName">Vorname<input id="pName" autocomplete="given-name"></label>
             <label for="pHome">Heimatflughafen<input id="pHome" placeholder="HAM" maxlength="3" autocomplete="off"></label>
-            <label for="aStatus">Aktueller Status<select id="aStatus"><option value="BASE">ohne Status</option><option value="FTL">Frequent Traveller</option><option value="SEN">Senator</option><option value="HON">HON Circle</option></select></label>
+            <label for="aStatus">Aktueller Status<select id="aStatus"><option value="BASE">Member</option><option value="FTL">Frequent Traveller</option><option value="SEN">Senator</option><option value="HON">HON Circle</option></select></label>
             <label for="aValid">Status gültig bis<input type="date" id="aValid"></label>
             <label for="aYear">Qualifikationsjahr<select id="aYear"></select></label>
             <label for="aTarget">Ziel<select id="aTarget"><option value="FTL">Frequent Traveller</option><option value="SEN">Senator</option></select></label>
@@ -385,7 +965,7 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
           <div class="eyebrow">Kreditkarte</div>
           <div class="fields">
             <label for="cType">Miles &amp; More Kreditkarte<select id="cType">
-              <option value="">bitte wählen</option><option value="none">keine</option><option value="blue">Blue (Deutsche Bank)</option><option value="gold">Gold (Deutsche Bank)</option>
+              <option value="">bitte wählen</option><option value="none">keine</option><option value="myflex">MyFlex (Deutsche Bank)</option><option value="blue">Blue (Deutsche Bank)</option><option value="gold">Gold (Deutsche Bank)</option>
               <option value="gold_business">Gold Business (Deutsche Bank)</option><option value="status">Statuskarte (FTL, Senator, HON)</option><option value="other">andere Karte mit Meilen</option></select></label>
             <label for="cMiles">Kartenumsatz-Meilen (dieses und letztes Jahr)<input type="number" id="cMiles" min="0" inputmode="numeric"></label>
             <label for="cUsed">Kartentausch dieses Jahr genutzt (Meilen)<select id="cUsed"><option value="0">noch nicht</option><option value="1">5.000</option><option value="2">10.000</option><option value="3">15.000</option><option value="4">20.000</option><option value="5">25.000</option></select></label>
@@ -393,51 +973,18 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
             <label class="check" for="cNew" style="align-self:end"><input type="checkbox" id="cNew"> In den letzten 12 Monaten keine Miles &amp; More Karte der Deutschen Bank</label>
           </div>
         </div>
-      </details>
-    </section>
+    <div class="row-actions" style="margin-top:14px"><button type="button" data-close-modal>Fertig</button></div>
   </div>
-
-  <section class="card">
-    <details class="panel">
-      <summary><h2>Miles &amp; More kurz erklärt</h2></summary>
-      <div class="explain">
-        <div><b>Meilen</b>Prämienwährung. Damit buchst du Prämienflüge und Upgrades. Mit Status oder Miles &amp; More Kreditkarte verfallen sie nicht.</div>
-        <div><b>Points</b>Zählen für den Status. 650 für Frequent Traveller, 2.000 für Senator, jeweils im Kalenderjahr.</div>
-        <div><b>Qualifying Points</b>Der Engpass. Mindestens 325 (FTL) bzw. 1.000 (Senator) müssen von Lufthansa Group oder Miles &amp; More Airlines kommen.</div>
-        <div><b>HON Circle Points</b>Nur Business und First auf QP-Airlines. 6.000 im Jahr für HON Circle.</div>
-        <div><b>Punkte je Flug</b>Europa: 20 / 20 / 40 / 40 (Economy, Premium Economy, Business, First). Langstrecke: 60 / 80 / 200 / 400. Jedes Segment zählt.</div>
-        <div><b>Gültigkeit</b>Ein im Jahr erreichter Status gilt bis Ende Februar des übernächsten Jahres.</div>
-      </div>
-      <p class="note">Mehr auf <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html">miles-and-more.com</a>. Regeln Stand 15.11.2026.</p>
-    </details>
-  </section>
-
-  <section class="card">
-    <details class="panel" id="ioDetails">
-      <summary><h2>Daten importieren oder exportieren</h2></summary>
-      <p class="note">Import: Text von Claude einfügen und „Aus Textfeld importieren“ tippen. Export: JSON-Text, den du in Claude einfügen kannst, damit das Plugin „miles-and-more-optimizer“ damit rechnet.</p>
-      <textarea id="io" aria-label="JSON-Daten"></textarea>
-      <div class="row-actions" style="margin-top:8px">
-        <button type="button" id="btnExport">Export erzeugen und kopieren</button>
-        <button type="button" class="sec" id="btnImport">Aus Textfeld importieren</button>
-        <button type="button" class="danger" id="btnReset">Alles leeren</button>
-      </div>
-      <div class="note" id="ioMsg" aria-live="polite"></div>
-    </details>
-  </section>
-
-  <p class="note">Bodenquellen nach <a href="https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/">meilenoptimieren</a>, Kartentausch und Punkte nach <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html">miles-and-more.com</a>, Kartenangebote nach <a href="https://reisetopia.de/kolumne/miles-more-kreditkarte-lohnt-sich/">reisetopia</a> (Stand 15.11.2026). Bonuspakete bringen auf HON Circle Points höchstens +20 %. Prognosen sind Schätzungen, das Miles &amp; More Konto ist verbindlich.</p>
 </div>
-
-<!--LEVERS-START--><script id="levers-data" type="application/json">{"levers": [{"id": "co2", "cat": "status", "title": "CO₂-Paket auf jeden QP-Flug", "what": "Bis +80 % Points und QP je Flug, auch nachträglich für Flüge des laufenden Jahres, auch für Star Alliance (dort nur Points).", "gain": "bis +80 % Points/QP, bis +20 % HCP", "cost": "teils unter 0,50 € je Punkt", "rating": 5, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "qp_airlines", "cat": "status", "title": "Flüge auf QP-Airlines lenken", "what": "Lufthansa Group, LOT, ITA, Croatia, Luxair bringen QP. Star Alliance Partner nur Points.", "gain": "20 bis 400 QP je Segment", "cost": "kein Aufpreis, ggf. höherer Ticketpreis", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "segments", "cat": "status", "title": "Umsteigen statt nonstop", "what": "Jedes Segment zählt einzeln. Mit Umstieg über einen Hub verdoppeln sich Points und QP.", "gain": "doppelte Points/QP je Richtung", "cost": "mehr Reisezeit", "rating": 4, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "business", "cat": "status", "title": "Business statt Economy", "what": "Europa 40 statt 20, Langstrecke 200 statt 60 Points/QP je Segment, dazu HON Circle Points.", "gain": "+20 bzw. +140 je Segment", "cost": "Aufpreis je nach Strecke", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "green_fare", "cat": "status", "title": "Green Fare buchen", "what": "+20 % in Europa, +10 % auf der Langstrecke. Nur bei Buchung, nicht mit CO₂-Paket kombinierbar.", "gain": "+10 bis +20 %", "cost": "Tarifaufpreis", "rating": 2, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "planetblu", "cat": "status", "title": "Eurowings PlanetBlu", "what": "Nur Eurowings: Light +5 %, Plus +10 %, Pro +50 % Points/QP. Sweet Spot BIZclass.", "gain": "+5 bis +50 %", "cost": "teils unter 1 € je Punkt", "rating": 3, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "rail", "cat": "status", "title": "Lufthansa Express Rail als Zubringer", "what": "Bahn mit LH-, OS- oder LX-Flugnummer im Ticket zählt wie ein Segment.", "gain": "20 Points/QP je Segment (Business 40), max. 160 QP für FTL", "cost": "im Ticketpreis", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "card_exchange", "cat": "status", "title": "Kartentausch: Meilen in Statuspunkte", "what": "Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP, bis 25.000 Meilen pro Jahr.", "gain": "bis 100 Points/QP pro Jahr", "cost": "5.000 bis 25.000 Kartenmeilen", "rating": 4, "effort": "gering", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "uptrip", "cat": "status", "title": "Uptrip „Ready for Takeoff“", "what": "Sammelkarten aus Lufthansa-Group-Bordkarten abschließen.", "gain": "5 × 20 Points/QP", "cost": "1. gratis, danach je 19,99 €", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "evoucher_swap", "cat": "status", "title": "eVoucher in Statuspunkte tauschen", "what": "Je eVoucher 50 Points, QP und HCP, Gutschrift meist binnen 24 h. FTL erhalten ab 700 QP einen eVoucher.", "gain": "50 Points/QP/HCP je eVoucher", "cost": "Upgrade-Wert entfällt", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"minQP": 700}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "extra_benefit", "cat": "status", "title": "Extra Benefit ab 800 QP", "what": "Bis 20.000 Meilen zu 160 Meilen je Punkt in bis zu 125 Points + 125 QP tauschen. Nicht für den erstmaligen FTL.", "gain": "bis 125 Points/QP", "cost": "bis 20.000 Meilen", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"status": ["FTL", "SEN", "HON"], "minQP": 800}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "marriott_pts", "cat": "status", "title": "Marriott-Aufenthalt für Points", "what": "40 Points je Aufenthalt, max. 120 pro Jahr, keine QP. Gutschrift dauert Wochen.", "gain": "bis 120 Points", "cost": "Hotelpreis", "rating": 2, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "CHECK", "tags": []}, {"id": "bundle_pts", "cat": "status", "title": "Bundle&Go mit Points", "what": "Meilenpakete L/XL bringen 100/150 Points, max. 300 pro Jahr, keine QP.", "gain": "bis 300 Points", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "partner_points", "cat": "status", "title": "Star Alliance Partnerflüge für Points", "what": "United, Turkish, Singapore usw. bringen Points nach Tabelle, aber keine QP. Füllt die Points-Lücke.", "gain": "Points nach Tabelle", "cost": "Ticketpreis", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": []}, {"id": "points_run", "cat": "status", "title": "Statuspunkte-Run", "what": "Gezielte Business-Reisen mit vielen Segmenten, z. B. Europa–Naher Osten mit Zubringer.", "gain": "ca. 400 bis 480 Points/QP je Reise", "cost": "ab ca. 0,9 bis 1,3 € je Punkt", "rating": 2, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-run/", "confidence": "LIKELY", "tags": []}, {"id": "status_extend", "cat": "status", "title": "Bezahlte Statusverlängerung", "what": "Für Statusinhaber, die die Requalifikation verfehlen. 2025: FTL 650 € oder 80.000 Meilen, Senator 2.500 € oder 300.000 Meilen.", "gain": "Status bis Feb. 2028", "cost": "650 € / 80.000 Meilen (FTL, Stand 2025)", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"status": ["FTL", "SEN", "HON"]}, "source": "https://meilenoptimieren.com/miles-and-more-bezahlte-statusverlaengerung/", "confidence": "LIKELY", "tags": []}, {"id": "status_buy", "cat": "status", "title": "Statuskauf mit Gold-Karte", "what": "Aktion für Gold-Karteninhaber ohne Status: FTL für 650 € oder 80.000 Meilen.", "gain": "FTL-Status", "cost": "650 € oder 80.000 Meilen", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"card": ["gold", "gold_business"], "status": ["BASE"]}, "until": "2026-09-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarteninhaber-koennen-den-frequent-traveller-status-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "lh_channels", "cat": "sammeln", "title": "Über Lufthansa-Kanäle buchen", "what": "Tickets der Lufthansa Group bringen umsatzbasierte Meilen: Flugpreis × 4, mit Status × 6 bzw. × 5.", "gain": "4 bis 6 Meilen je €", "cost": "keine", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-executive-bonus/", "confidence": "VERIFIED", "tags": []}, {"id": "card_daily", "cat": "sammeln", "title": "Miles & More Kreditkarte für alle Ausgaben", "what": "Privat 1 Meile je 2 €, Business 1 je 1 €. Zählt auch für den Kartentausch.", "gain": "0,5 bis 1 Meile je €", "cost": "Jahresgebühr", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {"card": ["blue", "gold", "gold_business", "status"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_paypal", "cat": "sammeln", "title": "PayPal mit Meilenkarte verknüpfen", "what": "Meilenkarte als PayPal-Zahlungsquelle, dann sammeln auch PayPal-Zahlungen Meilen. Ausnahmen: Freunde und Familie.", "gain": "wie Kartenrate", "cost": "keine", "rating": 3, "effort": "gering", "freq": "einmalig", "requires": {"card": ["blue", "gold", "gold_business", "status", "other"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_welcome", "cat": "sammeln", "title": "Willkommensbonus Kreditkarte", "what": "Gold: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Nur Neukunden ohne DB-Karte in 12 Monaten.", "gain": "20.000 Meilen + 40 Points", "cost": "138 € pro Jahr", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"cardNone": true}, "until": "2026-11-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/", "confidence": "VERIFIED", "tags": []}, {"id": "app", "cat": "sammeln", "title": "Miles & More App und My Challenge", "what": "500 Meilen nach dem ersten Login, dazu persönliche Aufgaben mit Bonusmeilen. Bordkarten per Scan nachtragen.", "gain": "500 Meilen + Aufgaben", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "retro_credit", "cat": "sammeln", "title": "Fehlende Meilen nachtragen", "what": "Flüge und Partner lassen sich bis 6 Monate rückwirkend nachtragen, in der App per Bordkarte.", "gain": "fehlende Meilen und Punkte", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://www.miles-and-more.com/row/de/program/at-a-glance/app.html", "confidence": "VERIFIED", "tags": []}, {"id": "payback", "cat": "sammeln", "title": "Payback in Meilen umwandeln", "what": "Payback-Punkte 1:1 ab 200 Punkten, manuell statt Meilenabo. 1 bis 2 Mal pro Jahr Transferbonus.", "gain": "1 Meile je Payback-Punkt", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-punkte-in-miles-more-meilen-umwandeln-praxisanleitung/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_amex", "cat": "sammeln", "title": "Payback American Express", "what": "1 Payback-Punkt je 3 €, mit PLUS (35 € pro Jahr) 2 je 3 €. Willkommensbonus 1.000 Punkte.", "gain": "0,33 bis 0,67 Meilen je €", "cost": "0 € bzw. 35 € pro Jahr", "rating": 3, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-american-express-kreditkarte/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_voucher", "cat": "sammeln", "title": "Payback-Wunschgutschein", "what": "Gutscheine für Händler, die du ohnehin nutzt, bringen in Aktionen bis 5 Payback-Punkte je €.", "gain": "bis 5 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/payback-wunschgutschein/", "confidence": "LIKELY", "tags": []}, {"id": "shopping", "cat": "sammeln", "title": "Miles & More Shopping-Portal", "what": "Online-Shops über das Portal aufrufen, mind. 1 Meile je €, Aktionen bis 40 je €.", "gain": "1 bis 40 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-shopping-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "amazon", "cat": "sammeln", "title": "Amazon über Miles & More", "what": "Regelmäßig 3 Meilen je € in Kategorien, Neukunden 2.000 Meilen, Aktionen bis 12 je €.", "gain": "2 bis 12 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-mit-amazon-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "cadooz", "cat": "sammeln", "title": "cadooz-Gutscheine", "what": "Gutscheine für Alltagshändler mit 6 bis 10 Meilen je € in Aktionen.", "gain": "6 bis 10 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "booking", "cat": "sammeln", "title": "Hotels über booking.com-Landingpage", "what": "Mind. 1 Meile je €, Aktionen bis 4 je €. Gutschrift binnen 60 Tagen.", "gain": "1 bis 4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/booking-com-miles-and-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "marriott_miles", "cat": "sammeln", "title": "Marriott mit Miles & More als Programm", "what": "Bis 2 Meilen je USD, Aktionen bis 8 bis 10 je USD.", "gain": "2 bis 10 Meilen je USD", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-marriott-bonvoy/", "confidence": "VERIFIED", "tags": []}, {"id": "hrs", "cat": "sammeln", "title": "HRS mit myHRS", "what": "1 Meile je € bei hinterlegter Miles & More Nummer.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "rental", "cat": "sammeln", "title": "Mietwagen bei Partnern", "what": "Hertz mind. 500 Meilen je Anmietung, Sixt, Avis, Europcar als Partner.", "gain": "ab 500 Meilen je Miete", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Miete", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}, {"id": "getyourguide", "cat": "sammeln", "title": "GetYourGuide über Miles & More", "what": "4 Meilen je € bei Buchung über den Miles & More Link.", "gain": "4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "airport", "cat": "sammeln", "title": "Einkaufen am Flughafen FRA und MUC", "what": "1 Meile je € in teilnehmenden Shops, Restaurants und beim Parken.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Reise", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "fuel", "cat": "sammeln", "title": "Tanken und Laden (Aral, Shell)", "what": "Aral über Payback, Shell ClubSmart 2:1 in Meilen, Shell Recharge 5 Punkte je kWh.", "gain": "variabel", "cost": "keine", "rating": 2, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "magazines", "cat": "sammeln", "title": "Zeitschriften-Abos", "what": "Meilen gegen Abo, effektiv ab ca. 1,0 Cent je Meile.", "gain": "je nach Abo", "cost": "ca. 1,0 bis 1,5 Cent je Meile", "rating": 3, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/zeitschriften-miles-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "bundle_miles", "cat": "sammeln", "title": "Meilen kaufen mit Bundle&Go", "what": "Bis 250.000 Meilen pro Jahr, mit Bonus ab ca. 1,18 Cent je Meile. Nur mit konkretem Einlöseziel.", "gain": "bis 250.000 Meilen", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "multiply", "cat": "sammeln", "title": "Multiply&Go", "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, mit Rabatt ab ca. 1,12 Cent je Meile.", "gain": "je nach Paket", "cost": "ab ca. 1,12 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-vervielfachen/", "confidence": "VERIFIED", "tags": []}, {"id": "pooling", "cat": "sammeln", "title": "Meilenpooling mit Familie", "what": "Kostenlos mit bis zu 2 Erwachsenen und 5 Kindern Meilen bündeln.", "gain": "schneller zur Prämie", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilenpooling/", "confidence": "VERIFIED", "tags": []}, {"id": "premium_longhaul", "cat": "einloesen", "title": "Meilen für Business oder First auf der Langstrecke", "what": "Hier liegt der Wert. Sachprämien und Economy liegen meist darunter.", "gain": "Ø 1,7 Cent (Business) bis 2,3 Cent (First) je Meile", "cost": "Zuzahlung bar", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "floor_1ct", "cat": "einloesen", "title": "Nie unter 1 Cent je Meile einlösen", "what": "Vor jeder Einlösung den Wert je Meile prüfen. Europa-Economy und Worldshop liegen meist darunter.", "gain": "vermeidet Wertverlust", "cost": "keine", "rating": 5, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "sweetspots", "cat": "einloesen", "title": "Partner-Sweetspots mit fester Tabelle", "what": "Z. B. ANA Tokio–Honolulu Business 37.500, Ethiopian FRA–Kilimandscharo Business 37.500, United US-Inland Business 20.000.", "gain": "hoher Wert je Meile", "cost": "Zuzahlung je Airline", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "calendar", "cat": "einloesen", "title": "Kalendersuche für günstige Tage", "what": "Dynamische Preise schwanken stark. Die Kalendersuche zeigt Meilenpreise je Tag über Monate.", "gain": "spürbar weniger Meilen an günstigen Tagen", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-kalendersuche/", "confidence": "VERIFIED", "tags": []}, {"id": "departure", "cat": "einloesen", "title": "Günstigen Abflugort wählen", "what": "Zuzahlungen hängen vom Abflugland ab. Brasilien verbietet Treibstoffzuschläge, Richtung beachten.", "gain": "deutlich geringere Zuzahlung", "cost": "Positionierung", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "bargains", "cat": "einloesen", "title": "Meilenschnäppchen", "what": "Monatliche Rabatte bei Brussels, Discover, Eurowings, LOT, z. B. Europa–Nordamerika 61.000 statt 125.000.", "gain": "bis ca. 50 % weniger Meilen", "cost": "feste Reisezeiträume", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "stopover", "cat": "einloesen", "title": "Stopover und Open Jaw", "what": "Bei Rundreisen zwei Stopover ohne Mehrpreis, sofern nicht mehr als zwei Regionen berührt werden.", "gain": "zwei Ziele zum Preis von einem", "cost": "keine", "rating": 3, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "three_region", "cat": "einloesen", "title": "3-Regionen-Prämie", "what": "Für Reisen über mehr als zwei Regionen, z. B. Europa–Südostasien–Australien.", "gain": "mehrere Ziele mit einer Prämie", "cost": "feste Tabelle", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-3-regionen-flugpraemie/", "confidence": "VERIFIED", "tags": []}, {"id": "rtw", "cat": "einloesen", "title": "Round-the-World-Prämie", "what": "Business 400.000, Economy 195.000, First 540.000 Meilen. Max. 7 Stopover, telefonisch.", "gain": "Weltreise mit einer Prämie", "cost": "400.000 Meilen (Business)", "rating": 3, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/round-the-world-miles-and-more-erfahrungsbericht/", "confidence": "VERIFIED", "tags": []}, {"id": "upgrade_by", "cat": "einloesen", "title": "Upgrades nur aus B oder Y", "what": "Upgrades aus Economy B oder Y kosten deutlich weniger Meilen als aus K, L, T.", "gain": "weniger Meilen je Upgrade", "cost": "teurerer Economy-Tarif", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/lufthansa-upgrade-miles-and-more/", "confidence": "VERIFIED", "tags": []}, {"id": "hold", "cat": "einloesen", "title": "Prämie 5 Tage halten", "what": "Seltene Plätze telefonisch bis zu 5 Tage reservieren, dann Urlaub und Zuzahlung klären.", "gain": "Platz gesichert", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://travel-dealz.com/blog/miles-and-more-finding-availability/", "confidence": "VERIFIED", "tags": []}, {"id": "flex_award", "cat": "einloesen", "title": "Flex-Prämien nutzen", "what": "Flex-Prämien in Economy, Premium Economy und Business sind seit Juni 2026 wieder kostenlos stornierbar.", "gain": "risikofrei buchen", "cost": "ggf. mehr Meilen", "rating": 3, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-praemienflug-stornieren-oder-umbuchen/", "confidence": "LIKELY", "tags": []}, {"id": "seats_aero", "cat": "einloesen", "title": "Verfügbarkeit mit Seats.aero suchen", "what": "Prämienplätze über viele Tage auf einen Blick, gratis bis 60 Tage im Voraus.", "gain": "spart Suchzeit", "cost": "gratis, Pro 12,99 USD/Monat", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://seats.aero", "confidence": "VERIFIED", "tags": []}, {"id": "card_to_status", "cat": "karte", "title": "Gold-Karte zur Statuskarte wechseln", "what": "Mit Status gibt es die Frequent Traveller Karte mit Gold-Leistungen für 5,41 € statt 11,50 € pro Monat.", "gain": "ca. 73 € pro Jahr gespart", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"card": ["gold"], "statusOrPlanned": true}, "source": "https://meilenoptimieren.com/?p=4738", "confidence": "VERIFIED", "tags": []}, {"id": "miles_protect", "cat": "karte", "title": "Meilen vor Verfall schützen", "what": "Mit Status oder Miles & More Kreditkarte verfallen Meilen nicht. Ohne beides 36 Monate Gültigkeit.", "gain": "Meilen bleiben erhalten", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://awardwallet.com/airlines/do-lufthansa-miles-expire/", "confidence": "VERIFIED", "tags": []}, {"id": "card_exchange_plan", "cat": "karte", "title": "Kartenumsatz für den Tausch planen", "what": "Für 25.000 Kartenmeilen brauchst du privat ca. 50.000 € Umsatz. Umsatz aus Vorjahr und laufendem Jahr zählt.", "gain": "bis 100 Points/QP", "cost": "Umsatz", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": []}, {"id": "business_card", "cat": "karte", "title": "Business-Karte für Firmenausgaben", "what": "Gold Business bringt 1 Meile je 1 € statt je 2 €, wenn Ausgaben darüber laufen dürfen.", "gain": "doppelte Kartenmeilen", "cost": "138 € pro Jahr", "rating": 3, "effort": "mittel", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}]}</script><!--LEVERS-END-->
+<!--LEVERS-START--><script id="levers-data" type="application/json">{"levers": [{"id": "co2", "cat": "status", "title": "CO₂-Paket auf jeden QP-Flug", "what": "Bis +80 % Points und QP je Flug, auch nachträglich für Flüge des laufenden Jahres, auch für Star Alliance (dort nur Points).", "gain": "bis +80 % Points/QP, bis +20 % HCP", "cost": "teils unter 0,50 € je Punkt", "rating": 5, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "qp_airlines", "cat": "status", "title": "Flüge auf QP-Airlines lenken", "what": "Lufthansa Group, LOT, ITA, Croatia, Luxair bringen QP. Star Alliance Partner nur Points.", "gain": "20 bis 400 QP je Segment", "cost": "kein Aufpreis, ggf. höherer Ticketpreis", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "segments", "cat": "status", "title": "Umsteigen statt nonstop", "what": "Jedes Segment zählt einzeln. Mit Umstieg über einen Hub verdoppeln sich Points und QP.", "gain": "doppelte Points/QP je Richtung", "cost": "mehr Reisezeit", "rating": 4, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "business", "cat": "status", "title": "Business statt Economy", "what": "Europa 40 statt 20, Langstrecke 200 statt 60 Points/QP je Segment, dazu HON Circle Points.", "gain": "+20 bzw. +140 je Segment", "cost": "Aufpreis je nach Strecke", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "green_fare", "cat": "status", "title": "Green Fare buchen", "what": "+20 % in Europa, +10 % auf der Langstrecke. Nur bei Buchung, nicht mit CO₂-Paket kombinierbar.", "gain": "+10 bis +20 %", "cost": "Tarifaufpreis", "rating": 2, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "planetblu", "cat": "status", "title": "Eurowings PlanetBlu", "what": "Nur Eurowings: Light +5 %, Plus +10 %, Pro +50 % Points/QP. Sweet Spot BIZclass.", "gain": "+5 bis +50 %", "cost": "teils unter 1 € je Punkt", "rating": 3, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "rail", "cat": "status", "title": "Lufthansa Express Rail als Zubringer", "what": "Bahn mit LH-, OS- oder LX-Flugnummer im Ticket zählt wie ein Segment.", "gain": "20 Points/QP je Segment (Business 40), max. 160 QP für FTL", "cost": "im Ticketpreis", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "card_exchange", "cat": "status", "title": "Kartentausch: Meilen in Statuspunkte", "what": "Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP, bis 25.000 Meilen pro Jahr.", "gain": "bis 100 Points/QP pro Jahr", "cost": "5.000 bis 25.000 Kartenmeilen", "rating": 4, "effort": "gering", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "uptrip", "cat": "status", "title": "Uptrip „Ready for Takeoff“", "what": "Sammelkarten aus Lufthansa-Group-Bordkarten abschließen.", "gain": "5 × 20 Points/QP", "cost": "1. gratis, danach je 19,99 €", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "evoucher_swap", "cat": "status", "title": "eVoucher in Statuspunkte tauschen", "what": "Je eVoucher 50 Points, QP und HCP, Gutschrift meist binnen 24 h. FTL erhalten ab 700 QP einen eVoucher.", "gain": "50 Points/QP/HCP je eVoucher", "cost": "Upgrade-Wert entfällt", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"minQP": 700}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "extra_benefit", "cat": "status", "title": "Extra Benefit ab 800 QP", "what": "Bis 20.000 Meilen zu 160 Meilen je Punkt in bis zu 125 Points + 125 QP tauschen. Nicht für den erstmaligen FTL.", "gain": "bis 125 Points/QP", "cost": "bis 20.000 Meilen", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"status": ["FTL", "SEN", "HON"], "minQP": 800}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "marriott_pts", "cat": "status", "title": "Marriott-Aufenthalt für Points", "what": "40 Points je Aufenthalt, max. 120 pro Jahr, keine QP. Gutschrift dauert Wochen.", "gain": "bis 120 Points", "cost": "Hotelpreis", "rating": 2, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "CHECK", "tags": []}, {"id": "bundle_pts", "cat": "status", "title": "Bundle&Go mit Points", "what": "Meilenpakete L/XL bringen 100/150 Points, max. 300 pro Jahr, keine QP.", "gain": "bis 300 Points", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "partner_points", "cat": "status", "title": "Star Alliance Partnerflüge für Points", "what": "United, Turkish, Singapore usw. bringen Points nach Tabelle, aber keine QP. Füllt die Points-Lücke.", "gain": "Points nach Tabelle", "cost": "Ticketpreis", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": []}, {"id": "points_run", "cat": "status", "title": "Statuspunkte-Run", "what": "Gezielte Business-Reisen mit vielen Segmenten, z. B. Europa–Naher Osten mit Zubringer.", "gain": "ca. 400 bis 480 Points/QP je Reise", "cost": "ab ca. 0,9 bis 1,3 € je Punkt", "rating": 2, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-run/", "confidence": "LIKELY", "tags": []}, {"id": "status_extend", "cat": "status", "title": "Bezahlte Statusverlängerung", "what": "Für Statusinhaber, die die Requalifikation verfehlen. 2025: FTL 650 € oder 80.000 Meilen, Senator 2.500 € oder 300.000 Meilen.", "gain": "Status bis Feb. 2028", "cost": "650 € / 80.000 Meilen (FTL, Stand 2025)", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"status": ["FTL", "SEN", "HON"]}, "source": "https://meilenoptimieren.com/miles-and-more-bezahlte-statusverlaengerung/", "confidence": "LIKELY", "tags": []}, {"id": "status_buy", "cat": "status", "title": "Statuskauf mit Gold-Karte", "what": "Aktion für Member mit Gold-Karte: FTL für 650 € oder 80.000 Meilen.", "gain": "FTL-Status", "cost": "650 € oder 80.000 Meilen", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"card": ["gold", "gold_business"], "status": ["BASE"]}, "until": "2026-09-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarteninhaber-koennen-den-frequent-traveller-status-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "lh_channels", "cat": "sammeln", "title": "Über Lufthansa-Kanäle buchen", "what": "Tickets der Lufthansa Group bringen umsatzbasierte Meilen: Flugpreis × 4, mit Status × 6 bzw. × 5.", "gain": "4 bis 6 Meilen je €", "cost": "keine", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-executive-bonus/", "confidence": "VERIFIED", "tags": []}, {"id": "card_daily", "cat": "sammeln", "title": "Miles & More Kreditkarte für alle Ausgaben", "what": "Privat 1 Meile je 2 €, Business 1 je 1 €. Zählt auch für den Kartentausch.", "gain": "0,5 bis 1 Meile je €", "cost": "Jahresgebühr", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {"card": ["blue", "gold", "gold_business", "status"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_paypal", "cat": "sammeln", "title": "PayPal mit Meilenkarte verknüpfen", "what": "Meilenkarte als PayPal-Zahlungsquelle, dann sammeln auch PayPal-Zahlungen Meilen. Ausnahmen: Freunde und Familie.", "gain": "wie Kartenrate", "cost": "keine", "rating": 3, "effort": "gering", "freq": "einmalig", "requires": {"card": ["blue", "gold", "gold_business", "status", "other"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_welcome", "cat": "sammeln", "title": "Willkommensbonus Kreditkarte", "what": "Gold: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Nur Neukunden ohne DB-Karte in 12 Monaten.", "gain": "20.000 Meilen + 40 Points", "cost": "138 € pro Jahr", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"cardNone": true}, "until": "2026-11-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/", "confidence": "VERIFIED", "tags": []}, {"id": "app", "cat": "sammeln", "title": "Miles & More App und My Challenge", "what": "500 Meilen nach dem ersten Login, dazu persönliche Aufgaben mit Bonusmeilen. Bordkarten per Scan nachtragen.", "gain": "500 Meilen + Aufgaben", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "retro_credit", "cat": "sammeln", "title": "Fehlende Meilen nachtragen", "what": "Flüge und Partner lassen sich bis 6 Monate rückwirkend nachtragen, in der App per Bordkarte.", "gain": "fehlende Meilen und Punkte", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://www.miles-and-more.com/row/de/program/at-a-glance/app.html", "confidence": "VERIFIED", "tags": []}, {"id": "payback", "cat": "sammeln", "title": "Payback in Meilen umwandeln", "what": "Payback-Punkte 1:1 ab 200 Punkten, manuell statt Meilenabo. 1 bis 2 Mal pro Jahr Transferbonus.", "gain": "1 Meile je Payback-Punkt", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-punkte-in-miles-more-meilen-umwandeln-praxisanleitung/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_amex", "cat": "sammeln", "title": "Payback American Express", "what": "1 Payback-Punkt je 3 €, mit PLUS (35 € pro Jahr) 2 je 3 €. Willkommensbonus 1.000 Punkte.", "gain": "0,33 bis 0,67 Meilen je €", "cost": "0 € bzw. 35 € pro Jahr", "rating": 3, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-american-express-kreditkarte/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_voucher", "cat": "sammeln", "title": "Payback-Wunschgutschein", "what": "Gutscheine für Händler, die du ohnehin nutzt, bringen in Aktionen bis 5 Payback-Punkte je €.", "gain": "bis 5 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/payback-wunschgutschein/", "confidence": "LIKELY", "tags": []}, {"id": "shopping", "cat": "sammeln", "title": "Miles & More Shopping-Portal", "what": "Online-Shops über das Portal aufrufen, mind. 1 Meile je €, Aktionen bis 40 je €.", "gain": "1 bis 40 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-shopping-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "amazon", "cat": "sammeln", "title": "Amazon über Miles & More", "what": "Regelmäßig 3 Meilen je € in Kategorien, Neukunden 2.000 Meilen, Aktionen bis 12 je €.", "gain": "2 bis 12 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-mit-amazon-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "cadooz", "cat": "sammeln", "title": "cadooz-Gutscheine", "what": "Gutscheine für Alltagshändler mit 6 bis 10 Meilen je € in Aktionen.", "gain": "6 bis 10 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "booking", "cat": "sammeln", "title": "Hotels über booking.com-Landingpage", "what": "Mind. 1 Meile je €, Aktionen bis 4 je €. Gutschrift binnen 60 Tagen.", "gain": "1 bis 4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/booking-com-miles-and-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "marriott_miles", "cat": "sammeln", "title": "Marriott mit Miles & More als Programm", "what": "Bis 2 Meilen je USD, Aktionen bis 8 bis 10 je USD.", "gain": "2 bis 10 Meilen je USD", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-marriott-bonvoy/", "confidence": "VERIFIED", "tags": []}, {"id": "hrs", "cat": "sammeln", "title": "HRS mit myHRS", "what": "1 Meile je € bei hinterlegter Miles & More Nummer.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "rental", "cat": "sammeln", "title": "Mietwagen bei Partnern", "what": "Hertz mind. 500 Meilen je Anmietung, Sixt, Avis, Europcar als Partner.", "gain": "ab 500 Meilen je Miete", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Miete", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}, {"id": "getyourguide", "cat": "sammeln", "title": "GetYourGuide über Miles & More", "what": "4 Meilen je € bei Buchung über den Miles & More Link.", "gain": "4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "airport", "cat": "sammeln", "title": "Einkaufen am Flughafen FRA und MUC", "what": "1 Meile je € in teilnehmenden Shops, Restaurants und beim Parken.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Reise", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "fuel", "cat": "sammeln", "title": "Tanken und Laden (Aral, Shell)", "what": "Aral über Payback, Shell ClubSmart 2:1 in Meilen, Shell Recharge 5 Punkte je kWh.", "gain": "variabel", "cost": "keine", "rating": 2, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "magazines", "cat": "sammeln", "title": "Zeitschriften-Abos", "what": "Meilen gegen Abo, effektiv ab ca. 1,0 Cent je Meile.", "gain": "je nach Abo", "cost": "ca. 1,0 bis 1,5 Cent je Meile", "rating": 3, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/zeitschriften-miles-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "bundle_miles", "cat": "sammeln", "title": "Meilen kaufen mit Bundle&Go", "what": "Bis 250.000 Meilen pro Jahr, mit Bonus ab ca. 1,18 Cent je Meile. Nur mit konkretem Einlöseziel.", "gain": "bis 250.000 Meilen", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "multiply", "cat": "sammeln", "title": "Multiply&Go", "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, mit Rabatt ab ca. 1,12 Cent je Meile.", "gain": "je nach Paket", "cost": "ab ca. 1,12 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-vervielfachen/", "confidence": "VERIFIED", "tags": []}, {"id": "pooling", "cat": "sammeln", "title": "Meilenpooling mit Familie", "what": "Kostenlos mit bis zu 2 Erwachsenen und 5 Kindern Meilen bündeln.", "gain": "schneller zur Prämie", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilenpooling/", "confidence": "VERIFIED", "tags": []}, {"id": "premium_longhaul", "cat": "einloesen", "title": "Meilen für Business oder First auf der Langstrecke", "what": "Hier liegt der Wert. Sachprämien und Economy liegen meist darunter.", "gain": "Ø 1,7 Cent (Business) bis 2,3 Cent (First) je Meile", "cost": "Zuzahlung bar", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "floor_1ct", "cat": "einloesen", "title": "Nie unter 1 Cent je Meile einlösen", "what": "Vor jeder Einlösung den Wert je Meile prüfen. Europa-Economy und Worldshop liegen meist darunter.", "gain": "vermeidet Wertverlust", "cost": "keine", "rating": 5, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "sweetspots", "cat": "einloesen", "title": "Partner-Sweetspots mit fester Tabelle", "what": "Z. B. ANA Tokio–Honolulu Business 37.500, Ethiopian FRA–Kilimandscharo Business 37.500, United US-Inland Business 20.000.", "gain": "hoher Wert je Meile", "cost": "Zuzahlung je Airline", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "calendar", "cat": "einloesen", "title": "Kalendersuche für günstige Tage", "what": "Dynamische Preise schwanken stark. Die Kalendersuche zeigt Meilenpreise je Tag über Monate.", "gain": "spürbar weniger Meilen an günstigen Tagen", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-kalendersuche/", "confidence": "VERIFIED", "tags": []}, {"id": "departure", "cat": "einloesen", "title": "Günstigen Abflugort wählen", "what": "Zuzahlungen hängen vom Abflugland ab. Brasilien verbietet Treibstoffzuschläge, Richtung beachten.", "gain": "deutlich geringere Zuzahlung", "cost": "Positionierung", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "bargains", "cat": "einloesen", "title": "Meilenschnäppchen", "what": "Monatliche Rabatte bei Brussels, Discover, Eurowings, LOT, z. B. Europa–Nordamerika 61.000 statt 125.000.", "gain": "bis ca. 50 % weniger Meilen", "cost": "feste Reisezeiträume", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "stopover", "cat": "einloesen", "title": "Stopover und Open Jaw", "what": "Bei Rundreisen zwei Stopover ohne Mehrpreis, sofern nicht mehr als zwei Regionen berührt werden.", "gain": "zwei Ziele zum Preis von einem", "cost": "keine", "rating": 3, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "three_region", "cat": "einloesen", "title": "3-Regionen-Prämie", "what": "Für Reisen über mehr als zwei Regionen, z. B. Europa–Südostasien–Australien.", "gain": "mehrere Ziele mit einer Prämie", "cost": "feste Tabelle", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-3-regionen-flugpraemie/", "confidence": "VERIFIED", "tags": []}, {"id": "rtw", "cat": "einloesen", "title": "Round-the-World-Prämie", "what": "Business 400.000, Economy 195.000, First 540.000 Meilen. Max. 7 Stopover, telefonisch.", "gain": "Weltreise mit einer Prämie", "cost": "400.000 Meilen (Business)", "rating": 3, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/round-the-world-miles-and-more-erfahrungsbericht/", "confidence": "VERIFIED", "tags": []}, {"id": "upgrade_by", "cat": "einloesen", "title": "Upgrades nur aus B oder Y", "what": "Upgrades aus Economy B oder Y kosten deutlich weniger Meilen als aus K, L, T.", "gain": "weniger Meilen je Upgrade", "cost": "teurerer Economy-Tarif", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/lufthansa-upgrade-miles-and-more/", "confidence": "VERIFIED", "tags": []}, {"id": "hold", "cat": "einloesen", "title": "Prämie 5 Tage halten", "what": "Seltene Plätze telefonisch bis zu 5 Tage reservieren, dann Urlaub und Zuzahlung klären.", "gain": "Platz gesichert", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://travel-dealz.com/blog/miles-and-more-finding-availability/", "confidence": "VERIFIED", "tags": []}, {"id": "flex_award", "cat": "einloesen", "title": "Flex-Prämien nutzen", "what": "Flex-Prämien in Economy, Premium Economy und Business sind seit Juni 2026 wieder kostenlos stornierbar.", "gain": "risikofrei buchen", "cost": "ggf. mehr Meilen", "rating": 3, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-praemienflug-stornieren-oder-umbuchen/", "confidence": "LIKELY", "tags": []}, {"id": "seats_aero", "cat": "einloesen", "title": "Verfügbarkeit mit Seats.aero suchen", "what": "Prämienplätze über viele Tage auf einen Blick, gratis bis 60 Tage im Voraus.", "gain": "spart Suchzeit", "cost": "gratis, Pro 12,99 USD/Monat", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://seats.aero", "confidence": "VERIFIED", "tags": []}, {"id": "card_to_status", "cat": "karte", "title": "Gold-Karte zur Statuskarte wechseln", "what": "Mit Status gibt es die Frequent Traveller Karte mit Gold-Leistungen für 5,41 € statt 11,50 € pro Monat.", "gain": "ca. 73 € pro Jahr gespart", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"card": ["gold"], "statusOrPlanned": true}, "source": "https://meilenoptimieren.com/?p=4738", "confidence": "VERIFIED", "tags": []}, {"id": "miles_protect", "cat": "karte", "title": "Meilen vor Verfall schützen", "what": "Mit Status oder Miles & More Kreditkarte verfallen Meilen nicht. Ohne beides 36 Monate Gültigkeit.", "gain": "Meilen bleiben erhalten", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://awardwallet.com/airlines/do-lufthansa-miles-expire/", "confidence": "VERIFIED", "tags": []}, {"id": "card_exchange_plan", "cat": "karte", "title": "Kartenumsatz für den Tausch planen", "what": "Für 25.000 Kartenmeilen brauchst du privat ca. 50.000 € Umsatz. Umsatz aus Vorjahr und laufendem Jahr zählt.", "gain": "bis 100 Points/QP", "cost": "Umsatz", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": []}, {"id": "business_card", "cat": "karte", "title": "Business-Karte für Firmenausgaben", "what": "Gold Business bringt 1 Meile je 1 € statt je 2 €, wenn Ausgaben darüber laufen dürfen.", "gain": "doppelte Kartenmeilen", "cost": "138 € pro Jahr", "rating": 3, "effort": "mittel", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}]}</script><!--LEVERS-END-->
 <script>
 (function () {
   "use strict";
 
   // ---------- Rules ----------
   var TABLE = { cont: { Y: 20, W: 20, J: 40, F: 40 }, inter: { Y: 60, W: 80, J: 200, F: 400 } };
-  var TARGETS = { FTL: { p: 650, q: 325, name: "Frequent Traveller" }, SEN: { p: 2000, q: 1000, name: "Senator" } };
-  var STATUS_NAMES = { BASE: "Ohne Status", FTL: "Frequent Traveller", SEN: "Senator", HON: "HON Circle" };
+  var TARGETS = { FTL: { p: 650, q: 325, name: "Frequent Traveller", short: "FTL" }, SEN: { p: 2000, q: 1000, name: "Senator", short: "Senator" } };
+  var STATUS_NAMES = { BASE: "Member", FTL: "Frequent Traveller", SEN: "Senator", HON: "HON Circle" };
   var AIRLINES = [
     ["LH", "Lufthansa", true, 6], ["LH-City", "Lufthansa City", true, 6], ["LX", "SWISS", true, 6],
     ["OS", "Austrian", true, 6], ["SN", "Brussels Airlines", true, 6], ["EN", "Air Dolomiti", true, 6],
@@ -451,6 +998,7 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
 
   var CARDS = {
     none: { name: "Keine Miles & More Kreditkarte", fee: 0, rate: "", exchange: false },
+    myflex: { name: "Miles & More MyFlex", fee: 0, rate: "1 Meile je 2 €", exchange: false },
     blue: { name: "Miles & More Blue", fee: 66, rate: "1 Meile je 2 €", exchange: false },
     gold: { name: "Miles & More Gold", fee: 138, rate: "1 Meile je 2 €", exchange: true },
     gold_business: { name: "Miles & More Gold Business", fee: 138, rate: "1 Meile je 1 €", exchange: true },
@@ -530,7 +1078,7 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
   }
   function inYear(e, s) { return !e.date || e.date.slice(0, 4) === String(s.year); }
   function evaluate(s, includePlanned) {
-    var list = s.entries.filter(function (e) { return inYear(e, s) && (includePlanned || e.state === "flown"); })
+    var list = s.entries.filter(function (e) { return inYear(e, s) && e.state !== "credited" && (includePlanned || e.state === "flown"); })
       .slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
     var used = {}, railQ = 0, marriottP = 0, bundleP = 0, exch = +s.profile.cardExchangeUsed || 0;
     var railCap = s.target === "SEN" ? 500 : 160;
@@ -576,6 +1124,7 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
   function today() { return new Date().toISOString().slice(0, 10); }
 
   // ---------- Render ----------
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
   function renderBar(node, cur, fc, tFtl, tSen, target) {
     var max = target === "SEN" ? Math.max(tSen * 1.05, fc * 1.05) : Math.max(tFtl * 1.35, fc * 1.05);
     function pct(v) { return Math.min(100, v / max * 100); }
@@ -608,7 +1157,9 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     g += '<line x1="' + xn + '" x2="' + xn + '" y1="' + T + '" y2="' + (H - B) + '" stroke="var(--muted)" stroke-dasharray="1 3"/><text x="' + xn + '" y="' + (T + 10) + '" text-anchor="' + (xn > W - 70 ? "end" : "start") + '" dx="' + (xn > W - 70 ? -4 : 4) + '">heute</text>';
     function series(key, color) {
       var start = key === "p" ? cur.tot.p : cur.tot.q;
-      var solid = "";
+      var x0 = X(s.year + "-01-01");
+      var solid = '<path d="M' + x0.toFixed(1) + " " + Y(0).toFixed(1) + " L" + xn.toFixed(1) + " " + Y(start).toFixed(1) + " L" + xn.toFixed(1) + " " + Y(0).toFixed(1) + 'Z" fill="' + color + '" opacity=".07"/>' +
+        '<path d="M' + x0.toFixed(1) + " " + Y(0).toFixed(1) + " L" + xn.toFixed(1) + " " + Y(start).toFixed(1) + '" fill="none" stroke="' + color + '" stroke-width="2.5" stroke-linecap="round"/>';
       var pts = [[xn, Y(start)]], v = start;
       var planned = s.entries.filter(function (e) { return inYear(e, s) && e.state === "planned"; }).sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
       planned.forEach(function (e) { var r = fc.rows[e.id]; if (!r) return; var x = Math.max(xn, X(e.date || nowIso)); pts.push([x, Y(v)]); v += key === "p" ? r.p : r.q; pts.push([x, Y(v)]); });
@@ -625,10 +1176,10 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
 
   function render() {
     var s = state, empty = isEmpty(s);
-    el("onboarding").hidden = !empty; el("dash").hidden = empty;
-    var b = el("statusBadge");
-    b.className = "badge " + s.status;
-    b.querySelector("span").textContent = empty ? "Status unbekannt" : STATUS_NAMES[s.status] + (s.statusValidUntil ? " · bis " + d(s.statusValidUntil) : "");
+    el("onboarding").hidden = !empty; el("main").classList.toggle("is-empty", empty);
+    el("headYear").textContent = s.year;
+    el("yearLabel").textContent = s.year;
+    el("hello").textContent = s.profile.name ? "Hallo " + s.profile.name : "Dein Status " + s.year;
     el("topYear").textContent = empty ? "Noch keine Daten" : (s.profile.name ? s.profile.name + " · " : "") + "Qualifikationsjahr " + s.year;
     syncProfile();
     if (empty) return;
@@ -636,35 +1187,47 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     var t = TARGETS[s.target], cur = evaluate(s, false), fc = evaluate(s, true);
     var gapP = Math.max(0, t.p - fc.tot.p), gapQ = Math.max(0, t.q - fc.tot.q), ok = !gapP && !gapQ;
     var rd = reachedDate(fc, t, s);
-    el("yearLabel").textContent = s.year;
-    el("hello").textContent = s.profile.name ? "Hallo " + s.profile.name : "Dein Status " + s.year;
     var v;
     if (ok && rd === "bereits") v = "<b>" + t.name + " ist erreicht.</b> Der Status gilt bis 28.02." + (s.year + 2) + ".";
     else if (ok) v = "<b>" + t.name + " wird am " + d(rd) + " erreicht</b>, wenn alle geplanten Flüge stattfinden. Gültig bis 28.02." + (s.year + 2) + ".";
     else v = "<b>Es fehlen " + n(gapP) + " Points und " + n(gapQ) + " QP</b> bis " + t.name + ". Vorschläge unten.";
     el("verdict").innerHTML = v;
+    function reach(key, curV, fcV, goal) {
+      if (curV >= goal) return '<span class="rp ok">' + CHECK + "erreicht</span>";
+      if (fcV < goal) return "";
+      var dt = null; for (var i = 0; i < fc.timeline.length; i++) if (fc.timeline[i][key] >= goal) { dt = fc.timeline[i].date; break; }
+      return '<span class="rp due" title="erreicht, wenn alle geplanten Flüge stattfinden">' + CHECK + "erreicht" + (dt ? " ab " + dShort(dt) : "") + "</span>";
+    }
+    el("pReach").innerHTML = reach("p", cur.tot.p, fc.tot.p, t.p);
+    el("qReach").innerHTML = reach("q", cur.tot.q, fc.tot.q, t.q);
     var order = ["BASE", "FTL", "SEN", "HON"], ci = order.indexOf(s.status);
-    el("path").innerHTML = order.slice(0, 3).map(function (k, i) {
-      var cls = i === ci ? "now" : (k === s.target ? "goal" : "");
-      return '<span class="step ' + cls + '">' + STATUS_NAMES[k] + (i === ci ? " · aktuell" : (k === s.target ? " · Ziel" : "")) + "</span>";
-    }).join('<span class="arrow">→</span>');
     renderBar(el("pBar"), cur.tot.p, fc.tot.p, 650, 2000, s.target);
     renderBar(el("qBar"), cur.tot.q, fc.tot.q, 325, 1000, s.target);
     el("pBig").innerHTML = n(fc.tot.p) + "<small>Prognose · jetzt " + n(cur.tot.p) + "</small>";
     el("qBig").innerHTML = n(fc.tot.q) + "<small>Prognose · jetzt " + n(cur.tot.q) + "</small>";
     renderChart(s, cur, fc);
-    el("kpis").innerHTML = [
-      ["Lücke Points", gapP ? n(gapP) : "keine", t.name],
-      ["Lücke QP", gapQ ? n(gapQ) : "keine", t.name],
-      ["HON Circle Points", n(fc.tot.h), "von 6.000"]
-    ].map(kpi).join("");
+    renderRing(cur, fc, t);
+    var yearFl = s.entries.filter(function (e) { return e.kind === "flight" && inYear(e, s); });
+    var booked = s.entries.filter(function (e) { return e.kind === "flight" && e.state === "planned"; });
+    var segB = booked.reduce(function (a, e) { return a + (e.segments || []).length; }, 0);
+    var nextB = booked.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); })[0];
+    el("tiles").innerHTML = [
+      ["c6", "Meilen", n(s.miles), "laut Konto"],
+      ["c1", "Aktueller Status", STATUS_NAMES[s.status], s.statusValidUntil ? "gültig bis " + d(s.statusValidUntil) : "Ziel: " + t.name],
+      "FLOWN", "PLANNED", "CARD"
+    ].map(function (k) { return k === "FLOWN" ? flownTile(s) : (k === "PLANNED" ? plannedTile(s, fc) : (k === "CARD" ? cardTile(s) : tile(k))); }).join("");
+    el("sideName").textContent = s.profile.name ? s.profile.name + " · " + (s.profile.home || "Miles & More") : "Miles & More";
+    el("sideSource").textContent = s.source ? "Quelle: " + s.source : "";
+
     var cardKnown = s.profile.card;
     el("milesKpis").innerHTML = [
       ["Meilenstand", n(s.miles), "laut Konto"],
       ["Aus Einträgen", (fc.tot.m >= 0 ? "+" : "") + n(fc.tot.m), "geplant und geflogen"],
       ["Prognose", n((s.miles || 0) + fc.tot.m), "nach allen Einträgen"]
     ].map(kpi).join("");
-    renderCard(s, fc);
+    var mAll = (s.miles || 0) + fc.tot.m;
+    el("milesValue").innerHTML = '<div class="mv"><span>Wert bei 1 Cent je Meile</span><b>' + n(mAll / 100) + ' €</b></div><div class="mv"><span>Bei Business-Einlösung (Ø ca. 1,7 Cent)</span><b>' + n(mAll * 0.017) + ' €</b></div><div class="mv"><span>Bei Sachprämien (meist unter 1 Cent)</span><b class="muted">&lt; ' + n(mAll / 100) + " €</b></div>";
+    renderCards(s, fc);
     var missing = [];
     if (!s.profile.name) missing.push("Name");
     if (!cardKnown) missing.push("Kreditkarte");
@@ -674,6 +1237,140 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     renderLevers(s, fc, gapP, gapQ);
     renderLevers2(s, fc);
     renderLog(s, fc);
+    if (el("tyOut")) renderYear();
+  }
+  function tile(k) { return '<div class="tile ' + k[0] + '"><div class="t-k">' + esc(k[1]) + '</div><div class="t-v' + (k[4] ? " " + k[4] : "") + '">' + esc(k[2]) + '</div><div class="t-s">' + esc(k[3] || "") + "</div></div>"; }
+  var CARD_IMGS = []; // Bilddateien unter cards/<key>.png, sobald vorhanden
+  var CARD_VIS = {
+    myflex: { name: "Miles & More MyFlex Credit Card", fee: "0 €" },
+    blue: { name: "Miles & More Blue Credit Card", fee: "5,50 € pro Monat" },
+    gold: { name: "Miles & More Gold Credit Card", fee: "11,50 € pro Monat" },
+    gold_business: { name: "Miles & More Gold Business Card", fee: "" },
+    FTL: { name: "Frequent Traveller Credit Card", fee: "5,41 € pro Monat" },
+    SEN: { name: "Senator Credit Card", fee: "" },
+    HON: { name: "HON Circle Credit Card", fee: "" },
+    other: { name: "Andere Karte mit Meilen", fee: "" }
+  };
+  function cardKey(s) {
+    var c = s.profile.card, st = s.status;
+    if (!c || c === "none") return null;
+    if (c === "status" || ((c === "gold" || c === "gold_business") && s.profile.cardPlan === "status" && st !== "BASE")) return st === "BASE" ? "gold" : st;
+    return c;
+  }
+  var CC_LABEL = { myflex: "MyFlex", blue: "Blue", gold: "Gold", gold_business: "Gold Business", FTL: "Frequent Traveller", SEN: "Senator", HON: "HON Circle", other: "Credit Card" };
+  function ccVis(k, big) { return '<div class="ccwrap' + (big ? " big" : "") + '">' + (CARD_IMGS.indexOf(k) >= 0 ? '<img class="ccimg" src="cards/' + k + '.png" alt="" onerror="this.remove()">' : "") + '<div class="ccard k-' + k + '"><span class="cc-top">Miles &amp; More</span><span class="cc-chip"></span><span class="cc-name">' + esc(CC_LABEL[k] || "Credit Card") + '</span><span class="cc-sub">Credit Card</span></div></div>'; }
+  var CMP = [
+    { k: "myflex", fee: "0 €", rate: "1 je 2 €", protect: "–", exch: false, ins: false, req: "Member", bonus: "–" },
+    { k: "blue", fee: "5,50 €/Monat", rate: "1 je 2 €", protect: "ja", exch: false, ins: false, req: "Member", bonus: "500 Meilen" },
+    { k: "gold", fee: "11,50 €/Monat", rate: "1 je 2 €", protect: "ja", exch: true, ins: true, req: "Member", bonus: "20.000 Meilen + 40 Points + 4 Lounge-Gutscheine (bis 30.11.)" },
+    { k: "gold_business", fee: "11,50 €/Monat", rate: "1 je 1 €", protect: "ja", exch: true, ins: true, req: "Firmenausgaben", bonus: "50.000 Meilen + 40 Points + 4 Lounge-Gutscheine (bis 30.11.)" },
+    { k: "FTL", fee: "5,41 €/Monat", rate: "1 je 2 €", protect: "über Status", exch: true, ins: true, req: "Frequent Traveller", bonus: "laut Aktion" },
+    { k: "SEN", fee: "reduziert", rate: "1 je 2 €", protect: "über Status", exch: true, ins: true, req: "Senator", bonus: "laut Aktion" },
+    { k: "HON", fee: "reduziert oder 0 €", rate: "1 je 2 €", protect: "über Status", exch: true, ins: true, req: "HON Circle", bonus: "laut Aktion" }
+  ];
+  var USE_IDS = { myflex: ["card_daily", "card_paypal"], blue: ["card_daily", "card_paypal", "miles_protect"], gold: ["card_daily", "card_paypal", "miles_protect", "card_exchange", "card_exchange_plan", "card_to_status", "business_card"], gold_business: ["card_daily", "card_paypal", "miles_protect", "card_exchange", "card_exchange_plan"], FTL: ["card_daily", "card_paypal", "card_exchange", "card_exchange_plan"], SEN: ["card_daily", "card_paypal", "card_exchange", "card_exchange_plan"], HON: ["card_daily", "card_paypal", "card_exchange", "card_exchange_plan"], other: ["card_daily"], none: ["card_welcome"] };
+  function renderCards(s, fc) {
+    var k = cardKey(s) || "none", info = CARDS[s.profile.card] || CARDS.none, t = TARGETS[s.target];
+    var rdF = reachedDate(fc, TARGETS.FTL, s), used = +s.profile.cardExchangeUsed || 0, cm = s.cardMiles || 0;
+    var exchOK = ["gold", "gold_business", "FTL", "SEN", "HON"].indexOf(k) >= 0, left = exchOK ? 5 - used : 0, possible = exchOK ? Math.min(left, Math.floor(cm / 5000)) : 0;
+    var v = CARD_VIS[k] || { name: "Keine Miles & More Kreditkarte", fee: "" };
+    var feeY = k === "FTL" ? 65 : (info.fee != null ? info.fee : 0);
+    var plannedSwitch = (s.profile.card === "gold" || s.profile.card === "gold_business") && s.profile.cardPlan === "status" && s.status === "BASE";
+    var h = '<div class="hero-txt"><div class="kicker">Kreditkarten-Cockpit</div><div class="hero-title">' + (k === "none" ? "Noch keine Karte." : esc(v.name)) + '</div>' +
+      '<div class="hero-sub">' + (k === "none" ? "Unten findest du alle Karten im Vergleich und welche zu dir passt." : (plannedSwitch ? "Geplant: Wechsel zur Frequent Traveller Credit Card, sobald der Status im Konto steht" + (rdF && rdF !== "bereits" ? " (Prognose " + d(rdF) + ")" : "") + "." : "Deine aktuelle Karte.")) + "</div>" +
+      '<div class="cc-stats"><div><span>Gebühr</span><b>' + (k === "none" ? "–" : (feeY ? n(feeY) + " €/Jahr" : "0 €")) + '</b></div><div><span>Kartenmeilen</span><b>' + n(cm) + '</b></div><div><span>Kartentausch</span><b>' + (exchOK ? (possible ? "+" + n(possible * 20) + " P/QP" : (left ? "ab 5.000" : "genutzt")) : "nicht möglich") + '</b></div><div><span>Meilen verfallen</span><b>' + (k === "none" || k === "myflex" ? (s.status !== "BASE" ? "nein, Status" : "nach 36 Mon.") : "nein") + "</b></div></div></div>" +
+      '<div class="cc-big">' + (k === "none" ? '<div class="ccwrap big"><div class="ccard k-none"><span class="cc-name">?</span></div></div>' : ccVis(k, true)) + (plannedSwitch ? '<div class="cc-next"><span>→</span>' + ccVis("FTL") + "</div>" : "") + "</div>";
+    el("ccHero").innerHTML = h;
+    // exchange progress
+    if (exchOK) {
+      var dots = ""; for (var i = 0; i < 5; i++) dots += '<i class="' + (i < used ? "used" : (i < used + possible ? "ready" : "")) + '"></i>';
+      var need = Math.max(0, 5000 - (cm % 5000 || (possible ? 5000 : cm)));
+      el("ccExch").innerHTML = '<div class="exch"><div class="exch-h"><b>Kartentausch ' + s.year + '</b><span>' + used + " von 5 Paketen genutzt</span></div><div class=\"exch-dots\">" + dots + '</div><div class="note">Je 5.000 Kartenmeilen = 20 Points + 20 QP. ' + (possible ? "Jetzt möglich: " + possible + " Paket" + (possible > 1 ? "e" : "") + "." : "Noch " + n(5000 - cm) + " Kartenmeilen bis zum ersten Paket, rund " + n((5000 - cm) * 2) + " € Umsatz.") + "</div></div>";
+    } else el("ccExch").innerHTML = "";
+    // usage checklist
+    var ids = USE_IDS[k] || [], items = ids.map(function (id) { return LEV.filter(function (l) { return l.id === id; })[0]; }).filter(Boolean);
+    var tips = [];
+    if (["gold", "gold_business", "FTL", "SEN", "HON"].indexOf(k) >= 0) tips.push(["Versicherungen nur mit Karteneinsatz", "Mietwagen und Reisen mit der Karte bezahlen, sonst greift der Schutz nicht."]);
+    if (k !== "none") tips.push(["Ausland außerhalb des Euro-Raums", "1,95 % Auslandseinsatzentgelt. Für Fremdwährung lohnt oft eine zweite Karte ohne Gebühr."]);
+    el("ccUse").innerHTML = items.map(function (l) { var dn = lvDone(l, s), fit = lvFit(l, s, fc); return '<li class="' + (dn ? "done" : "") + '"><label class="check" for="ccu_' + l.id + '"><input type="checkbox" id="ccu_' + l.id + '" data-lv="' + l.id + '"' + (dn ? " checked" : "") + '></label><div><b>' + esc(l.title) + "</b><span>" + esc(l.what) + (!fit.ok && !dn ? " (" + esc(fit.why.join(", ") || "abgelaufen") + ")" : "") + "</span></div></li>"; }).join("") +
+      tips.map(function (x) { return '<li class="tip-i"><span class="ti">i</span><div><b>' + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></div></li>"; }).join("");
+    // path
+    var steps = [];
+    function step(key, title, verdict, cls, txt) { steps.push('<li class="' + cls + '">' + ccVis(key) + '<div><b>' + title + ' <span class="vd ' + verdict[1] + '">' + verdict[0] + "</span></b><span>" + txt + "</span></div></li>"); }
+    if (k !== "none") steps.push('<li class="now">' + ccVis(k) + "<div><b>" + esc(v.name) + ' <span class="vd now">deine Karte</span></b><span>' + (feeY ? n(feeY) + " € pro Jahr" : "keine Gebühr") + ", " + (info.rate || "") + "</span></div></li>");
+    if (k === "none") {
+      step("gold", "Gold", ["Empfehlung für Status", "yes"], "", "Kartentausch bis 100 Points + QP im Jahr, Versicherungen, Meilen verfallen nicht. Neukundenbonus 20.000 Meilen + 40 Points bis 30.11.");
+      step("myflex", "MyFlex", ["nur zum Sammeln", "maybe"], "", "Keine Gebühr, 1 Meile je 2 €. Kein Kartentausch, keine Versicherungen.");
+    } else if (k === "myflex" || k === "blue") {
+      step("gold", "Gold", [s.target ? "lohnt für Status" : "bedingt", "maybe"], "", "+" + n(138 - (info.fee || 0)) + " € pro Jahr. Bringt Kartentausch in Statuspunkte und das Versicherungspaket. Der Neukundenbonus gilt nicht, wenn du in den letzten 12 Monaten schon eine Karte der Deutschen Bank hattest.");
+    } else if (k === "gold" || k === "gold_business") {
+      step("FTL", "Frequent Traveller Card", s.status === "BASE" ? (rdF ? ["ja, ab Status", "yes"] : ["braucht Status", "maybe"]) : ["ja, jetzt", "yes"], "", "Gleiche Leistungen wie Gold für 5,41 statt 11,50 € pro Monat, rund 73 € pro Jahr gespart. Voraussetzung: Frequent Traveller Status" + (s.status === "BASE" ? (rdF && rdF !== "bereits" ? ", laut Prognose ab " + d(rdF) + " im Konto." : ".") : ", den hast du."));
+      if (k === "gold") step("gold_business", "Gold Business", ["nur mit Firmenausgaben", "maybe"], "", "1 Meile je 1 € statt je 2 €. Lohnt sich nur, wenn Firmenausgaben über die Karte laufen dürfen.");
+    } else if (k === "FTL") {
+      step("SEN", "Senator Card", ["braucht Senator", "maybe"], "", "Mit Senator-Status: Karte mit reduzierter Gebühr. Dafür fehlen laut Prognose " + n(Math.max(0, 2000 - fc.tot.p)) + " Points und " + n(Math.max(0, 1000 - fc.tot.q)) + " QP.");
+    } else if (k === "SEN") {
+      step("HON", "HON Circle Card", ["braucht HON Circle", "maybe"], "", "Mit 6.000 HON Circle Points im Jahr.");
+    }
+    el("ccPath").innerHTML = steps.join("");
+    // comparison
+    var rows = [["Gebühr", "fee"], ["Meilen je Euro", "rate"], ["Meilen verfallen nicht", "protect"], ["Kartentausch in Points + QP", "exch"], ["Versicherungspaket", "ins"], ["Voraussetzung", "req"], ["Neukundenbonus", "bonus"]];
+    function cell(c, key) { var x = c[key]; if (x === true) return '<span class="yes">✓</span>'; if (x === false) return '<span class="no">–</span>'; return esc(x); }
+    el("ccCompare").innerHTML = '<table class="cmp"><colgroup><col class="lab">' + CMP.map(function () { return "<col>"; }).join("") + '</colgroup><thead><tr><th></th>' + CMP.map(function (c) { return '<th class="' + (c.k === k ? "me" : "") + '">' + ccVis(c.k) + "<b>" + esc(CC_LABEL[c.k]) + "</b>" + (c.k === k ? '<span class="vd now">deine Karte</span>' : "") + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      rows.map(function (r) { return "<tr><td>" + r[0] + "</td>" + CMP.map(function (c) { return '<td class="' + (c.k === k ? "me" : "") + '">' + cell(c, r[1]) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>";
+  }
+  function cardTile(s) {
+    var k = cardKey(s), h = '<div class="tile c4 cardtile"><div class="t-k">Kreditkarte</div>';
+    if (!k) return h + '<div class="t-v sm">keine</div><div class="t-s">Im Profil eintragen</div></div>';
+    var v = CARD_VIS[k] || CARD_VIS.other;
+    var label = { myflex: "MyFlex", blue: "Blue", gold: "Gold", gold_business: "Gold Business", FTL: "Frequent Traveller", SEN: "Senator", HON: "HON Circle", other: "Credit Card" }[k];
+    var planned = (s.profile.card === "gold" || s.profile.card === "gold_business") && s.profile.cardPlan === "status" && s.status === "BASE";
+    return h + '<div class="ccwrap">' + (CARD_IMGS.indexOf(k) >= 0 ? '<img class="ccimg" src="cards/' + k + '.png" alt="' + esc(v.name) + '" onerror="this.remove()">' : "") + '<div class="ccard k-' + k + '"><span class="cc-top">Miles &amp; More</span><span class="cc-chip"></span><span class="cc-name">' + esc(label) + '</span><span class="cc-sub">Credit Card</span></div></div>' +
+      '<div class="cc-t">' + esc(v.name) + "</div><div class=\"t-s\">" + (v.fee ? v.fee : "") + (planned ? (v.fee ? " · " : "") + "Wechsel zur FTL-Karte mit Status" : "") + "</div></div>";
+  }
+  var FL_CATS = [["lh", "Lufthansa", "#071d49"], ["group", "Lufthansa Group / QP-Airlines", "#4f86d8"], ["star", "Star Alliance, nur Points", "#c49a3a"], ["none", "zählt nicht für M&M", "#c3c9d6"]];
+  function flCat(code) { var a = AL[code]; return !a ? "none" : (code === "LH" || code === "LH-City" ? "lh" : (a.qp ? "group" : "star")); }
+  function flBreakdown(c) {
+    var tot = c.lh + c.group + c.star + c.none;
+    return '<div class="flbar" role="img" aria-label="' + FL_CATS.map(function (x) { return x[1] + " " + c[x[0]]; }).join(", ") + '">' + FL_CATS.map(function (x) { return c[x[0]] ? '<i style="flex:' + c[x[0]] + ';background:' + x[2] + '"></i>' : ""; }).join("") + "</div>" +
+      '<ul class="flrows">' + FL_CATS.map(function (x) { return '<li><i style="background:' + x[2] + '"></i><span>' + x[1] + "</span><b>" + c[x[0]] + "</b></li>"; }).join("") + "</ul>";
+  }
+  function flownTile(s) {
+    var st = s.flightStats && String(s.flightStats.year) === String(s.year) ? s.flightStats : null;
+    var h = '<div class="tile c3 fltile"><div class="t-k">Geflogene Segmente ' + s.year + "</div>";
+    if (!st) return h + '<div class="t-v">–</div><div class="t-s">Noch keine geflogenen Flüge hinterlegt. Claude kann sie z. B. aus einem Flighty-Screenshot übernehmen.</div></div>';
+    var c = { lh: +st.lh || 0, group: +st.group || 0, star: +st.star || 0, none: +st.none || 0 };
+    s.entries.forEach(function (e) { if (e.kind === "flight" && inYear(e, s) && (e.state === "flown" || e.state === "credited") && (!st.asOf || (e.date || "") > st.asOf)) (e.segments || []).forEach(function (sg) { c[flCat(sg.airline)]++; }); });
+    return h + '<div class="t-v">' + (c.lh + c.group + c.star + c.none) + "</div>" + flBreakdown(c) + "</div>";
+  }
+  function plannedTile(s, fc) {
+    var c = { lh: 0, group: 0, star: 0, none: 0 }, P = 0, Q = 0, list = [];
+    s.entries.filter(function (e) { return e.kind === "flight" && e.state === "planned"; }).sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); }).forEach(function (e) {
+      (e.segments || []).forEach(function (sg) { c[flCat(sg.airline)]++; });
+      var r = fc.rows[e.id] || { p: 0, q: 0 };
+      if (inYear(e, s)) { P += r.p; Q += r.q; }
+      list.push('<li><span class="d">' + esc(dShort(e.date)) + '</span><span class="r">' + (e.segments || []).map(function (sg) { return esc(sg.from) + "–" + esc(sg.to) + " <em>" + esc(sg.airline) + "</em>"; }).join(", ") + '</span><b>' + n(r.p) + " P</b></li>");
+    });
+    var tot = c.lh + c.group + c.star + c.none;
+    var h = '<div class="tile c2 fltile"><div class="t-k">Geplante Segmente ' + s.year + "</div>";
+    if (!tot) return h + '<div class="t-v">0</div><div class="t-s">Keine geplanten Flüge. Unten unter „Flüge und Gutschriften“ hinzufügen.</div></div>';
+    return h + '<div class="t-v">' + tot + '<span class="t-plus">+' + n(P) + " P · +" + n(Q) + " QP</span></div>" + flBreakdown(c) + "</div>";
+  }
+  function renderRing(cur, fc, t) {
+    var C = 100, rings = [
+      { r: 86, k: "Points", cur: cur.tot.p, fc: fc.tot.p, goal: t.p, col: "#ffffff" },
+      { r: 68, k: "Qualifying Points", cur: cur.tot.q, fc: fc.tot.q, goal: t.q, col: "#8fb6ee" },
+      { r: 50, k: "HON Circle Points", cur: cur.tot.h, fc: fc.tot.h, goal: 6000, col: "#d9b45f" }
+    ];
+    function arc(r, frac, color, op) {
+      var c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac));
+      return f <= 0 ? "" : '<circle cx="' + C + '" cy="' + C + '" r="' + r + '" fill="none" stroke="' + color + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (c * f).toFixed(1) + " " + c.toFixed(1) + '" transform="rotate(-90 ' + C + " " + C + ')" opacity="' + op + '"/>';
+    }
+    var g = '<svg viewBox="0 0 200 200" role="img" aria-label="Stand im Konto: ' + rings.map(function (x) { return x.k + " " + n(x.cur) + " von " + n(x.goal); }).join(", ") + '">';
+    rings.forEach(function (x) { g += '<circle cx="100" cy="100" r="' + x.r + '" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/>' + arc(x.r, x.cur / x.goal, x.col, 1); });
+    var pct = Math.min(100, Math.round(Math.min(cur.tot.p / t.p, cur.tot.q / t.q) * 100));
+    g += '<text x="100" y="100" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">' + pct + ' %</text><text x="100" y="117" text-anchor="middle" fill="#b9c8e6" font-size="10" font-weight="600">' + esc(t.short) + "-Ziel heute</text></svg>";
+    var lg = '<ul class="ring-lg">' + rings.map(function (x) { return '<li><i style="background:' + x.col + '"></i><span>' + x.k + '</span><b>' + n(x.cur) + " / " + n(x.goal) + "</b></li>"; }).join("") + '<li class="ring-note">Stand im Konto, ohne geplante Flüge</li></ul>';
+    el("heroRing").innerHTML = g + lg;
   }
   function kpi(k) { return '<div class="kpi"><div class="k">' + esc(k[0]) + '</div><div class="v">' + esc(k[1]) + '</div><div class="s">' + esc(k[2] || "") + "</div></div>"; }
 
@@ -826,10 +1523,20 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     });
     var srt = { rating: function (a, b) { return b[0].rating - a[0].rating || EFF[a[0].effort] - EFF[b[0].effort]; }, effort: function (a, b) { return EFF[a[0].effort] - EFF[b[0].effort] || b[0].rating - a[0].rating; }, cat: function (a, b) { return a[0].cat.localeCompare(b[0].cat) || b[0].rating - a[0].rating; } }[lvUi.sort];
     open.sort(srt);
+    var top5 = LEV.filter(function (l) { return l.rating >= 5 && !lvDone(l, s) && lvFit(l, s, fc).ok; }).length;
+    el("optTiles").innerHTML = [
+      ["c1", "Hebel gesamt", String(LEV.length), "in 4 Kategorien"],
+      ["c3", "Passen zu dir", String(fitCount), "offen und möglich"],
+      ["c4", "Top offen", String(top5), "mit 5 Sternen"],
+      ["c2", "Erledigt", String(doneL.length), doneL.length ? "im Archiv unten" : "noch nichts abgehakt", doneL.length ? "good" : ""]
+    ].map(tile).join("");
+    var nx = LEV.filter(function (l) { return !lvDone(l, s) && lvFit(l, s, fc).ok; }).sort(function (a, b) { return b.rating - a.rating || EFF[a.effort] - EFF[b.effort] || ((b.tags || []).indexOf("qp") >= 0) - ((a.tags || []).indexOf("qp") >= 0); }).slice(0, 4);
+    el("lvNext").innerHTML = nx.map(function (l) { return '<li><div><b>' + esc(l.title) + '</b><span>' + esc(l.gain) + " · Aufwand " + esc(l.effort) + '</span></div><label class="check" for="lvn_' + l.id + '"><input type="checkbox" id="lvn_' + l.id + '" data-lv="' + l.id + '"> erledigt</label></li>'; }).join("") || '<li class="empty">Alles Passende ist erledigt.</li>';
+    el("navCount").hidden = !fitCount; el("navCount").textContent = fitCount;
     el("lvSummary").textContent = "Von " + LEV.length + " Hebeln passen " + fitCount + " gerade zu dir, " + doneL.length + " hast du erledigt. Bewertung: Wert pro Aufwand, 5 Sterne = fast immer lohnend.";
     el("lvBars").innerHTML = ["status", "sammeln", "einloesen", "karte"].map(function (c) {
       var p = per[c] || { open: 0, done: 0 }, tot = Math.max(1, p.open + p.done);
-      return '<div class="lvbar"><span>' + LV_CATS[c] + '</span><span class="t"><i style="width:' + (p.done / tot * 100) + '%;background:var(--good)"></i><i style="width:' + (p.open / tot * 100) + '%;background:var(--accent);opacity:.5"></i></span><span class="muted">' + p.done + " / " + (p.open + p.done) + "</span></div>";
+      return '<div class="lvbar"><span>' + {status: "Status", sammeln: "Meilen sammeln", einloesen: "Meilen einlösen", karte: "Kreditkarte"}[c] + '</span><span class="t"><i style="width:' + (p.done / tot * 100) + '%;background:var(--good)"></i><i style="width:' + (p.open / tot * 100) + '%;background:var(--accent);opacity:.5"></i></span><span class="muted">' + p.done + " / " + (p.open + p.done) + "</span></div>";
     }).join("") + '<div class="legend"><span><i class="sw" style="background:var(--good)"></i>erledigt</span><span><i class="sw" style="background:var(--accent);opacity:.5"></i>offen und passend</span></div>';
     el("lvCats").innerHTML = Object.keys(LV_CATS).map(function (k) { return '<button type="button" class="chipbtn" data-cat="' + k + '" aria-pressed="' + (lvUi.cat === k) + '">' + LV_CATS[k] + "</button>"; }).join("");
     el("lvMin").value = String(lvUi.min); el("lvFit").checked = !!lvUi.fit; el("lvSort").value = lvUi.sort;
@@ -839,27 +1546,40 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
     el("lvDone").innerHTML = doneL.length ? doneL.map(function (x) { return lvCard(x[0], s, x[1], x[2]); }).join("") : '<p class="empty">Noch nichts abgehakt.</p>';
   }
 
+  var flUi = "all"; try { flUi = localStorage.getItem("mm-fl-ui") || "all"; } catch (e) {}
+  var STATE_PILL = { planned: ["geplant", "st-plan"], flown: ["geflogen · wartet auf Gutschrift", "st-flown"], credited: ["gutgeschrieben", "st-cred"] };
+  function entryCard(e, s, fc) {
+    var r = e.state === "credited" && e.credited ? e.credited : (fc.rows[e.id] || { p: 0, q: 0, m: 0 }), other = !inYear(e, s), title, meta;
+    if (e.kind === "flight") {
+      title = e.route || "Flug";
+      meta = { Y: "Economy", W: "Premium Economy", J: "Business", F: "First" }[e.cabin] + " · " + (e.segments || []).map(function (sg) { return sg.airline; }).join(" / ") +
+        (e.co2 ? " · Bonus +" + e.co2 + " %" : "") + (e.green ? " · Green Fare" : "") + (e.mm ? (e.fare ? " · " + n(e.fare) + " €" : " · Preis fehlt") : " · Partnerticket");
+    } else {
+      var g = GROUND[e.source] || GROUND.custom;
+      title = g.name; meta = "Gutschrift ohne Flug · " + (e.qty || 1) + "×" + (r.capped ? " · Jahresdeckel greift" : "") + (e.note ? " · " + e.note : "");
+    }
+    var pill = STATE_PILL[e.state] || STATE_PILL.planned, acts;
+    if (e.state === "credited") acts = '<button class="mini" type="button" data-act="uncredit" data-id="' + e.id + '">Zurückholen</button><button class="mini ghost" type="button" data-act="del" data-id="' + e.id + '">Löschen</button>';
+    else acts = (e.state === "planned" ? '<button class="mini" type="button" data-act="toggle" data-id="' + e.id + '">' + CHECK + 'Geflogen</button>' : '<button class="mini ghost" type="button" data-act="toggle" data-id="' + e.id + '">Zurück auf geplant</button>') +
+      '<button class="mini' + (e.state === "flown" ? " strong" : "") + '" type="button" data-act="credit" data-id="' + e.id + '" title="Werte in den Kontostand übernehmen und ins Archiv legen">Gutgeschrieben</button>' +
+      '<button class="mini ghost" type="button" data-act="del" data-id="' + e.id + '">Löschen</button>';
+    return '<div class="fl ' + e.state + '"><div class="date">' + esc(dShort(e.date)) + "<small>" + (e.date ? e.date.slice(0, 4) : "") + (other ? " · anderes Jahr" : "") + "</small></div>" +
+      '<div><div class="route">' + esc(title) + ' <span class="stp ' + pill[1] + '">' + pill[0] + '</span></div><div class="meta">' + esc(meta) + "</div></div>" +
+      '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + " Meilen</div>" +
+      '<div class="acts">' + acts + "</div></div>";
+  }
   function renderLog(s, fc) {
-    var list = s.entries.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
-    if (!list.length) { el("log").innerHTML = '<p class="empty">Keine offenen Einträge. Geplante Flüge kannst du unten hinzufügen, dann erscheinen sie gestrichelt in der Prognose.</p>'; return; }
-    el("log").innerHTML = list.map(function (e) {
-      var r = fc.rows[e.id] || { p: 0, q: 0, m: 0 }, other = !inYear(e, s), title, meta;
-      if (e.kind === "flight") {
-        var names = []; (e.segments || []).forEach(function (sg) { var nm = (AL[sg.airline] || { name: sg.airline }).name; if (names.indexOf(nm) < 0) names.push(nm); });
-        title = e.route || "Flug";
-        meta = { Y: "Economy", W: "Premium Economy", J: "Business", F: "First" }[e.cabin] + " · " + (e.segments || []).length + " " + ((e.segments || []).length === 1 ? "Segment" : "Segmente") + " · " + names.join(", ") +
-          (e.co2 ? " · Bonus +" + e.co2 + " %" : "") + (e.green ? " · Green Fare" : "") + (e.mm ? (e.fare ? " · " + n(e.fare) + " € × " + r.factor : " · Preis fehlt") : " · Partnerticket");
-      } else {
-        var g = GROUND[e.source] || GROUND.custom;
-        title = g.name; meta = (e.qty || 1) + "×" + (r.capped ? " · Jahresdeckel greift" : "") + (e.note ? " · " + e.note : "");
-      }
-      return '<div class="fl ' + e.state + '"><div class="date">' + esc(dShort(e.date)) + "<small>" + (other ? "anderes Jahr" : (e.state === "flown" ? "geflogen" : "geplant")) + "</small></div>" +
-        '<div><div class="route">' + esc(title) + '</div><div class="meta">' + esc(meta) + "</div></div>" +
-        '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + " Meilen</div>" +
-        '<div class="acts"><button class="link" type="button" data-act="toggle" data-id="' + e.id + '">' + (e.state === "flown" ? "geplant" : "geflogen") + "</button>" +
-        '<button class="link" type="button" data-act="credit" data-id="' + e.id + '" title="Werte in den Kontostand übernehmen und Eintrag entfernen">gutgeschrieben</button>' +
-        '<button class="link" type="button" data-act="del" data-id="' + e.id + '">löschen</button></div></div>';
-    }).join("");
+    var all = s.entries.slice().sort(function (a, b) { return (a.date || "").localeCompare(b.date || ""); });
+    var act = all.filter(function (e) { return e.state !== "credited"; }), arch = all.filter(function (e) { return e.state === "credited"; }).reverse();
+    var cnt = { all: act.length, planned: 0, flown: 0, ground: 0 };
+    act.forEach(function (e) { if (e.kind !== "flight") cnt.ground++; else cnt[e.state === "flown" ? "flown" : "planned"]++; });
+    var F = [["all", "Alle"], ["planned", "Geplant"], ["flown", "Geflogen"], ["ground", "Ohne Flug"]];
+    el("flFilter").innerHTML = F.map(function (f) { return '<button type="button" class="chipbtn" data-flf="' + f[0] + '" aria-pressed="' + (flUi === f[0]) + '">' + f[1] + ' <span class="cnum">' + cnt[f[0]] + "</span></button>"; }).join("");
+    el("flSub").textContent = cnt.planned + " geplant · " + cnt.flown + " geflogen, nicht gutgeschrieben · " + arch.length + " im Archiv";
+    var list = act.filter(function (e) { return flUi === "all" || (flUi === "ground" ? e.kind !== "flight" : e.kind === "flight" && (flUi === "flown" ? e.state === "flown" : e.state === "planned")); });
+    el("log").innerHTML = list.length ? list.map(function (e) { return entryCard(e, s, fc); }).join("") : '<p class="empty">Keine Einträge für diesen Filter.</p>';
+    el("flArchTitle").textContent = "Archiv · gutgeschrieben (" + arch.length + ")";
+    el("logArch").innerHTML = arch.length ? arch.map(function (e) { return entryCard(e, s, fc); }).join("") : '<p class="empty">Noch nichts gutgeschrieben.</p>';
   }
 
   // ---------- Forms ----------
@@ -990,7 +1710,8 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
       ["cUsed", function (s, v) { s.profile.cardExchangeUsed = +v || 0; }], ["cPlan", function (s, v) { s.profile.cardPlan = v; }], ["cNew", function (s, v, x) { s.profile.cardNew = x.checked; }]
     ];
     map.forEach(function (m) { el(m[0]).addEventListener("change", function (ev) { var x = ev.target; mutate(function (s) { m[1](s, x.value, x); s.started = true; }); if (m[0] === "aYear") { el("fDate").value = defaultDate(); el("gDate").value = defaultDate(); } previewFlight(); }); });
-    el("log").addEventListener("click", function (ev) {
+    el("view-data").addEventListener("click", function (ev) {
+      var fb = ev.target.closest("[data-flf]"); if (fb) { flUi = fb.getAttribute("data-flf"); try { localStorage.setItem("mm-fl-ui", flUi); } catch (e2) {} render(); return; }
       var b = ev.target.closest("button[data-act]"); if (!b) return;
       var id = b.getAttribute("data-id"), act = b.getAttribute("data-act");
       mutate(function (s) {
@@ -998,27 +1719,33 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
         var e = s.entries[i];
         if (act === "del") s.entries.splice(i, 1);
         else if (act === "toggle") e.state = e.state === "flown" ? "planned" : "flown";
-        else if (act === "credit") { var r = evaluate(s, true).rows[id] || { p: 0, q: 0, h: 0, m: 0 }; s.baseline.p += r.p; s.baseline.q += r.q; s.baseline.h += r.h || 0; s.miles = Math.max(0, (s.miles || 0) + r.m); s.entries.splice(i, 1); }
+        else if (act === "credit") { var r = evaluate(s, true).rows[id] || { p: 0, q: 0, h: 0, m: 0 }; s.baseline.p += r.p; s.baseline.q += r.q; s.baseline.h += r.h || 0; s.miles = Math.max(0, (s.miles || 0) + r.m); e.state = "credited"; e.credited = { p: r.p, q: r.q, h: r.h || 0, m: r.m, at: today() }; }
+        else if (act === "uncredit" && e.credited) { var c = e.credited; s.baseline.p = Math.max(0, s.baseline.p - c.p); s.baseline.q = Math.max(0, s.baseline.q - c.q); s.baseline.h = Math.max(0, s.baseline.h - c.h); s.miles = Math.max(0, (s.miles || 0) - c.m); delete e.credited; e.state = "flown"; }
       });
     });
     document.addEventListener("click", function (ev) { if (ev.target.closest("[data-open-profile]")) openProfile(); });
     el("openProfile").onclick = openProfile;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-nav")); }); });
     function saveUi() { try { localStorage.setItem("mm-lv-ui", JSON.stringify(lvUi)); } catch (e) {} render(); }
     el("lvCats").addEventListener("click", function (ev) { var b = ev.target.closest("[data-cat]"); if (!b) return; lvUi.cat = b.getAttribute("data-cat"); saveUi(); });
     el("lvMin").addEventListener("change", function () { lvUi.min = +el("lvMin").value; saveUi(); });
     el("lvFit").addEventListener("change", function () { lvUi.fit = el("lvFit").checked; saveUi(); });
     el("lvSort").addEventListener("change", function () { lvUi.sort = el("lvSort").value; saveUi(); });
-    el("allLevers").addEventListener("change", function (ev) {
+    ["view-opt", "view-cards"].forEach(function (vid) { el(vid).addEventListener("change", lvChange); });
+    function lvChange(ev) {
       var id = ev.target.getAttribute && ev.target.getAttribute("data-lv"); if (!id) return;
       var on = ev.target.checked;
       mutate(function (s) { if (on) s.levers.done[id] = today(); else delete s.levers.done[id]; });
-    });
-    function openProfile() { el("profilePanel").open = true; el("profilePanel").scrollIntoView({ behavior: "smooth", block: "start" }); }
-    el("startManual").onclick = function () { mutate(function (s) { s.started = true; s.source = s.source || "manuell"; }); openProfile(); el("pName").focus(); };
-    el("openImport").onclick = function () { el("ioDetails").open = true; el("io").focus(); };
+    }
+    function openProfile() { el("profileModal").hidden = false; document.body.classList.add("modal-open"); setTimeout(function () { el("pName").focus(); }, 30); }
+    function closeModal() { el("profileModal").hidden = true; document.body.classList.remove("modal-open"); }
+    document.addEventListener("click", function (ev) { if (ev.target.closest("[data-close-modal]")) closeModal(); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !el("profileModal").hidden) closeModal(); });
+    el("startManual").onclick = function () { mutate(function (s) { s.started = true; s.source = s.source || "manuell"; }); openProfile(); };
+    el("openImport").onclick = function () { go("data", true); el("io").focus(); };
     el("btnExport").onclick = function () {
       var t = JSON.stringify(exportObj(), null, 2); el("io").value = t;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { el("ioMsg").textContent = "Export kopiert."; }, function () { el("ioMsg").textContent = "Export steht im Textfeld. Bitte manuell kopieren."; });
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { el("ioMsg").textContent = "Sicherung kopiert. Sie steht auch im Textfeld."; }, function () { el("ioMsg").textContent = "Export steht im Textfeld. Bitte manuell kopieren."; });
       else el("ioMsg").textContent = "Export steht im Textfeld. Bitte manuell kopieren.";
     };
     el("btnImport").onclick = function () {
@@ -1026,7 +1753,7 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
         var o = JSON.parse(el("io").value), data = o.state || o;
         if (!data || !Array.isArray(data.entries)) throw new Error("Kein Tracker-Text: Feld 'entries' fehlt.");
         mutate(function (s) { var m = migrate(data); m.started = true; Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, m); });
-        el("ioMsg").textContent = "Import übernommen.";
+        el("ioMsg").textContent = "Sicherung eingespielt.";
       } catch (err) { el("ioMsg").textContent = "Import fehlgeschlagen: " + err.message; }
     };
     el("btnReset").onclick = function () {
@@ -1059,9 +1786,185 @@ textarea { min-height: 120px; font: 12.5px/1.4 ui-monospace, Menlo, monospace; }
   }
   function loadLocal() { try { var t = localStorage.getItem(KEY); if (t) { var o = JSON.parse(t); if (o && Array.isArray(o.entries) && !o.isExample) return migrate(o); } } catch (e) {} return null; }
 
+
+  // ---------- Tools tab ----------
+  var SAMPLE = null, MCP = null;
+  function connectTools() {
+    if (!window.claude || typeof window.claude.use !== "function") return;
+    window.claude.use("sample").then(function (x) { SAMPLE = x; renderToolsAvail(); });
+    window.claude.use("mcp").then(function (x) { MCP = x; renderToolsAvail(); });
+  }
+  function renderToolsAvail() {
+    document.querySelectorAll("[data-needs]").forEach(function (b) { var need = b.getAttribute("data-needs"); b.disabled = need === "sample" ? !SAMPLE : !MCP; });
+  }
+  function md(t) {
+    var h = esc(t || "").replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    var out = [], list = null;
+    h.split(/\n/).forEach(function (line) {
+      var m = line.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)$/);
+      if (m) { if (!list) { list = []; } list.push("<li>" + m[1] + "</li>"); return; }
+      if (list) { out.push("<ul>" + list.join("") + "</ul>"); list = null; }
+      if (line.trim()) out.push("<p>" + line + "</p>");
+    });
+    if (list) out.push("<ul>" + list.join("") + "</ul>");
+    return out.join("");
+  }
+  function busy(node, txt) { node.innerHTML = '<div class="busy"><i></i>' + esc(txt) + "</div>"; }
+  function errBox(node, e, fallback) {
+    var code = e && e.code;
+    var msg = code === "not_granted" ? "Zugriff auf Claude wurde nicht erlaubt." : (code === "rate_limited" ? "Gerade zu viele Anfragen, bitte gleich noch einmal." : (code === "server_not_connected" ? "Der Seats.aero Connector ist in deinem Konto nicht verbunden." : (e && e.message) || "Unbekannter Fehler."));
+    node.innerHTML = '<div class="tool-err">' + esc(msg) + (fallback ? "<br>" + fallback : "") + "</div>";
+  }
+  var RULES = "Miles & More Regeln (Stand 15.11.2026): Status pro Kalenderjahr: Frequent Traveller 650 Points davon 325 Qualifying Points (QP), Senator 2.000/1.000, HON Circle 6.000 HON Circle Points. Points je Segment Europa 20/20/40/40, Langstrecke 60/80/200/400 (Economy/Premium/Business/First). QP nur von Lufthansa Group und Miles & More Airlines (LH, LX, OS, SN, EN, EW, 4Y, OU, LO, AZ, LG). Star Alliance Partner nur Points. Meilen = Flugpreis ohne Steuern × 4 (Member), mit Status × 6 (LH-Kern, UA, AC, NH) oder × 5. CO2-Paket bis +80 % Points/QP, auch nachträglich. Kartentausch: je 5.000 Kartenmeilen 20 Points + 20 QP, max 25.000 pro Jahr, nur Gold, Gold Business, Statuskarten. Status gilt bis Ende Februar des übernächsten Jahres. Prämien: nie unter 1 Cent je Meile einlösen, Business-Langstrecke oft 1,5 bis 2,3 Cent.";
+  function ctx() {
+    var s = state, t = TARGETS[s.target], cur = evaluate(s, false), fc = evaluate(s, true);
+    var pl = s.entries.filter(function (e) { return e.kind === "flight" && e.state === "planned"; }).map(function (e) { return e.date + " " + e.route + " (" + (e.segments || []).map(function (g) { return g.airline; }).join("/") + ", " + e.cabin + ")"; });
+    return "Nutzer: " + (s.profile.name || "unbekannt") + ", Heimatflughafen " + (s.profile.home || "?") + ". Status " + STATUS_NAMES[s.status] + ", Ziel " + t.name + ", Jahr " + s.year + ". Im Konto: " + cur.tot.p + " Points, " + cur.tot.q + " QP, " + cur.tot.h + " HCP, " + (s.miles || 0) + " Meilen. Prognose mit geplanten Flügen: " + fc.tot.p + " Points, " + fc.tot.q + " QP. Kreditkarte: " + (s.profile.card || "unbekannt") + ", Kartenmeilen " + (s.cardMiles || 0) + ", Kartentausch genutzt " + ((+s.profile.cardExchangeUsed || 0) * 5000) + " Meilen. Geplante Flüge: " + (pl.join("; ") || "keine") + ". Heute: " + today() + ".";
+  }
+  var STYLE = "Antworte auf Deutsch, kurz und direkt. Kurze Sätze, aktiv. Keine Gedankenstriche, keine Semikolons, keine Ausrufezeichen. Antwort zuerst, dann kurz die Begründung. Fakten von Annahmen trennen. Höchstens 180 Wörter, Listen mit '- '.";
+
+  // Setup from screenshot
+  function toolSetup(files) {
+    var out = el("tsOut");
+    if (!SAMPLE) { out.innerHTML = '<div class="tool-err">Claude ist hier nicht verfügbar. Schreib in Claude: „Richte meinen Miles &amp; More Tracker ein“, oder trag die Werte über „Selbst eintragen“ ein.</div>'; return; }
+    busy(out, "Claude liest den Screenshot …");
+    SAMPLE.limits().then(function (lim) {
+      if (!lim || !lim.images) throw { message: "Bilder werden in dieser Ansicht nicht unterstützt. Bitte „Selbst eintragen“ nutzen." };
+      return SAMPLE.json("Lies aus diesen Miles & More Screenshots die Kontowerte ab. Antworte nur mit JSON: {\"name\": Vorname oder null, \"status\": \"BASE\"|\"FTL\"|\"SEN\"|\"HON\" (Member = BASE) oder null, \"points\": Zahl oder null, \"qp\": Zahl oder null, \"hcp\": Zahl oder null, \"miles\": Zahl oder null, \"statusValidUntil\": \"YYYY-MM-DD\" oder null, \"hinweis\": kurzer Satz, was unsicher ist}. Nur Werte, die klar lesbar sind, sonst null. Ignoriere Kartennummern und Servicekartennummern komplett.", { images: Array.prototype.slice.call(files, 0, 4), modelTier: "default" });
+    }).then(function (v) {
+      if (!v || typeof v !== "object") throw { message: "Keine Werte erkannt." };
+      var rows = [["Status", v.status ? STATUS_NAMES[v.status] || v.status : null, STATUS_NAMES[state.status]], ["Points", v.points, state.baseline.p], ["Qualifying Points", v.qp, state.baseline.q], ["HON Circle Points", v.hcp, state.baseline.h], ["Meilen", v.miles, state.miles], ["Status gültig bis", v.statusValidUntil ? d(v.statusValidUntil) : null, state.statusValidUntil ? d(state.statusValidUntil) : "–"], ["Vorname", v.name, state.profile.name]];
+      out.innerHTML = '<table class="tbl conf"><thead><tr><th>Wert</th><th>Erkannt</th><th>Bisher</th></tr></thead><tbody>' + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td><b>" + (r[1] == null ? "–" : esc(typeof r[1] === "number" ? n(r[1]) : r[1])) + "</b></td><td>" + esc(r[2] == null || r[2] === "" ? "–" : (typeof r[2] === "number" ? n(r[2]) : r[2])) + "</td></tr>"; }).join("") + "</tbody></table>" +
+        (v.hinweis ? '<p class="note">' + esc(v.hinweis) + "</p>" : "") + '<div class="row-actions"><button type="button" id="tsApply">Übernehmen</button><span class="note">Nur erkannte Werte werden ersetzt.</span></div>';
+      el("tsApply").onclick = function () {
+        mutate(function (s) {
+          if (v.status && STATUS_NAMES[v.status]) s.status = v.status;
+          if (v.points != null) s.baseline.p = +v.points; if (v.qp != null) s.baseline.q = +v.qp; if (v.hcp != null) s.baseline.h = +v.hcp; if (v.miles != null) s.miles = +v.miles;
+          if (v.statusValidUntil) s.statusValidUntil = v.statusValidUntil; if (v.name && !s.profile.name) s.profile.name = v.name;
+          s.started = true; s.source = "Screenshot " + d(today());
+        });
+        out.innerHTML = '<div class="tool-ok">Übernommen. Geplante Flüge trägst du im Flugbuch ein.</div>';
+      };
+    }).catch(function (e) { errBox(out, e, "Alternativ: „Selbst eintragen“."); });
+  }
+
+  // Award search via seats.aero
+  function parseFlights(res) {
+    var txt = "";
+    function walk(x) { if (!x) return; if (typeof x === "string") { txt += "\n" + x; return; } if (Array.isArray(x)) { x.forEach(walk); return; } if (x.text) { txt += "\n" + x.text; return; } if (x.content) walk(x.content); else if (x.payload) walk(x.payload); else if (x.flight_ref) txt += "\n" + JSON.stringify(x); }
+    walk(res && (res.payload !== undefined ? res.payload : res));
+    return txt.split("\n").filter(function (l) { return l.trim().charAt(0) === "{"; }).map(function (l) { try { return JSON.parse(l); } catch (e) { return null; } }).filter(function (o) { return o && o.flight_ref; });
+  }
+  function toolAward() {
+    var out = el("taOut"), codes = function (v) { return v.toUpperCase().split(/[^A-Z]+/).filter(function (x) { return x.length === 3; }); };
+    var o = codes(el("taFrom").value), dst = codes(el("taTo").value), a = el("taStart").value, b = el("taEnd").value || a;
+    if (!o.length || !dst.length || !a) { out.innerHTML = '<div class="tool-err">Bitte Von, Nach und Datum ausfüllen.</div>'; return; }
+    var input = { origins: o, destinations: dst, start_date: a, end_date: b, cabin: el("taCabin").value, programs: ["lufthansa"], max_results: 25, max_stops: 1 };
+    var prompt = "Suche Miles & More Prämien " + o.join("/") + " nach " + dst.join("/") + " vom " + d(a) + " bis " + d(b) + " in " + el("taCabin").selectedOptions[0].text;
+    if (!MCP) { out.innerHTML = '<div class="tool-err">Die Suche braucht den Seats.aero Connector, der hier nicht verfügbar ist. Kopiere stattdessen diesen Satz in Claude:<br><code>' + esc(prompt) + "</code></div>"; return; }
+    busy(out, "Seats.aero wird abgefragt …");
+    MCP.callTool("seats-aero", "get_flights", input).then(function (res) {
+      var fl = parseFlights(res), rate = +el("taRate").value || 1.1;
+      if (!fl.length) { out.innerHTML = '<div class="tool-err">Keine Miles &amp; More Prämien gefunden. Seats.aero zeigt ohne Pro-Abo nur die nächsten 60 Tage.</div>'; return; }
+      out.innerHTML = '<table class="tbl awards"><thead><tr><th>Abflug</th><th>Flug</th><th>Meilen</th><th>Steuern</th><th></th></tr></thead><tbody>' + fl.map(function (f, i) {
+        var usd = parseFloat(String(f.taxes || "0").replace(/[^0-9.]/g, "")) || 0, eur = usd / rate;
+        return "<tr><td>" + esc(d(f.departs_at.slice(0, 10))) + " " + esc(f.departs_at.slice(11, 16)) + "</td><td>" + esc(f.origin + "–" + f.destination) + " <em>" + esc(f.flights || "") + "</em>" + (f.stops ? " · " + f.stops + " Stopp" : "") + "</td><td><b>" + n(f.miles_price) + "</b></td><td>" + n(eur) + " €</td><td><button type=\"button\" class=\"mini\" data-award=\"" + i + "\">Wert prüfen</button></td></tr>";
+      }).join("") + '</tbody></table><p class="note">Steuern in Euro umgerechnet mit ' + String(rate).replace(".", ",") + " USD je EUR. Daten von Seats.aero, ohne Gewähr, vor dem Buchen auf miles-and-more.com prüfen.</p>";
+      out.querySelectorAll("[data-award]").forEach(function (bt) { bt.onclick = function () { var f = fl[+bt.getAttribute("data-award")], usd = parseFloat(String(f.taxes || "0").replace(/[^0-9.]/g, "")) || 0; el("tcMiles").value = f.miles_price; el("tcFee").value = Math.round(usd / rate); el("tcCash").value = ""; el("t-cash").scrollIntoView({ behavior: "smooth" }); el("tcCash").focus(); toolCash(); }; });
+    }).catch(function (e) { errBox(out, e, "Alternativ in Claude fragen: <code>" + esc(prompt) + "</code>"); });
+  }
+
+  // Cash vs miles (local)
+  function toolCash() {
+    var cash = +el("tcCash").value || 0, miles = +el("tcMiles").value || 0, fee = +el("tcFee").value || 0, fare = el("tcFare").value === "" ? cash * 0.7 : +el("tcFare").value;
+    var out = el("tcOut");
+    if (!cash || !miles) { out.innerHTML = '<p class="note">Barpreis und Meilenpreis eintragen, dann rechne ich.</p>'; return; }
+    var factor = state.status === "BASE" ? 4 : 6, lost = Math.round(fare * factor), cpm = (cash - fee - lost * 0.01) / miles * 100;
+    var v = cpm >= 1.5 ? ["Meilen einsetzen", "ok", "Guter Wert, über 1,5 Cent je Meile."] : (cpm >= 1 ? ["Geht, aber knapp", "mid", "Zwischen 1 und 1,5 Cent je Meile. Lohnt eher, wenn du Bargeld sparen willst."] : ["Bar zahlen", "bad", "Unter 1 Cent je Meile. Die Meilen sind woanders mehr wert."]);
+    out.innerHTML = '<div class="verdict-box ' + v[1] + '"><div><span>Wert je Meile</span><b>' + cpm.toFixed(2).replace(".", ",") + ' Cent</b></div><div><span>Empfehlung</span><b>' + v[0] + "</b></div></div>" +
+      '<p class="note">' + v[2] + " Gerechnet: (" + n(cash) + " € bar − " + n(fee) + " € Zuzahlung − " + n(lost) + " entgangene Meilen à 1 Cent) ÷ " + n(miles) + " Meilen. Beim Barflug bekämst du außerdem Points und QP, die der Prämienflug nicht bringt.</p>";
+  }
+
+  // Booking check (local)
+  var tbN = 0;
+  function tbRow(route, air, price) {
+    tbN++; var id = "tb" + tbN;
+    var div = document.createElement("div"); div.className = "bopt"; div.id = id;
+    div.innerHTML = '<b>Option ' + (el("tbOpts").children.length + 1) + '</b><input class="tbR" placeholder="HAM-MUC-JFK" value="' + esc(route || "") + '" aria-label="Strecke"><select class="tbA" aria-label="Airline">' + alOptions(air || "LH") + '</select><input class="tbP" type="number" min="0" placeholder="Preis ohne Steuern €" value="' + (price || "") + '" aria-label="Preis">';
+    el("tbOpts").appendChild(div);
+  }
+  function toolBook() {
+    var cab = el("tbCabin").value, co2 = +el("tbCo2").value, res = [];
+    Array.prototype.forEach.call(el("tbOpts").children, function (r, i) {
+      var codes = parseRoute(r.querySelector(".tbR").value); if (codes.length < 2) return;
+      var air = r.querySelector(".tbA").value, price = +r.querySelector(".tbP").value || 0, segs = [];
+      for (var k = 0; k < codes.length - 1; k++) segs.push({ from: codes[k], to: codes[k + 1], airline: air, region: regionOf(codes[k], codes[k + 1]).region });
+      var e = { kind: "flight", cabin: cab, segments: segs, ticketAirline: air, fare: price, co2: co2, green: false, mm: true, route: codes.join("-") };
+      var c = flightCalc(e, state.status);
+      res.push({ i: i, e: e, c: c, price: price, per: c.q ? price / c.q : null });
+    });
+    var out = el("tbOut");
+    if (!res.length) { out.innerHTML = '<p class="note">Mindestens eine Strecke eintragen.</p>'; return; }
+    var best = res.filter(function (x) { return x.per != null && x.price; }).sort(function (a, b) { return a.per - b.per; })[0];
+    out.innerHTML = '<table class="tbl"><thead><tr><th>Option</th><th>Points</th><th>QP</th><th>HCP</th><th>Meilen</th><th>€ je QP</th><th></th></tr></thead><tbody>' + res.map(function (x) {
+      return '<tr class="' + (best && x === best ? "best" : "") + '"><td>' + esc(x.e.route) + " <em>" + esc(x.e.ticketAirline) + "</em>" + (best && x === best ? ' <span class="vd yes">am günstigsten je QP</span>' : "") + "</td><td>" + n(x.c.p) + "</td><td>" + n(x.c.q) + "</td><td>" + n(x.c.h) + "</td><td>" + n(x.c.m) + "</td><td>" + (x.per != null && x.price ? n(x.per) + " €" : "–") + '</td><td><button type="button" class="mini" data-tbadd="' + x.i + '">Ins Flugbuch</button></td></tr>';
+    }).join("") + '</tbody></table><p class="note">Regionen werden aus den Flughafencodes geschätzt. Meilen mit Faktor ' + (state.status === "BASE" ? 4 : "5 bzw. 6") + (co2 ? ", inklusive CO₂-Paket +" + co2 + " %" : "") + ".</p>";
+    out.querySelectorAll("[data-tbadd]").forEach(function (bt) { bt.onclick = function () {
+      var x = res.filter(function (y) { return y.i === +bt.getAttribute("data-tbadd"); })[0];
+      var en = JSON.parse(JSON.stringify(x.e)); en.id = uid(); en.date = defaultDate(); en.state = "planned"; en.milesOverride = null;
+      mutate(function (s) { s.entries.push(en); s.started = true; });
+      bt.textContent = "Übernommen"; bt.disabled = true;
+    }; });
+  }
+
+  // Year-end check (local + Claude)
+  function renderYear() {
+    var s = state; if (isEmpty(s)) { el("tyOut").innerHTML = '<p class="note">Erst einrichten.</p>'; return; }
+    var t = TARGETS[s.target], fc = evaluate(s, true), gapP = Math.max(0, t.p - fc.tot.p), gapQ = Math.max(0, t.q - fc.tot.q), rd = reachedDate(fc, t, s);
+    var dl = new Date(s.year + "-12-31T00:00:00"), days = Math.max(0, Math.round((dl - new Date(today() + "T00:00:00")) / 864e5));
+    var todo = [];
+    if (!gapP && !gapQ) {
+      todo.push([t.name + " ist mit allen geplanten Flügen erreicht" + (rd && rd !== "bereits" ? ", am " + d(rd) : "") + ".", "ok"]);
+      if (rd && rd !== "bereits" && rd >= s.year + "-12-01") todo.push(["Knapp vor Jahresende: Gutschriften dauern. CO₂-Paket auf einen früheren Flug schafft Puffer.", "warn"]);
+    } else todo.push(["Es fehlen " + n(gapP) + " Points und " + n(gapQ) + " QP bis " + t.name + ".", "warn"]);
+    LEV.filter(function (l) { return (l.tags || []).indexOf("qp") >= 0 && !lvDone(l, s) && lvFit(l, s, fc).ok; }).sort(function (a, b) { return b.rating - a.rating; }).slice(0, 4).forEach(function (l) { todo.push([l.title + ": " + l.gain, ""]); });
+    el("tyOut").innerHTML = '<div class="year-head"><div><span>Tage bis 31.12.</span><b>' + days + '</b></div><div><span>Lücke Points</span><b>' + (gapP ? n(gapP) : "keine") + '</b></div><div><span>Lücke QP</span><b>' + (gapQ ? n(gapQ) : "keine") + "</b></div></div>" +
+      '<ul class="todo">' + todo.map(function (x) { return '<li class="' + x[1] + '">' + esc(x[0]) + "</li>"; }).join("") + "</ul>";
+  }
+  function askClaude(node, question, tier) {
+    if (!SAMPLE) { node.innerHTML = '<div class="tool-err">Claude ist hier nicht verfügbar. Stell die Frage direkt im Chat mit Claude.</div>'; return; }
+    busy(node, "Claude denkt nach …");
+    SAMPLE(STYLE + "\n\n" + RULES + "\n\nKontext aus dem Cockpit: " + ctx() + "\n\nAufgabe: " + question, { modelTier: tier || "default", onText: function (x) { node.innerHTML = '<div class="ai">' + md(x.text) + "</div>"; } })
+      .then(function (r) { node.innerHTML = '<div class="ai">' + md(r.text) + '</div><p class="note">Antwort von Claude, bitte wichtige Fakten auf miles-and-more.com prüfen.</p>'; })
+      .catch(function (e) { errBox(node, e); });
+  }
+  function bindTools() {
+    var t0 = today(), t1 = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+    el("taStart").value = t0; el("taEnd").value = t1;
+    tbRow("", "LH", ""); tbRow("", "LH", ""); tbRow("", "EW", "");
+    el("tsFile").addEventListener("change", function () { if (this.files && this.files.length) toolSetup(this.files); this.value = ""; });
+    el("taGo").onclick = toolAward;
+    ["tcCash", "tcMiles", "tcFee", "tcFare"].forEach(function (id) { el(id).addEventListener("input", toolCash); });
+    el("tbOpts").addEventListener("input", toolBook); el("tbOpts").addEventListener("change", toolBook); el("tbCabin").onchange = toolBook; el("tbCo2").onchange = toolBook;
+    el("tyAsk").onclick = function () { askClaude(el("tyAi"), "Erstelle einen datierten Jahresend-Plan bis 31.12. für den Status: was bis wann tun, mit Kosten je Punkt, nach Gutschriftdauer sortiert.", "complex"); };
+    el("tqGo").onclick = function () { var q = el("tqIn").value.trim(); if (q) askClaude(el("tqOut"), q); };
+    el("toolNav").addEventListener("click", function (ev) { var a = ev.target.closest("a"); if (!a) return; ev.preventDefault(); var tg = document.querySelector(a.getAttribute("href")); if (tg) tg.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    connectTools(); toolCash();
+  }
+  function go(v, noScroll) {
+    if (["dash", "data", "cards", "tools", "opt", "guide"].indexOf(v) < 0) v = "dash";
+    el("main").setAttribute("data-active", v);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-nav") === v)); });
+    Array.prototype.forEach.call(document.querySelectorAll(".view"), function (x) { x.hidden = x.getAttribute("data-view") !== v; });
+    try { localStorage.setItem("mm-view", v); } catch (e) {}
+    if (v === "dash" && state && !isEmpty(state)) render();
+    if (!noScroll) window.scrollTo(0, 0);
+  }
   function init() {
     state = loadLocal() || blank();
-    fillSelects(); bind(); render(); previewFlight(); previewGround();
+    fillSelects(); bind(); bindTools(); render(); previewFlight(); previewGround();
+    var v0 = "dash"; try { v0 = localStorage.getItem("mm-view") || "dash"; } catch (e) {}
+    go(v0, true);
     if (!window.claude || typeof window.claude.use !== "function") { setSave("Nur in diesem Browser"); return; }
     var timer = setTimeout(function () { setSave("Cloud nicht erreichbar"); }, 10000);
     window.claude.use("db").then(function (ns) {

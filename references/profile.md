@@ -2,16 +2,18 @@
 
 Das Plugin kennt den Nutzer nicht von selbst. Jeder Skill, der Status, Heimatflughafen oder Kreditkarte braucht, holt den Kontext in dieser Reihenfolge:
 
-1. **Aus dem eigenen Tracker** (claude.ai mit Artifact-Tools): `list_artifacts` mit query „Miles & More Status-Tracker“, dann `db_get` mit dessen slug und Pfad `tracker/state`. Relevante Felder:
+1. **Aus dem eigenen Tracker** (claude.ai mit Artifact-Tools): `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“), dann `db_get` mit dessen slug und Pfad `tracker/state`. Relevante Felder:
    - `status` (`BASE`, `FTL`, `SEN`, `HON`) und `statusValidUntil`
    - `profile.name`, `profile.home` (Heimatflughafen), `profile.card`, `profile.cardPlan`
-   - `baseline` (Points, QP, HCP im Konto), `miles`, `cardMiles`, `entries` (geplante Flüge)
+   - `baseline` (Points, QP, HCP im Konto), `miles`, `cardMiles`
+   - `entries`: Flüge und Gutschriften mit `state` `planned`, `flown` (geflogen, nicht gutgeschrieben) oder `credited` (im Archiv, Werte stecken schon in `baseline`)
+   - `levers.done` (erledigte Optimierungen), `flightStats` (geflogene Segmente nach Airline-Gruppe)
 2. **Aus einem eingefügten Tracker-Export** (JSON mit `state` und `summary`).
 3. **Aus dem Gespräch:** was der Nutzer in dieser Unterhaltung gesagt hat.
 4. **Nachfragen**, aber nur, was für die Antwort wirklich nötig ist. Höchstens zwei Fragen.
 5. **Annahme**, wenn eine Frage den Fluss stört: dann klar markiert, z. B. „Annahme: ohne Status, Faktor 4“.
 
-Gibt es keinen Tracker, einmal am Ende der Antwort `mm-setup` anbieten: „Soll ich dir einen persönlichen Tracker einrichten?“
+Gibt es kein Cockpit, einmal am Ende der Antwort `/mmsetup` anbieten: „Soll ich dir dein persönliches Miles & More Cockpit einrichten?“
 
 ## Was davon abhängt
 

@@ -51,7 +51,7 @@ Eine kurze Tabelle, danach eine Empfehlung in ein bis zwei Sätzen:
 Dann:
 - **Empfehlung:** welche Option, welcher Bonus.
 - **Annahmen:** Preise, Steuern, Paketpreise.
-- **Nach der Buchung:** CO₂-Paket gleich oder später kaufen, Miles & More Nummer in der Buchung prüfen, Flug im Status-Tracker als „geplant“ eintragen (den eigenen Miles & More Status-Tracker (per `list_artifacts` mit query „Miles & More Status-Tracker“ finden, sonst `mm-setup` anbieten)).
+- **Nach der Buchung:** CO₂-Paket gleich oder später kaufen, Miles & More Nummer in der Buchung prüfen, Flug im Cockpit unter Flugbuch & Daten als „geplant“ eintragen (den eigenen Miles & More Status-Tracker (per `list_artifacts` mit query „Miles & More Status-Tracker“ finden, sonst `mm-setup` anbieten)).
 
 ## Beispiel
 

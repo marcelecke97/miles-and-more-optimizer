@@ -1,6 +1,8 @@
 # Miles & More Optimizer
 
-Ein Plugin für Claude, das dir hilft, mit Lufthansa Miles & More mehr aus deinen Flügen herauszuholen: Status planen, Prämienflüge finden, Meilen richtig einsetzen. Dazu gehört ein persönlicher Status-Tracker, der nur deine echten Daten zeigt.
+Ein Plugin für Claude, das dir hilft, mit Lufthansa Miles & More mehr aus deinen Flügen herauszuholen: Status planen, Prämienflüge finden, Meilen richtig einsetzen. Dazu gehört ein persönliches Cockpit, das nur deine echten Daten zeigt.
+
+**Schnellstart:** Plugin installieren, dann `/mmsetup` eingeben. Claude legt dein Cockpit an, liest deinen Kontostand per Screenshot oder Browser ab und fragt den Rest in einer Runde. Nach wenigen Minuten steht dein persönlicher Stand.
 
 Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit Stand und Quelle in [`data/mm-rules.json`](data/mm-rules.json).
 
@@ -8,7 +10,7 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 
 | Frag Claude zum Beispiel | Was passiert |
 |---|---|
-| „Richte meinen Miles & More Tracker ein.“ | Claude legt deinen persönlichen Tracker an und übernimmt deinen Kontostand per Screenshot oder Login, bei dem Claude nur abliest |
+| `/mmsetup` | Claude legt dein persönliches Cockpit an und übernimmt deinen Kontostand per Screenshot oder Login, bei dem Claude nur abliest |
 | „Reicht das dieses Jahr für Frequent Traveller?“ | Prognose für Points und Qualifying Points mit den günstigsten Wegen, die Lücke zu schließen |
 | „Finde Business-Prämien von FRA nach Tokio in den nächsten 4 Wochen.“ | Live-Suche nach freien Prämienplätzen über Seats.aero |
 | „70.000 Meilen + 450 € oder 2.900 € bar?“ | Wert je Meile in Cent, inklusive der Meilen, die dir beim Barzahlen entgehen |
@@ -20,7 +22,7 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 
 | Skill | Wofür |
 |---|---|
-| `mm-setup` | Erster Schritt: Tracker anlegen, Profil (Name, Heimatflughafen, Kreditkarte), Kontostand, optional geplante Flüge |
+| `mm-setup` (Befehl `/mmsetup`) | Erster Schritt: Cockpit anlegen, Kontostand, Profil, Kreditkarte, optional Flüge |
 | `mm-status-planner` | Statusprognose, Lücke zu Frequent Traveller oder Senator, günstigste Points und QP |
 | `mm-optimizations` | Katalog aller Hebel (Status, Meilen sammeln, Einlösen, Kreditkarte) mit Bewertung, Filter und Abhaken |
 | `mm-year-end-check` | Ab Oktober: Hebel nach Frist und Gutschriftdauer |
@@ -31,7 +33,14 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 | `mm-earn-miles` | Meilen je Flug berechnen, Sammelhebel am Boden |
 
 Außerdem:
-- **Status-Tracker** (`tracker/index.html`): startet leer mit Anleitung, keine Beispieldaten. Status immer sichtbar, Prognose gestrichelt, Kreditkarte mit Kosten, Flüge mit Teilstrecken.
+- **Cockpit** (`tracker/index.html`): startet leer mit Anleitung, keine Beispieldaten. Sechs Reiter:
+  - **Dashboard:** Ring mit Points, QP und HON Circle Points, Kacheln zu Meilen, Status, geflogenen und geplanten Segmenten und Kreditkarte, Prognose mit „erreicht“-Anzeige, Jahresverlauf.
+  - **Flugbuch & Daten:** Flüge und Gutschriften mit Filtern, „geflogen“ und „gutgeschrieben“ zählen direkt ins Dashboard, Archiv, Sicherung und Übertragung.
+  - **Kreditkarten:** deine Karte, Kartentausch-Fortschritt, Tipps zum Abhaken, nächstes Kartenlevel und Vergleich aller Miles & More Karten.
+  - **Tools:** die Plugin-Workflows mit Eingabemasken: Einrichten per Screenshot, Prämiensuche, Meilen oder bar, Buchung prüfen, Jahresend-Check, Frag Claude.
+  - **Meilen optimieren:** 57 bewertete Hebel mit Filter und Archiv.
+  - **Quick Guide:** Basics, Begriffe, Faustregeln.
+  - Oben rechts „Profil & Kontostand“ zum Anpassen.
 - **MCP-Server:** nur `seats-aero` (https://seats.aero/mcp), anonym nutzbar.
 - **Ausgaberegeln** (`references/output.md`): Beträge in Euro, eine kleine Grafik pro Antwort.
 
@@ -47,15 +56,15 @@ claude
 /plugin install miles-and-more-optimizer@marcelecke
 ```
 
-Claude Code nutzt dafür deinen GitHub-Zugang (z. B. `gh auth login`). Danach Claude Code neu starten. In Claude Code legt der Setup-Skill den Tracker als HTML-Datei an, die du im Browser öffnest.
+Claude Code nutzt dafür deinen GitHub-Zugang (z. B. `gh auth login`). Danach Claude Code neu starten. Dann `/mmsetup` eingeben. In Claude Code legt das Setup das Cockpit als HTML-Datei an, die du im Browser öffnest.
 
 ### Claude (Web, Desktop, App)
 
 1. Oben auf dieser Seite **Code → Download ZIP** wählen.
 2. In Claude als eigenes Plugin hochladen (dort, wo du auch andere Plugins verwaltest).
-3. In einem neuen Chat schreiben: **„Richte meinen Miles & More Tracker ein.“**
+3. In einem neuen Chat **`/mmsetup`** eingeben (oder „Richte mein Miles & More Cockpit ein“). Screenshots deines Miles & More Kontos kannst du direkt mitschicken.
 
-In Claude wird der Tracker ein eigenes Artifact in deinem Konto. Nur du siehst es, deine Daten liegen in deinem Konto.
+In Claude wird das Cockpit ein eigenes Artifact in deinem Konto. Nur du siehst es, deine Daten liegen in deinem Konto. Beim ersten Einsatz der Tools fragt Claude, ob das Cockpit Claude und den Seats.aero Connector nutzen darf.
 
 ## Datenschutz und Sicherheit
 

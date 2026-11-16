@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.0.0 (16.11.2026)
+- Neuer Befehl `/mmsetup`: Cockpit sofort anlegen, eine gebündelte Frage-Runde, Kontostand per Screenshot oder Browser, Bestätigung, fertig.
+- Tracker wird zum **Miles & More Cockpit** im Miles & More Farbschema mit sechs Reitern: Dashboard, Flugbuch & Daten, Kreditkarten, Tools, Meilen optimieren, Quick Guide.
+- Dashboard: Ring mit Points, QP und HCP (nur Kontostand), Kacheln ohne Dopplungen, Kreditkarte mit automatischem Wechsel zur Statuskarte, Prognose mit „erreicht“-Anzeige, Jahresverlauf mit durchgezogener Linie bis heute.
+- Flugbuch: Filter, Status geplant, geflogen und gutgeschrieben, Archiv mit „Zurückholen“, geflogene Segmente nach Airline-Gruppe.
+- Kreditkarten-Cockpit: Kartenvergleich (MyFlex bis HON Circle), Kartentausch-Fortschritt, Nutzungstipps, nächstes Kartenlevel mit Bewertung.
+- Tools: Plugin-Workflows mit Eingabe im Cockpit, Screenshot-Setup, Prämiensuche und Fragen über Claude im Artifact.
+- „Sicherung und Übertragung“ ersetzt „Daten importieren oder exportieren“, mit Erklärung.
+- „Member“ statt „ohne Status“.
+
 ## 2.1.0 (15.11.2026)
 - Neuer Skill `mm-optimizations`: 57 Optimierungshebel in vier Kategorien mit Bewertung 1 bis 5, Ertrag, Kosten, Aufwand, Häufigkeit, Eignung und Quelle.
 - Katalog in `data/mm-levers.json`, erzeugt aus `tools/levers_src.py`. `tools/build_tracker.py` überträgt ihn in den Tracker.

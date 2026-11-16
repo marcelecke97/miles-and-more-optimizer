@@ -322,7 +322,7 @@
    "id": "status_buy",
    "cat": "status",
    "title": "Statuskauf mit Gold-Karte",
-   "what": "Aktion für Gold-Karteninhaber ohne Status: FTL für 650 € oder 80.000 Meilen.",
+   "what": "Aktion für Member mit Gold-Karte: FTL für 650 € oder 80.000 Meilen.",
    "gain": "FTL-Status",
    "cost": "650 € oder 80.000 Meilen",
    "rating": 2,

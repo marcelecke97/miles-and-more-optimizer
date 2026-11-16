@@ -14,7 +14,7 @@ Ziel: Bis 31.12. nichts verlieren, was dieses Jahr noch zählt. Ein im Jahr erre
 ## 1. Stand holen
 
 In dieser Reihenfolge:
-1. Tracker-Daten: auf claude.ai per `list_artifacts` (query „Miles & More Status-Tracker“) und `db_get` (Pfad `tracker/state`), sonst einen JSON-Export aus dem Tracker erfragen.
+1. Tracker-Daten: auf claude.ai per `list_artifacts` (query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“)) und `db_get` (Pfad `tracker/state`), sonst einen JSON-Export aus dem Tracker erfragen.
 2. Fehlt beides: Points, QP, HON Circle Points des Jahres, geplante Flüge bis 31.12., Kartenumsatz-Meilen dieses und letztes Jahr, genutzte Uptrip-Abschlüsse, vorhandene eVoucher erfragen.
 3. Wenn der Lauf geplant und unbeaufsichtigt ist: mit den Tracker-Daten rechnen, fehlende Werte als Annahme oben nennen, nicht auf Antworten warten.
 

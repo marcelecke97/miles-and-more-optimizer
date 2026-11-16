@@ -57,10 +57,10 @@ def forecast(current_p, current_qp, segments, extra_p=0, extra_qp=0, target=(650
 
 Ausgabe: Stand heute, Prognose zum 31.12., Lücke zu FTL und Senator, ab welchem Datum der Status erreicht wird. Jede Annahme nennen.
 
-Für laufendes Tracking auf den **Miles & More Status-Tracker** verweisen: den eigenen Miles & More Status-Tracker (per `list_artifacts` mit query „Miles & More Status-Tracker“ finden, sonst `mm-setup` anbieten)
+Für laufendes Tracking auf den **Miles & More Cockpit** verweisen: das eigene Miles & More Cockpit (per `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“) finden, sonst `mm-setup` anbieten)
 
 - Wenn der Nutzer einen JSON-Export aus dem Tracker einfügt, `state` und `summary` als Eingabe nutzen.
-- Wenn die Artifact-Tools verfügbar sind (claude.ai), den aktuellen Stand direkt lesen: `list_artifacts` (query „Miles & More Status-Tracker“), dann `db_get` mit dessen slug, Pfad `tracker/state`. Nur lesen, nichts schreiben ohne Zustimmung des Nutzers.
+- Wenn die Artifact-Tools verfügbar sind (claude.ai), den aktuellen Stand direkt lesen: `list_artifacts` (query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“)), dann `db_get` mit dessen slug, Pfad `tracker/state`. Nur lesen, nichts schreiben ohne Zustimmung des Nutzers.
 
 ## Grundregel: Boden zuerst, Lücke mit Boostern schließen
 
