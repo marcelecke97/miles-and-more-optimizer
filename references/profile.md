@@ -8,6 +8,7 @@ Das Plugin kennt den Nutzer nicht von selbst. Jeder Skill, der Status, Heimatflu
    - `baseline` (Points, QP, HCP im Konto), `miles`, `cardMiles`
    - `entries`: Flüge und Gutschriften mit `state` `planned`, `flown` (geflogen, nicht gutgeschrieben) oder `credited` (im Archiv, Werte stecken schon in `baseline`)
    - `levers.done` (erledigte Optimierungen), `flightStats` (geflogene Segmente nach Airline-Gruppe)
+   - `history`: ein Rückblick je abgeschlossenem Jahr (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). Ist `year` im Zustand älter als das laufende Jahr, steht der Jahreswechsel noch aus: Werte als Vorjahr behandeln und auf den Jahreswechsel im Cockpit hinweisen.
 2. **Aus einem eingefügten Tracker-Export** (JSON mit `state` und `summary`).
 3. **Aus dem Gespräch:** was der Nutzer in dieser Unterhaltung gesagt hat.
 4. **Nachfragen**, aber nur, was für die Antwort wirklich nötig ist. Höchstens zwei Fragen.

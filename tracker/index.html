@@ -360,6 +360,10 @@ a { color: var(--navy); }
 .profbtn { display: inline-flex; align-items: center; gap: 8px; background: #fff; color: var(--navy); border: 1px solid #ccd3e1; border-radius: 999px; padding: 8px 14px 8px 10px; font: 600 13.5px var(--body); box-shadow: var(--shadow); }
 .profbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .profbtn:hover { border-color: var(--navy); }
+.head-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.yearbtn { border-color: var(--accent, #2b62d9); color: var(--accent, #2b62d9); }
+.yr-list { margin: 10px 0 0 18px; display: grid; gap: 4px; font-size: 13.5px; }
+.yr-hint { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--surface-2); font-size: 13px; }
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; }
 .modal-bg { position: absolute; inset: 0; background: rgba(7,29,73,.45); }
 .modal-box { position: relative; background: #fff; border-radius: 10px; width: min(760px, 100%); max-height: 88vh; overflow: auto; padding: 22px; box-shadow: 0 20px 60px rgba(7,29,73,.3); }
@@ -536,16 +540,19 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       <div>
         <h1 class="h1">Miles &amp; More <span class="grad">Cockpit</span> <span id="headYear"></span></h1>
       </div>
+      <div class="head-actions">
+      <button type="button" class="profbtn yearbtn" id="yearBtn" hidden>Jahreswechsel offen</button>
       <button type="button" class="profbtn" id="profBtn" data-open-profile><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Profil &amp; Kontostand</span></button>
+      </div>
     </header>
 
     <section class="card onboard" id="onboarding" aria-labelledby="h-start" hidden>
     <h2 id="h-start">So kommen deine Daten in den Tracker</h2>
     <p class="note">Der Tracker ist leer und enthält keine Beispieldaten. Alle Zahlen, die hier später stehen, kommen aus deinem Miles &amp; More Konto oder von dir.</p>
     <ol class="steps">
-      <li><b>Mit Claude einrichten (empfohlen)</b><span>Schreib in Claude: „Richte meinen Miles &amp; More Tracker ein“. Du wählst zwischen Screenshot-Upload und Login im Browser, bei dem Claude nur abliest. Claude fragt außerdem nach deinem Namen, deiner Kreditkarte und optional nach geplanten Flügen. Vor dem Eintragen siehst du alle Werte zur Bestätigung.</span></li>
+      <li><b>Mit Claude einrichten (empfohlen)</b><span>Schreib in Claude: <b>/mmsetup</b> oder „Richte mein Miles &amp; More Cockpit ein“. Du wählst zwischen Screenshot-Upload und Login im Browser, bei dem Claude nur abliest. Claude fragt außerdem nach deinem Namen, deiner Kreditkarte und optional nach geplanten Flügen. Vor dem Eintragen siehst du alle Werte zur Bestätigung.</span></li>
       <li><b>Selbst eintragen</b><span>Points, Qualifying Points und Meilen findest du in der Miles &amp; More App auf der Startseite. <button type="button" class="link" id="startManual">Profil und Kontostand selbst eingeben</button></span></li>
-      <li><b>Import aus Claude</b><span>Hat Claude dir einen Import-Text erstellt, füge ihn unter „Daten importieren oder exportieren“ ein. <button type="button" class="link" id="openImport">Import öffnen</button></span></li>
+      <li><b>Import aus Claude</b><span>Hat Claude dir einen Import-Text erstellt, füge ihn unter „Sicherung und Übertragung“ ein. <button type="button" class="link" id="openImport">Import öffnen</button></span></li>
     </ol>
   </section>
 
@@ -973,7 +980,16 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
             <label class="check" for="cNew" style="align-self:end"><input type="checkbox" id="cNew"> In den letzten 12 Monaten keine Miles &amp; More Karte der Deutschen Bank</label>
           </div>
         </div>
-    <div class="row-actions" style="margin-top:14px"><button type="button" data-close-modal>Fertig</button></div>
+    <div class="row-actions" style="margin-top:14px"><button type="button" data-close-modal>Fertig</button><button type="button" class="sec" id="openRecap" hidden>Rückblick ansehen</button></div>
+  </div>
+</div>
+
+<div class="modal" id="yearModal" hidden role="dialog" aria-modal="true" aria-labelledby="h-year-chg">
+  <div class="modal-bg" data-close-year></div>
+  <div class="modal-box">
+    <div class="modal-h"><h2 id="h-year-chg">Neues Qualifikationsjahr</h2><button type="button" class="icon" data-close-year aria-label="Schließen">✕</button></div>
+    <div id="yearBody"></div>
+    <div class="row-actions" style="margin-top:14px" id="yearActions"></div>
   </div>
 </div>
 <!--LEVERS-START--><script id="levers-data" type="application/json">{"levers": [{"id": "co2", "cat": "status", "title": "CO₂-Paket auf jeden QP-Flug", "what": "Bis +80 % Points und QP je Flug, auch nachträglich für Flüge des laufenden Jahres, auch für Star Alliance (dort nur Points).", "gain": "bis +80 % Points/QP, bis +20 % HCP", "cost": "teils unter 0,50 € je Punkt", "rating": 5, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "qp_airlines", "cat": "status", "title": "Flüge auf QP-Airlines lenken", "what": "Lufthansa Group, LOT, ITA, Croatia, Luxair bringen QP. Star Alliance Partner nur Points.", "gain": "20 bis 400 QP je Segment", "cost": "kein Aufpreis, ggf. höherer Ticketpreis", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "segments", "cat": "status", "title": "Umsteigen statt nonstop", "what": "Jedes Segment zählt einzeln. Mit Umstieg über einen Hub verdoppeln sich Points und QP.", "gain": "doppelte Points/QP je Richtung", "cost": "mehr Reisezeit", "rating": 4, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "business", "cat": "status", "title": "Business statt Economy", "what": "Europa 40 statt 20, Langstrecke 200 statt 60 Points/QP je Segment, dazu HON Circle Points.", "gain": "+20 bzw. +140 je Segment", "cost": "Aufpreis je nach Strecke", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "green_fare", "cat": "status", "title": "Green Fare buchen", "what": "+20 % in Europa, +10 % auf der Langstrecke. Nur bei Buchung, nicht mit CO₂-Paket kombinierbar.", "gain": "+10 bis +20 %", "cost": "Tarifaufpreis", "rating": 2, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "planetblu", "cat": "status", "title": "Eurowings PlanetBlu", "what": "Nur Eurowings: Light +5 %, Plus +10 %, Pro +50 % Points/QP. Sweet Spot BIZclass.", "gain": "+5 bis +50 %", "cost": "teils unter 1 € je Punkt", "rating": 3, "effort": "gering", "freq": "pro Flug", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "rail", "cat": "status", "title": "Lufthansa Express Rail als Zubringer", "what": "Bahn mit LH-, OS- oder LX-Flugnummer im Ticket zählt wie ein Segment.", "gain": "20 Points/QP je Segment (Business 40), max. 160 QP für FTL", "cost": "im Ticketpreis", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "card_exchange", "cat": "status", "title": "Kartentausch: Meilen in Statuspunkte", "what": "Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP, bis 25.000 Meilen pro Jahr.", "gain": "bis 100 Points/QP pro Jahr", "cost": "5.000 bis 25.000 Kartenmeilen", "rating": 4, "effort": "gering", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "uptrip", "cat": "status", "title": "Uptrip „Ready for Takeoff“", "what": "Sammelkarten aus Lufthansa-Group-Bordkarten abschließen.", "gain": "5 × 20 Points/QP", "cost": "1. gratis, danach je 19,99 €", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "evoucher_swap", "cat": "status", "title": "eVoucher in Statuspunkte tauschen", "what": "Je eVoucher 50 Points, QP und HCP, Gutschrift meist binnen 24 h. FTL erhalten ab 700 QP einen eVoucher.", "gain": "50 Points/QP/HCP je eVoucher", "cost": "Upgrade-Wert entfällt", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"minQP": 700}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "extra_benefit", "cat": "status", "title": "Extra Benefit ab 800 QP", "what": "Bis 20.000 Meilen zu 160 Meilen je Punkt in bis zu 125 Points + 125 QP tauschen. Nicht für den erstmaligen FTL.", "gain": "bis 125 Points/QP", "cost": "bis 20.000 Meilen", "rating": 3, "effort": "gering", "freq": "jährlich", "requires": {"status": ["FTL", "SEN", "HON"], "minQP": 800}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": ["qp"]}, {"id": "marriott_pts", "cat": "status", "title": "Marriott-Aufenthalt für Points", "what": "40 Points je Aufenthalt, max. 120 pro Jahr, keine QP. Gutschrift dauert Wochen.", "gain": "bis 120 Points", "cost": "Hotelpreis", "rating": 2, "effort": "mittel", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "CHECK", "tags": []}, {"id": "bundle_pts", "cat": "status", "title": "Bundle&Go mit Points", "what": "Meilenpakete L/XL bringen 100/150 Points, max. 300 pro Jahr, keine QP.", "gain": "bis 300 Points", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "jährlich", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "partner_points", "cat": "status", "title": "Star Alliance Partnerflüge für Points", "what": "United, Turkish, Singapore usw. bringen Points nach Tabelle, aber keine QP. Füllt die Points-Lücke.", "gain": "Points nach Tabelle", "cost": "Ticketpreis", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-statusprogramm/", "confidence": "VERIFIED", "tags": []}, {"id": "points_run", "cat": "status", "title": "Statuspunkte-Run", "what": "Gezielte Business-Reisen mit vielen Segmenten, z. B. Europa–Naher Osten mit Zubringer.", "gain": "ca. 400 bis 480 Points/QP je Reise", "cost": "ab ca. 0,9 bis 1,3 € je Punkt", "rating": 2, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-statuspunkte-run/", "confidence": "LIKELY", "tags": []}, {"id": "status_extend", "cat": "status", "title": "Bezahlte Statusverlängerung", "what": "Für Statusinhaber, die die Requalifikation verfehlen. 2025: FTL 650 € oder 80.000 Meilen, Senator 2.500 € oder 300.000 Meilen.", "gain": "Status bis Feb. 2028", "cost": "650 € / 80.000 Meilen (FTL, Stand 2025)", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"status": ["FTL", "SEN", "HON"]}, "source": "https://meilenoptimieren.com/miles-and-more-bezahlte-statusverlaengerung/", "confidence": "LIKELY", "tags": []}, {"id": "status_buy", "cat": "status", "title": "Statuskauf mit Gold-Karte", "what": "Aktion für Member mit Gold-Karte: FTL für 650 € oder 80.000 Meilen.", "gain": "FTL-Status", "cost": "650 € oder 80.000 Meilen", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {"card": ["gold", "gold_business"], "status": ["BASE"]}, "until": "2026-09-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarteninhaber-koennen-den-frequent-traveller-status-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "lh_channels", "cat": "sammeln", "title": "Über Lufthansa-Kanäle buchen", "what": "Tickets der Lufthansa Group bringen umsatzbasierte Meilen: Flugpreis × 4, mit Status × 6 bzw. × 5.", "gain": "4 bis 6 Meilen je €", "cost": "keine", "rating": 5, "effort": "gering", "freq": "pro Buchung", "requires": {"flight": true}, "source": "https://meilenoptimieren.com/miles-and-more-executive-bonus/", "confidence": "VERIFIED", "tags": []}, {"id": "card_daily", "cat": "sammeln", "title": "Miles & More Kreditkarte für alle Ausgaben", "what": "Privat 1 Meile je 2 €, Business 1 je 1 €. Zählt auch für den Kartentausch.", "gain": "0,5 bis 1 Meile je €", "cost": "Jahresgebühr", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {"card": ["blue", "gold", "gold_business", "status"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_paypal", "cat": "sammeln", "title": "PayPal mit Meilenkarte verknüpfen", "what": "Meilenkarte als PayPal-Zahlungsquelle, dann sammeln auch PayPal-Zahlungen Meilen. Ausnahmen: Freunde und Familie.", "gain": "wie Kartenrate", "cost": "keine", "rating": 3, "effort": "gering", "freq": "einmalig", "requires": {"card": ["blue", "gold", "gold_business", "status", "other"]}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "card_welcome", "cat": "sammeln", "title": "Willkommensbonus Kreditkarte", "what": "Gold: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Nur Neukunden ohne DB-Karte in 12 Monaten.", "gain": "20.000 Meilen + 40 Points", "cost": "138 € pro Jahr", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"cardNone": true}, "until": "2026-11-30", "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/", "confidence": "VERIFIED", "tags": []}, {"id": "app", "cat": "sammeln", "title": "Miles & More App und My Challenge", "what": "500 Meilen nach dem ersten Login, dazu persönliche Aufgaben mit Bonusmeilen. Bordkarten per Scan nachtragen.", "gain": "500 Meilen + Aufgaben", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "retro_credit", "cat": "sammeln", "title": "Fehlende Meilen nachtragen", "what": "Flüge und Partner lassen sich bis 6 Monate rückwirkend nachtragen, in der App per Bordkarte.", "gain": "fehlende Meilen und Punkte", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://www.miles-and-more.com/row/de/program/at-a-glance/app.html", "confidence": "VERIFIED", "tags": []}, {"id": "payback", "cat": "sammeln", "title": "Payback in Meilen umwandeln", "what": "Payback-Punkte 1:1 ab 200 Punkten, manuell statt Meilenabo. 1 bis 2 Mal pro Jahr Transferbonus.", "gain": "1 Meile je Payback-Punkt", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-punkte-in-miles-more-meilen-umwandeln-praxisanleitung/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_amex", "cat": "sammeln", "title": "Payback American Express", "what": "1 Payback-Punkt je 3 €, mit PLUS (35 € pro Jahr) 2 je 3 €. Willkommensbonus 1.000 Punkte.", "gain": "0,33 bis 0,67 Meilen je €", "cost": "0 € bzw. 35 € pro Jahr", "rating": 3, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/payback-american-express-kreditkarte/", "confidence": "VERIFIED", "tags": []}, {"id": "payback_voucher", "cat": "sammeln", "title": "Payback-Wunschgutschein", "what": "Gutscheine für Händler, die du ohnehin nutzt, bringen in Aktionen bis 5 Payback-Punkte je €.", "gain": "bis 5 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/payback-wunschgutschein/", "confidence": "LIKELY", "tags": []}, {"id": "shopping", "cat": "sammeln", "title": "Miles & More Shopping-Portal", "what": "Online-Shops über das Portal aufrufen, mind. 1 Meile je €, Aktionen bis 40 je €.", "gain": "1 bis 40 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-shopping-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "amazon", "cat": "sammeln", "title": "Amazon über Miles & More", "what": "Regelmäßig 3 Meilen je € in Kategorien, Neukunden 2.000 Meilen, Aktionen bis 12 je €.", "gain": "2 bis 12 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-mit-amazon-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "cadooz", "cat": "sammeln", "title": "cadooz-Gutscheine", "what": "Gutscheine für Alltagshändler mit 6 bis 10 Meilen je € in Aktionen.", "gain": "6 bis 10 Meilen je €", "cost": "keine", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "booking", "cat": "sammeln", "title": "Hotels über booking.com-Landingpage", "what": "Mind. 1 Meile je €, Aktionen bis 4 je €. Gutschrift binnen 60 Tagen.", "gain": "1 bis 4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/booking-com-miles-and-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "marriott_miles", "cat": "sammeln", "title": "Marriott mit Miles & More als Programm", "what": "Bis 2 Meilen je USD, Aktionen bis 8 bis 10 je USD.", "gain": "2 bis 10 Meilen je USD", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-marriott-bonvoy/", "confidence": "VERIFIED", "tags": []}, {"id": "hrs", "cat": "sammeln", "title": "HRS mit myHRS", "what": "1 Meile je € bei hinterlegter Miles & More Nummer.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Aufenthalt", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "rental", "cat": "sammeln", "title": "Mietwagen bei Partnern", "what": "Hertz mind. 500 Meilen je Anmietung, Sixt, Avis, Europcar als Partner.", "gain": "ab 500 Meilen je Miete", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Miete", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}, {"id": "getyourguide", "cat": "sammeln", "title": "GetYourGuide über Miles & More", "what": "4 Meilen je € bei Buchung über den Miles & More Link.", "gain": "4 Meilen je €", "cost": "keine", "rating": 3, "effort": "gering", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "airport", "cat": "sammeln", "title": "Einkaufen am Flughafen FRA und MUC", "what": "1 Meile je € in teilnehmenden Shops, Restaurants und beim Parken.", "gain": "1 Meile je €", "cost": "keine", "rating": 2, "effort": "gering", "freq": "pro Reise", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "fuel", "cat": "sammeln", "title": "Tanken und Laden (Aral, Shell)", "what": "Aral über Payback, Shell ClubSmart 2:1 in Meilen, Shell Recharge 5 Punkte je kWh.", "gain": "variabel", "cost": "keine", "rating": 2, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "VERIFIED", "tags": []}, {"id": "magazines", "cat": "sammeln", "title": "Zeitschriften-Abos", "what": "Meilen gegen Abo, effektiv ab ca. 1,0 Cent je Meile.", "gain": "je nach Abo", "cost": "ca. 1,0 bis 1,5 Cent je Meile", "rating": 3, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/zeitschriften-miles-more-meilen-sammeln/", "confidence": "VERIFIED", "tags": []}, {"id": "bundle_miles", "cat": "sammeln", "title": "Meilen kaufen mit Bundle&Go", "what": "Bis 250.000 Meilen pro Jahr, mit Bonus ab ca. 1,18 Cent je Meile. Nur mit konkretem Einlöseziel.", "gain": "bis 250.000 Meilen", "cost": "ab ca. 1,18 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/", "confidence": "VERIFIED", "tags": []}, {"id": "multiply", "cat": "sammeln", "title": "Multiply&Go", "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, mit Rabatt ab ca. 1,12 Cent je Meile.", "gain": "je nach Paket", "cost": "ab ca. 1,12 Cent je Meile", "rating": 2, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-vervielfachen/", "confidence": "VERIFIED", "tags": []}, {"id": "pooling", "cat": "sammeln", "title": "Meilenpooling mit Familie", "what": "Kostenlos mit bis zu 2 Erwachsenen und 5 Kindern Meilen bündeln.", "gain": "schneller zur Prämie", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilenpooling/", "confidence": "VERIFIED", "tags": []}, {"id": "premium_longhaul", "cat": "einloesen", "title": "Meilen für Business oder First auf der Langstrecke", "what": "Hier liegt der Wert. Sachprämien und Economy liegen meist darunter.", "gain": "Ø 1,7 Cent (Business) bis 2,3 Cent (First) je Meile", "cost": "Zuzahlung bar", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "floor_1ct", "cat": "einloesen", "title": "Nie unter 1 Cent je Meile einlösen", "what": "Vor jeder Einlösung den Wert je Meile prüfen. Europa-Economy und Worldshop liegen meist darunter.", "gain": "vermeidet Wertverlust", "cost": "keine", "rating": 5, "effort": "gering", "freq": "laufend", "requires": {}, "source": "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/", "confidence": "VERIFIED", "tags": []}, {"id": "sweetspots", "cat": "einloesen", "title": "Partner-Sweetspots mit fester Tabelle", "what": "Z. B. ANA Tokio–Honolulu Business 37.500, Ethiopian FRA–Kilimandscharo Business 37.500, United US-Inland Business 20.000.", "gain": "hoher Wert je Meile", "cost": "Zuzahlung je Airline", "rating": 5, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "calendar", "cat": "einloesen", "title": "Kalendersuche für günstige Tage", "what": "Dynamische Preise schwanken stark. Die Kalendersuche zeigt Meilenpreise je Tag über Monate.", "gain": "spürbar weniger Meilen an günstigen Tagen", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-kalendersuche/", "confidence": "VERIFIED", "tags": []}, {"id": "departure", "cat": "einloesen", "title": "Günstigen Abflugort wählen", "what": "Zuzahlungen hängen vom Abflugland ab. Brasilien verbietet Treibstoffzuschläge, Richtung beachten.", "gain": "deutlich geringere Zuzahlung", "cost": "Positionierung", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "bargains", "cat": "einloesen", "title": "Meilenschnäppchen", "what": "Monatliche Rabatte bei Brussels, Discover, Eurowings, LOT, z. B. Europa–Nordamerika 61.000 statt 125.000.", "gain": "bis ca. 50 % weniger Meilen", "cost": "feste Reisezeiträume", "rating": 4, "effort": "gering", "freq": "Aktion", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "VERIFIED", "tags": []}, {"id": "stopover", "cat": "einloesen", "title": "Stopover und Open Jaw", "what": "Bei Rundreisen zwei Stopover ohne Mehrpreis, sofern nicht mehr als zwei Regionen berührt werden.", "gain": "zwei Ziele zum Preis von einem", "cost": "keine", "rating": 3, "effort": "mittel", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-sweetspots/", "confidence": "LIKELY", "tags": []}, {"id": "three_region", "cat": "einloesen", "title": "3-Regionen-Prämie", "what": "Für Reisen über mehr als zwei Regionen, z. B. Europa–Südostasien–Australien.", "gain": "mehrere Ziele mit einer Prämie", "cost": "feste Tabelle", "rating": 3, "effort": "hoch", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-3-regionen-flugpraemie/", "confidence": "VERIFIED", "tags": []}, {"id": "rtw", "cat": "einloesen", "title": "Round-the-World-Prämie", "what": "Business 400.000, Economy 195.000, First 540.000 Meilen. Max. 7 Stopover, telefonisch.", "gain": "Weltreise mit einer Prämie", "cost": "400.000 Meilen (Business)", "rating": 3, "effort": "hoch", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/round-the-world-miles-and-more-erfahrungsbericht/", "confidence": "VERIFIED", "tags": []}, {"id": "upgrade_by", "cat": "einloesen", "title": "Upgrades nur aus B oder Y", "what": "Upgrades aus Economy B oder Y kosten deutlich weniger Meilen als aus K, L, T.", "gain": "weniger Meilen je Upgrade", "cost": "teurerer Economy-Tarif", "rating": 3, "effort": "mittel", "freq": "pro Buchung", "requires": {}, "source": "https://meilenoptimieren.com/lufthansa-upgrade-miles-and-more/", "confidence": "VERIFIED", "tags": []}, {"id": "hold", "cat": "einloesen", "title": "Prämie 5 Tage halten", "what": "Seltene Plätze telefonisch bis zu 5 Tage reservieren, dann Urlaub und Zuzahlung klären.", "gain": "Platz gesichert", "cost": "keine", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://travel-dealz.com/blog/miles-and-more-finding-availability/", "confidence": "VERIFIED", "tags": []}, {"id": "flex_award", "cat": "einloesen", "title": "Flex-Prämien nutzen", "what": "Flex-Prämien in Economy, Premium Economy und Business sind seit Juni 2026 wieder kostenlos stornierbar.", "gain": "risikofrei buchen", "cost": "ggf. mehr Meilen", "rating": 3, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-praemienflug-stornieren-oder-umbuchen/", "confidence": "LIKELY", "tags": []}, {"id": "seats_aero", "cat": "einloesen", "title": "Verfügbarkeit mit Seats.aero suchen", "what": "Prämienplätze über viele Tage auf einen Blick, gratis bis 60 Tage im Voraus.", "gain": "spart Suchzeit", "cost": "gratis, Pro 12,99 USD/Monat", "rating": 4, "effort": "gering", "freq": "pro Einlösung", "requires": {}, "source": "https://seats.aero", "confidence": "VERIFIED", "tags": []}, {"id": "card_to_status", "cat": "karte", "title": "Gold-Karte zur Statuskarte wechseln", "what": "Mit Status gibt es die Frequent Traveller Karte mit Gold-Leistungen für 5,41 € statt 11,50 € pro Monat.", "gain": "ca. 73 € pro Jahr gespart", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {"card": ["gold"], "statusOrPlanned": true}, "source": "https://meilenoptimieren.com/?p=4738", "confidence": "VERIFIED", "tags": []}, {"id": "miles_protect", "cat": "karte", "title": "Meilen vor Verfall schützen", "what": "Mit Status oder Miles & More Kreditkarte verfallen Meilen nicht. Ohne beides 36 Monate Gültigkeit.", "gain": "Meilen bleiben erhalten", "cost": "keine", "rating": 4, "effort": "gering", "freq": "einmalig", "requires": {}, "source": "https://awardwallet.com/airlines/do-lufthansa-miles-expire/", "confidence": "VERIFIED", "tags": []}, {"id": "card_exchange_plan", "cat": "karte", "title": "Kartenumsatz für den Tausch planen", "what": "Für 25.000 Kartenmeilen brauchst du privat ca. 50.000 € Umsatz. Umsatz aus Vorjahr und laufendem Jahr zählt.", "gain": "bis 100 Points/QP", "cost": "Umsatz", "rating": 3, "effort": "mittel", "freq": "jährlich", "requires": {"card": ["gold", "gold_business", "status"]}, "source": "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html", "confidence": "VERIFIED", "tags": []}, {"id": "business_card", "cat": "karte", "title": "Business-Karte für Firmenausgaben", "what": "Gold Business bringt 1 Meile je 1 € statt je 2 €, wenn Ausgaben darüber laufen dürfen.", "gain": "doppelte Kartenmeilen", "cost": "138 € pro Jahr", "rating": 3, "effort": "mittel", "freq": "einmalig", "requires": {}, "source": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/", "confidence": "LIKELY", "tags": []}]}</script><!--LEVERS-END-->
@@ -1030,13 +1046,14 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   function blank() {
     return { version: 2, year: new Date().getFullYear(), status: "BASE", statusValidUntil: "", target: "FTL",
       profile: { name: "", home: "", card: "", cardNew: false, cardExchangeUsed: 0, cardPlan: "" }, levers: { done: {} },
-      baseline: { p: 0, q: 0, h: 0 }, miles: 0, cardMiles: 0, entries: [], started: false, source: "" };
+      baseline: { p: 0, q: 0, h: 0 }, miles: 0, cardMiles: 0, entries: [], history: [], started: false, source: "" };
   }
   function migrate(o) {
     var s = Object.assign(blank(), JSON.parse(JSON.stringify(o || {})));
     s.profile = Object.assign(blank().profile, s.profile || {});
     s.levers = { done: Object.assign({}, (s.levers && s.levers.done) || {}) };
     s.baseline = Object.assign({ p: 0, q: 0, h: 0 }, s.baseline || {});
+    s.history = Array.isArray(s.history) ? s.history : [];
     s.entries = (s.entries || []).map(function (e) {
       if (e.kind === "flight" && !Array.isArray(e.segments)) {
         var segs = [];
@@ -1121,7 +1138,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   function dShort(iso) { if (!iso || iso.length < 10) return ""; var p = iso.split("-"); return p[2] + "." + p[1] + "."; }
   function el(id) { return document.getElementById(id); }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function today() { return new Date().toISOString().slice(0, 10); }
+  function today() { var t = new Date(); return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0"); }
+  function febEnd(y) { return y + "-02-" + (new Date(y, 2, 0).getDate()); }
 
   // ---------- Render ----------
   var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>';
@@ -1181,15 +1199,15 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     el("yearLabel").textContent = s.year;
     el("hello").textContent = s.profile.name ? "Hallo " + s.profile.name : "Dein Status " + s.year;
     el("topYear").textContent = empty ? "Noch keine Daten" : (s.profile.name ? s.profile.name + " · " : "") + "Qualifikationsjahr " + s.year;
-    syncProfile();
+    syncProfile(); if (el("openRecap")) el("openRecap").hidden = !(s.history && s.history.length);
     if (empty) return;
 
     var t = TARGETS[s.target], cur = evaluate(s, false), fc = evaluate(s, true);
     var gapP = Math.max(0, t.p - fc.tot.p), gapQ = Math.max(0, t.q - fc.tot.q), ok = !gapP && !gapQ;
     var rd = reachedDate(fc, t, s);
     var v;
-    if (ok && rd === "bereits") v = "<b>" + t.name + " ist erreicht.</b> Der Status gilt bis 28.02." + (s.year + 2) + ".";
-    else if (ok) v = "<b>" + t.name + " wird am " + d(rd) + " erreicht</b>, wenn alle geplanten Flüge stattfinden. Gültig bis 28.02." + (s.year + 2) + ".";
+    if (ok && rd === "bereits") v = "<b>" + t.name + " ist erreicht.</b> Der Status gilt bis " + d(febEnd(s.year + 2)) + ".";
+    else if (ok) v = "<b>" + t.name + " wird am " + d(rd) + " erreicht</b>, wenn alle geplanten Flüge stattfinden. Gültig bis " + d(febEnd(s.year + 2)) + ".";
     else v = "<b>Es fehlen " + n(gapP) + " Points und " + n(gapQ) + " QP</b> bis " + t.name + ". Vorschläge unten.";
     el("verdict").innerHTML = v;
     function reach(key, curV, fcV, goal) {
@@ -1769,6 +1787,111 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         gapPoints: Math.max(0, t.p - fc.tot.p), gapQP: Math.max(0, t.q - fc.tot.q) } };
   }
 
+  // ---------- Jahreswechsel ----------
+  // Regeln (Stand 21.12.2026): Qualifikationsjahr = Kalenderjahr. Points, QP und HON Circle Points starten am 1.1. bei 0.
+  // Ein Status gilt bis Ende Februar des übernächsten Jahres. Nachträgliche Gutschriften zählen für das Jahr des Flugs.
+  // Prämienmeilen bleiben. Kartentausch ist einmal pro Kalenderjahr möglich, Kartenumsatz des Vorjahres zählt weiter.
+  var RANK = { BASE: 0, FTL: 1, SEN: 2, HON: 3 };
+  var yearSnooze = false;
+  function curYear() { return +today().slice(0, 4); }
+  function rolloverDue(s) { return !!s && !isEmpty(s) && +s.year < curYear(); }
+  function reachedStatus(t) {
+    if ((t.h || 0) >= 6000) return "HON";
+    if (t.p >= TARGETS.SEN.p && t.q >= TARGETS.SEN.q) return "SEN";
+    if (t.p >= TARGETS.FTL.p && t.q >= TARGETS.FTL.q) return "FTL";
+    return "BASE";
+  }
+  function yearRecap(s) {
+    var ev = evaluate(s, false), y = +s.year, ys = String(y);
+    var fl = s.entries.filter(function (e) { return e.kind === "flight" && e.date && e.date.slice(0, 4) === ys && e.state !== "planned"; });
+    var segs = 0; fl.forEach(function (e) { segs += (e.segments || []).length; });
+    var open = s.entries.filter(function (e) { return e.date && e.date.slice(0, 4) === ys && e.state === "flown"; }).length;
+    var missed = s.entries.filter(function (e) { return e.date && e.date.slice(0, 4) === ys && e.state === "planned"; }).length;
+    var reached = reachedStatus(ev.tot);
+    return { year: y, p: ev.tot.p, q: ev.tot.q, h: ev.tot.h, miles: s.miles || 0, flights: fl.length, segments: segs,
+      openCredits: open, plannedLeft: missed, statusBefore: s.status, reached: reached,
+      levers: Object.keys(s.levers.done || {}).filter(function (k) { return String(s.levers.done[k]).slice(0, 4) === ys; }).length };
+  }
+  function doRollover(s) {
+    var to = curYear();
+    while (+s.year < to) {
+      var r = yearRecap(s);
+      if (RANK[r.reached] > 0 && RANK[r.reached] >= RANK[s.status]) {
+        var vu = febEnd(r.year + 2);
+        if (RANK[r.reached] > RANK[s.status] || !s.statusValidUntil || s.statusValidUntil < vu) { s.status = r.reached; s.statusValidUntil = vu; }
+        r.statusAfter = r.reached; r.validUntil = vu;
+      } else { r.statusAfter = s.status; r.validUntil = s.statusValidUntil || ""; }
+      r.closedAt = today();
+      s.history = (s.history || []).filter(function (x) { return x.year !== r.year; }).concat([r]);
+      s.year = r.year + 1;
+      s.baseline = { p: 0, q: 0, h: 0 };
+      s.profile.cardExchangeUsed = 0;
+      if (s.target === "FTL" && RANK[s.status] >= RANK.SEN) s.target = "SEN";
+    }
+    s.source = "Jahreswechsel am " + d(today()) + ". Kontostand bitte neu einlesen.";
+  }
+  function recapHtml(r, preview) {
+    var rows = [["Points", n(r.p)], ["Qualifying Points", n(r.q)], ["HON Circle Points", n(r.h)], ["Geflogene Flüge", n(r.flights) + " (" + n(r.segments) + " Segmente)"], ["Erledigte Hebel", n(r.levers)]];
+    var st = r.reached !== "BASE"
+      ? "<b>" + STATUS_NAMES[r.reached] + " erreicht.</b> Gültig bis " + d(febEnd(r.year + 2)) + "."
+      : "<b>Kein neuer Status " + r.year + ".</b>" + (r.statusBefore !== "BASE" && r.validUntil ? " Dein " + STATUS_NAMES[r.statusBefore] + " gilt laut Profil bis " + d(r.validUntil) + "." : "");
+    var hcl = '<div class="kpis">' + rows.map(function (x) { return '<div class="kpi"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + "</div></div>"; }).join("") + "</div>";
+    var extra = "";
+    if (r.openCredits) extra += "<li>" + n(r.openCredits) + " geflogene Strecke(n) aus " + r.year + " sind noch nicht gutgeschrieben. Sie zählen laut Miles &amp; More trotzdem für " + r.year + ". Prüfe die Gutschrift im Konto.</li>";
+    if (r.plannedLeft) extra += "<li>" + n(r.plannedLeft) + " geplante Flüge aus " + r.year + " sind nicht als geflogen markiert. Sie bleiben im Flugbuch, zählen aber nicht mehr.</li>";
+    return '<p class="eyebrow" style="margin-top:6px">Rückblick ' + r.year + "</p><p>" + st + "</p>" + hcl + (extra ? '<ul class="yr-list">' + extra + "</ul>" : "");
+  }
+  function openYear(mode) {
+    var s = state, body, acts;
+    if (mode === "ask") {
+      var r = yearRecap(s), ny = curYear();
+      body = "<p>Das Jahr " + s.year + " ist vorbei. Soll das Cockpit auf " + ny + " umstellen?</p>" + recapHtml(r, true) +
+        '<p class="eyebrow" style="margin-top:14px">Was beim Wechsel passiert</p><ul class="yr-list">' +
+        "<li>Points, Qualifying Points und HON Circle Points starten bei 0. So zählt Miles &amp; More das Kalenderjahr.</li>" +
+        "<li>Dein Status wird übernommen" + (r.reached !== "BASE" && RANK[r.reached] >= RANK[s.status] ? ": " + STATUS_NAMES[r.reached] + " bis " + d(febEnd(r.year + 2)) : "") + ".</li>" +
+        "<li>Meilenstand, Kartenumsatz-Meilen, Flugbuch und Profil bleiben. Der Kartentausch ist wieder frei.</li>" +
+        "<li>Der Rückblick bleibt unter „Profil &amp; Kontostand“ gespeichert.</li></ul>" +
+        '<p class="yr-hint">Danach am besten den Kontostand neu einlesen. Gutschriften aus ' + r.year + " können noch einige Tage dauern.</p>";
+      acts = '<button type="button" id="yearGo">Auf ' + ny + ' umstellen</button><button type="button" class="sec" data-close-year>Später</button>';
+    } else {
+      var hs = (s.history || []).slice().reverse();
+      body = hs.length ? hs.map(function (r) { return recapHtml(r, false); }).join('<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">') : "<p>Noch kein abgeschlossenes Jahr.</p>";
+      acts = '<button type="button" data-close-year>Schließen</button>';
+    }
+    el("h-year-chg").textContent = mode === "ask" ? "Neues Qualifikationsjahr " + curYear() : "Rückblick";
+    el("yearBody").innerHTML = body; el("yearActions").innerHTML = acts;
+    el("profileModal").hidden = true;
+    el("yearModal").hidden = false; document.body.classList.add("modal-open");
+    var go1 = el("yearGo");
+    if (go1) go1.onclick = function () {
+      mutate(doRollover);
+      var last = state.history[state.history.length - 1];
+      el("h-year-chg").textContent = "Willkommen in " + state.year;
+      el("yearBody").innerHTML = "<p>Das Cockpit zählt jetzt " + state.year + ". Lies als Nächstes deinen Kontostand neu ein.</p>" + (last ? recapHtml(last, false) : "");
+      el("yearActions").innerHTML = '<button type="button" id="yearToProfile">Kontostand eintragen</button><button type="button" class="sec" data-close-year>Schließen</button>';
+      el("yearToProfile").onclick = function () { closeYear(); var b = document.querySelector("[data-open-profile]"); if (b) b.click(); };
+      syncYearUi();
+    };
+  }
+  function closeYear() { el("yearModal").hidden = true; if (el("profileModal").hidden) document.body.classList.remove("modal-open"); }
+  function syncYearUi() {
+    var due = rolloverDue(state);
+    el("yearBtn").hidden = !(due && yearSnooze);
+    el("openRecap").hidden = !(state.history && state.history.length);
+  }
+  function checkRollover() {
+    syncYearUi();
+    if (rolloverDue(state) && !yearSnooze && el("yearModal").hidden) openYear("ask");
+  }
+  function bindYear() {
+    document.addEventListener("click", function (ev) {
+      if (ev.target.closest("[data-close-year]")) { if (rolloverDue(state)) yearSnooze = true; closeYear(); syncYearUi(); }
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !el("yearModal").hidden) { if (rolloverDue(state)) yearSnooze = true; closeYear(); syncYearUi(); } });
+    el("yearBtn").onclick = function () { openYear("ask"); };
+    el("openRecap").onclick = function () { openYear("recap"); };
+  }
+
   // ---------- Persistence ----------
   var docRef = null, saving = false, pending = false, saveTimer = null;
   function setSave(t) { el("saveChip").textContent = t; }
@@ -1826,7 +1949,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   // Setup from screenshot
   function toolSetup(files) {
     var out = el("tsOut");
-    if (!SAMPLE) { out.innerHTML = '<div class="tool-err">Claude ist hier nicht verfügbar. Schreib in Claude: „Richte meinen Miles &amp; More Tracker ein“, oder trag die Werte über „Selbst eintragen“ ein.</div>'; return; }
+    if (!SAMPLE) { out.innerHTML = '<div class="tool-err">Claude ist hier nicht verfügbar. Schreib in Claude: <b>/mmsetup</b> oder „Richte mein Miles &amp; More Cockpit ein“, oder trag die Werte über „Selbst eintragen“ ein.</div>'; return; }
     busy(out, "Claude liest den Screenshot …");
     SAMPLE.limits().then(function (lim) {
       if (!lim || !lim.images) throw { message: "Bilder werden in dieser Ansicht nicht unterstützt. Bitte „Selbst eintragen“ nutzen." };
@@ -1962,21 +2085,22 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   }
   function init() {
     state = loadLocal() || blank();
-    fillSelects(); bind(); bindTools(); render(); previewFlight(); previewGround();
+    fillSelects(); bind(); bindTools(); bindYear(); render(); previewFlight(); previewGround();
     var v0 = "dash"; try { v0 = localStorage.getItem("mm-view") || "dash"; } catch (e) {}
     go(v0, true);
-    if (!window.claude || typeof window.claude.use !== "function") { setSave("Nur in diesem Browser"); return; }
+    if (!window.claude || typeof window.claude.use !== "function") { setSave("Nur in diesem Browser"); checkRollover(); return; }
     var timer = setTimeout(function () { setSave("Cloud nicht erreichbar"); }, 10000);
     window.claude.use("db").then(function (ns) {
-      if (!ns) { clearTimeout(timer); setSave("Nur in diesem Browser"); return; }
+      if (!ns) { clearTimeout(timer); setSave("Nur in diesem Browser"); checkRollover(); return; }
       docRef = ns.doc("tracker/state");
       return docRef.get().then(function (snap) {
         clearTimeout(timer);
         var data = snap.exists ? snap.data() : null;
         if (data && Array.isArray(data.entries) && !data.isExample) { state = migrate(data); fillSelects(); render(); previewFlight(); setSave("Gespeichert"); }
         else if (!isEmpty(state)) flush(); else setSave("Leer");
+        checkRollover();
       });
-    }).catch(function () { clearTimeout(timer); setSave("Nur in diesem Browser"); });
+    }).catch(function () { clearTimeout(timer); setSave("Nur in diesem Browser"); checkRollover(); });
   }
   var rz = null;
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (state && !isEmpty(state)) render(); }, 200); });

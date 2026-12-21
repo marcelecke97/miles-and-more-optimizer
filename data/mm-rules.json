@@ -11,7 +11,7 @@
   },
   "status_levels": {
     "qualification_period": "Kalenderjahr (1. Januar bis 31. Dezember)",
-    "validity": "Status gilt bis Ende Februar des übernächsten Jahres. Beispiel: erreicht 2026, gültig bis 28. Februar 2028.",
+    "validity": "Status gilt bis Ende Februar des übernächsten Jahres. Beispiel: erreicht 2026, gültig bis 29. Februar 2028.",
     "frequent_traveller": {
       "points": 650,
       "qualifying_points_min": 325,
@@ -32,7 +32,21 @@
       "https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html",
       "https://meilenoptimieren.com/miles-and-more-meilenarten/",
       "https://reisetopia.ch/guides/miles-more-qualifizierende-punkte"
-    ]
+    ],
+    "year_change": {
+      "reset": "Points, Qualifying Points und HON Circle Points starten am 1. Januar bei 0. Qualifikationsperiode ist das Kalenderjahr.",
+      "status_after": "Ein im Jahr erreichter Status gilt bis Ende Februar des übernächsten Jahres (2026 erreicht: bis 29.02.2028).",
+      "late_credit": "Nachträgliche Gutschriften zählen für das Kalenderjahr, in dem der Flug stattfand.",
+      "not_reset": "Prämienmeilen bleiben. Ohne Kreditkarte und ohne Status verfallen sie nach 36 Monaten zum Quartalsende.",
+      "card_exchange": "Kartentausch einmal pro Kalenderjahr. Kartenumsatz aus aktuellem und vorherigem Kalenderjahr zählt.",
+      "confidence": "VERIFIED",
+      "last_verified": "2026-12-21",
+      "sources": [
+        "https://www.miles-and-more.com/de/de/general-information/help-and-contact/help/status-validity.html",
+        "https://www.miles-and-more.com/de/de/general-information/help-and-contact/help/retrocredit-points.html",
+        "https://pointsmag.com/miles-more-meilen-points-und-qualifying-points-unterschiede/"
+      ]
+    }
   },
   "points_per_segment": {
     "rule": "Pro Flugsegment. Nur Reiseklasse und kontinental/interkontinental zählen. Buchungsklasse, Distanz und Preis spielen keine Rolle. Points, QP und HON Circle Points werden in gleicher Höhe gutgeschrieben, sofern die Airline qualifiziert.",
