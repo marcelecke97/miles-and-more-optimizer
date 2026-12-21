@@ -45,12 +45,12 @@ QP      ████████████████████  428 / 325 
 | Skill | Grafik |
 |---|---|
 | mm-award-search | Balken: Meilenpreis je Datum oder Flug, günstigster Tag hervorgehoben |
-| mm-cash-vs-miles | Skala Cent je Meile mit Markern bei 1,0 / 1,5 / 2,0 und dem Ergebnis |
-| mm-booking-check | Balken: QP je Option, Basis und mit Bonus nebeneinander |
-| mm-status-planner | Zwei Fortschrittsbalken Points und QP mit Linien bei FTL und Senator, Prognose heller |
-| mm-year-end-check | Fortschrittsbalken wie oben plus Zeitleiste der To-dos bis 31.12. |
-| mm-earn-miles | Balken: Meilen und Points je Option oder Hebel |
-| mm-booking-rules | Keine Grafik, außer beim Vergleich von Optionen mit Zahlen |
+| mm-status, Statusplan | Zwei Fortschrittsbalken Points und QP mit Linien bei FTL und Senator, Prognose heller |
+| mm-status, Jahresend-Check | Fortschrittsbalken wie oben plus Zeitleiste der To-dos bis 31.12. |
+| mm-flight, Buchung prüfen | Balken: QP je Option, Basis und mit Bonus nebeneinander |
+| mm-flight, Meilen sammeln | Balken: Meilen und Points je Option oder Hebel |
+| mm-flight, Meilen oder bar | Skala Cent je Meile mit Markern bei 1,0 / 1,5 / 2,0 und dem Ergebnis |
+| mm-flight, Prämienregeln | Keine Grafik, außer beim Vergleich von Optionen mit Zahlen |
 
 **Regeln**
 - Eine Grafik pro Antwort, klein, max. 6 Kategorien.

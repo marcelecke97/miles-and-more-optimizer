@@ -1,6 +1,6 @@
 ---
 name: mm-setup
-description: Richtet das persönliche Miles & More Cockpit ein und hält es aktuell - legt das Cockpit an (Dashboard, Flugbuch, Kreditkarten, Tools, Meilen optimieren, Quick Guide), übernimmt den echten Kontostand per Screenshot oder Browser-Login (Claude liest nur ab), fragt Profil und Kreditkarte ab und trägt optional geplante und geflogene Flüge ein. Verwenden bei /mmsetup, "Richte mein Miles & More Cockpit ein", "Richte meinen Tracker ein", "Kontostand übernehmen", "Cockpit aktualisieren" oder beim ersten Einsatz des Plugins.
+description: Richtet das persönliche Miles & More Cockpit ein und hält es aktuell - legt das Cockpit an (Mein Stand, Jetzt tun, Flug buchen), übernimmt den echten Kontostand per Screenshot oder Browser-Login (Claude liest nur ab), fragt Profil und Kreditkarte ab und trägt optional geplante und geflogene Flüge ein. Verwenden bei /mmsetup, "Richte mein Miles & More Cockpit ein", "Richte meinen Tracker ein", "Kontostand übernehmen", "Cockpit aktualisieren" oder beim ersten Einsatz des Plugins.
 ---
 
 # Setup: persönliches Miles & More Cockpit
@@ -26,7 +26,7 @@ Tempo-Regeln:
     "sample":{"images":true},
     "mcp":{"servers":[{"server":"seats-aero","tools":["get_flights"]}]}}
    ```
-   `db` speichert den Stand, `sample` erlaubt Screenshot-Setup und Fragen an Claude im Tab Tools, `mcp` die Prämiensuche. Heißt der Seats.aero Connector im Konto anders, den Namen anpassen.
+   `db` speichert den Stand, `sample` erlaubt den Screenshot-Import unter „Profil & Kontostand“, `mcp` die Prämiensuche. Heißt der Seats.aero Connector im Konto anders, den Namen anpassen.
 4. Ein neues Cockpit ist leer und zeigt nur eine Anleitung.
 
 **Claude Code oder ohne Artifact-Tools:** `${CLAUDE_PLUGIN_ROOT}/tracker/index.html` in den Arbeitsordner kopieren und zum Öffnen im Browser anbieten. Daten kommen per Sicherungstext (Schritt 5). Die Tools für Screenshot, Suche und Fragen laufen dort nicht, die Rechner schon.
@@ -40,7 +40,7 @@ Ein AskUserQuestion-Aufruf mit diesen Fragen (weglassen, was schon bekannt ist):
 1. **Kontostand übernehmen** (Header „Kontostand“):
    - „Screenshot hochladen (empfohlen)“: 1 bis 3 Bilder aus der Miles & More App oder von miles-and-more.com, Startseite und Statusseite.
    - „Login im Browser“: Claude öffnet miles-and-more.com, du loggst dich selbst ein, Claude liest nur ab. Nur anbieten, wenn ein Browser-Tool vorhanden ist.
-   - „Später selbst eintragen“: im Cockpit über „Profil & Kontostand“ oder Tools → Einrichten.
+   - „Später selbst eintragen“: im Cockpit über „Profil & Kontostand“ (selbst eintragen oder Screenshot).
 2. **Kreditkarte** (Header „Karte“): keine / MyFlex / Blue / Gold / Gold Business / Statuskarte (FTL, Senator, HON). Davon hängen Kartentausch, Willkommensbonus und das Kreditkarten-Cockpit ab.
 3. **Heimatflughafen** (Header „Flughafen“): zwei bis drei naheliegende Optionen, falls bekannt, sonst Freitext über „Other“.
 4. **Geplante Flüge** (Header „Flüge“): „Ja, ich schicke Buchungen“ / „Später“.
@@ -113,7 +113,7 @@ Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden 
 
 **claude.ai:** Erst `db_get` (Pfad `tracker/state`). Ist schon ein Stand da: Kontostand und Profil aktualisieren, Einträge, Haken und `history` behalten. Ist `year` älter als das laufende Jahr, den Nutzer bitten, das Cockpit einmal zu öffnen und den Jahreswechsel zu bestätigen. Erst danach den neuen Kontostand eintragen, sonst landen die neuen Werte im alten Jahr. Dann `db_write` (merge, mit `ifVersion`) plus `"updatedAt"`.
 
-**Sonst:** Den vollständigen Zustand als JSON in einem Codeblock ausgeben: Cockpit öffnen → Flugbuch & Daten → „Sicherung und Übertragung“ → Text einfügen → „Einspielen“.
+**Sonst:** Den vollständigen Zustand als JSON in einem Codeblock ausgeben: Cockpit öffnen → „Profil & Kontostand“ → „Sicherung und Übertragung“ → Text einfügen → „Einspielen“.
 
 ## 6. Optional: Flüge
 
@@ -144,7 +144,7 @@ Vor dem Schreiben die Flüge als kurze Liste zeigen und bestätigen lassen. Dubl
 
 - Ein Satz zum Ergebnis, z. B. „Mit deinen Flügen erreichst du Frequent Traveller am 12.12.“
 - Kleine Grafik laut `references/output.md`: Points und QP gegen die Zielschwelle.
-- Kurz die Reiter nennen: Dashboard, Flugbuch & Daten, Kreditkarten, Tools, Meilen optimieren, Quick Guide.
+- Kurz die drei Bereiche nennen: Mein Stand, Jetzt tun, Flug buchen. Hilfe über „?“ oben rechts.
 - Ein nächster Schritt, der zum Profil passt, z. B. Kartentausch, Willkommensbonus oder „Was kann ich noch optimieren?“.
 
 ## Datenschutz

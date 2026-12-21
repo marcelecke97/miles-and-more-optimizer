@@ -36,7 +36,7 @@ Katalog: `${CLAUDE_PLUGIN_ROOT}/data/mm-levers.json` (57 Hebel, Stand im Feld `_
 Sagt der Nutzer, dass er etwas schon macht oder erledigt hat:
 1. Passende `id` aus dem Katalog nennen und bestätigen lassen.
 2. claude.ai: `db_get` auf `tracker/state`, dann `db_write` mit `levers.done.<id> = "<heutiges Datum>"`, alles andere unverändert. Version beachten.
-3. Ohne Artifact-Tools: Hinweis, dass im Tracker unter „Alle Optimierungen“ der Haken gesetzt werden kann.
+3. Ohne Artifact-Tools: Hinweis, dass im Cockpit unter „Jetzt tun“ → „Alle Hebel anzeigen“ der Haken gesetzt werden kann.
 
 Nichts abhaken, was der Nutzer nicht bestätigt hat.
 

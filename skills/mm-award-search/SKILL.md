@@ -35,7 +35,7 @@ Zuerst immer `get_capabilities` aufrufen. Das zeigt, ob der Nutzer angemeldet is
 - Steuern und Zuschläge sind in bar zu zahlen. Seats.aero liefert sie in USD (bei Aeroplan in CAD). Mit dem EZB-Kurs in Euro umrechnen (siehe `references/output.md`) und als „X Meilen + ca. Z €“ angeben, USD-Betrag und Kursdatum klein dahinter. Den verbindlichen Euro-Betrag zeigt miles-and-more.com.
 - Regionale Flughäfen liefern bei Seats.aero oft `ERROR_INDIRECT_ROUTE`. Nicht ab dort suchen, sondern ab FRA, MUC, ZRH, VIE.
 - Bei Fragen zu SWISS First daran denken: als Prämie nur für Senator und HON Circle buchbar.
-- Danach `mm-cash-vs-miles` für den Cent-pro-Meile-Wert verwenden.
+- Danach im Skill `mm-flight` den Teil „Meilen oder bar“ für den Cent-pro-Meile-Wert verwenden.
 - Hold-Option nennen: Miles & More hält Prämien bis zu 5 Tage telefonisch.
 
 ## Quellenstatus

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: dark cockpit. Sidebar with three views (Dashboard, Meilen optimieren, Quick Guide), bottom tab bar on phone. */
+/* Layout: dark cockpit. Sidebar with three views (Mein Stand, Jetzt tun, Flug buchen) plus help, bottom tab bar on phone. */
 :root {
   --bg: #f4f4f4; --side: #ffffff; --surface: #ffffff; --surface-2: #f6f7fa; --ink: #071d49; --muted: #5b6785; --line: #e1e5ee;
   --brand: #071d49; --brand-ink: #fff; --navy: #071d49; --accent: #071d49; --accent-2: #4f86d8; --accent-soft: #e3ecfb;
@@ -1640,7 +1640,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var hcl = '<div class="kpis">' + rows.map(function (x) { return '<div class="kpi"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + "</div></div>"; }).join("") + "</div>";
     var extra = "";
     if (r.openCredits) extra += "<li>" + n(r.openCredits) + " geflogene Strecke(n) aus " + r.year + " sind noch nicht gutgeschrieben. Sie zählen laut Miles &amp; More trotzdem für " + r.year + ". Prüfe die Gutschrift im Konto.</li>";
-    if (r.plannedLeft) extra += "<li>" + n(r.plannedLeft) + " geplante Flüge aus " + r.year + " sind nicht als geflogen markiert. Sie bleiben im Flugbuch, zählen aber nicht mehr.</li>";
+    if (r.plannedLeft) extra += "<li>" + n(r.plannedLeft) + " geplante Flüge aus " + r.year + " sind nicht als geflogen markiert. Sie bleiben unter „Meine Flüge“, zählen aber nicht mehr.</li>";
     return '<p class="eyebrow" style="margin-top:6px">Rückblick ' + r.year + "</p><p>" + st + "</p>" + hcl + (extra ? '<ul class="yr-list">' + extra + "</ul>" : "");
   }
   function openYear(mode) {
@@ -1651,7 +1651,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         '<p class="eyebrow" style="margin-top:14px">Was beim Wechsel passiert</p><ul class="yr-list">' +
         "<li>Points, Qualifying Points und HON Circle Points starten bei 0. So zählt Miles &amp; More das Kalenderjahr.</li>" +
         "<li>Dein Status wird übernommen" + (r.reached !== "BASE" && RANK[r.reached] >= RANK[s.status] ? ": " + STATUS_NAMES[r.reached] + " bis " + d(febEnd(r.year + 2)) : "") + ".</li>" +
-        "<li>Meilenstand, Kartenumsatz-Meilen, Flugbuch und Profil bleiben. Der Kartentausch ist wieder frei.</li>" +
+        "<li>Meilenstand, Kartenumsatz-Meilen, deine Flüge und Profil bleiben. Der Kartentausch ist wieder frei.</li>" +
         "<li>Der Rückblick bleibt unter „Profil &amp; Kontostand“ gespeichert.</li></ul>" +
         '<p class="yr-hint">Danach am besten den Kontostand neu einlesen. Gutschriften aus ' + r.year + " können noch einige Tage dauern.</p>";
       acts = '<button type="button" id="yearGo">Auf ' + ny + ' umstellen</button><button type="button" class="sec" data-close-year>Später</button>';
@@ -1768,7 +1768,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
           if (v.statusValidUntil) s.statusValidUntil = v.statusValidUntil; if (v.name && !s.profile.name) s.profile.name = v.name;
           s.started = true; s.source = "Screenshot " + d(today());
         });
-        out.innerHTML = '<div class="tool-ok">Übernommen. Geplante Flüge trägst du im Flugbuch ein.</div>';
+        out.innerHTML = '<div class="tool-ok">Übernommen. Geplante Flüge trägst du unter „Flug buchen“ → „Meine Flüge“ ein.</div>';
       };
     }).catch(function (e) { errBox(out, e, "Alternativ: „Selbst eintragen“."); });
   }
