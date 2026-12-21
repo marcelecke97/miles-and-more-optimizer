@@ -5,9 +5,11 @@ description: Alles rund um einen konkreten Flug mit Miles & More - Buchung vor d
 
 # Flug buchen mit Miles & More
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_PLUGIN_ROOT}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_PLUGIN_ROOT}/references/profile.md` holen.
+**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
 
-Regeln: `${CLAUDE_PLUGIN_ROOT}/data/mm-rules.json` → `points_per_segment`, `airlines`, `award_miles_earning`, `award_redemption`, `non_flight_status_sources`. Einträge mit `confidence: CHECK` oder `LIKELY` vor einer verbindlichen Aussage auf miles-and-more.com prüfen und das im Text sagen.
+**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+
+Regeln: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `points_per_segment`, `airlines`, `award_miles_earning`, `award_redemption`, `non_flight_status_sources`. Einträge mit `confidence: CHECK` oder `LIKELY` vor einer verbindlichen Aussage auf miles-and-more.com prüfen und das im Text sagen.
 
 Welcher Teil passt:
 - Bar buchen und Points sammeln → „Buchung prüfen“
@@ -99,7 +101,7 @@ Wenn nur der Gesamtpreis bekannt ist, Steuern grob abziehen und das als Annahme 
 
 ### Status zum Flugdatum
 
-Der Meilenfaktor richtet sich nach dem Status am Flugdatum (siehe `${CLAUDE_PLUGIN_ROOT}/references/profile.md`). Ohne Status Faktor 4. Ist der Status zum Flugdatum unklar, beide Varianten nennen.
+Der Meilenfaktor richtet sich nach dem Status am Flugdatum (siehe `${CLAUDE_SKILL_DIR}/references/profile.md`). Ohne Status Faktor 4. Ist der Status zum Flugdatum unklar, beide Varianten nennen.
 
 ### Effizient Meilen sammeln
 

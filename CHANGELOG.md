@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.3.0 (21.12.2026)
+- Setup für Kollegen: Die Skills finden ihre Dateien jetzt auch im Claude-Chat. Jeder Skill-Ordner enthält eine Kopie von `references/`, `data/` und beim Setup die Cockpit-Vorlage (`skills/mm-setup/assets/cockpit.html`). Pfade über `${CLAUDE_SKILL_DIR}` statt `${CLAUDE_PLUGIN_ROOT}`.
+- Neues Skript `tools/sync_skills.py` hält die Kopien gleich (`--check` zum Prüfen).
+- Setup und Profil nutzen nur ein eigenes Cockpit (`mine`), nie ein geteiltes Cockpit einer anderen Person.
+- Setup aktualisiert ein vorhandenes Cockpit per `publish_files` mit `slug`, die Daten bleiben erhalten. Fallback auf `publish_version`, wenn eine Datei nicht angehängt werden kann.
+- README: Installation per ZIP, Update-Ablauf, Hinweis zu Pro und Claude Code, Pflege-Abschnitt.
+- Cockpit: Such-Beschreibung im Kopf der Seite, sonst unverändert.
+
 ## 3.2.0 (21.12.2026)
 - Cockpit vereinfacht: drei Bereiche statt sechs Reiter.
   - **Mein Stand:** Ring, Status, Meilen mit Wert, Kreditkarte, Prognose. Segment-Kacheln und Jahresverlauf entfallen.

@@ -5,9 +5,11 @@ description: Miles & More Status planen und absichern - Points und Qualifying Po
 
 # Miles & More Status
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_PLUGIN_ROOT}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_PLUGIN_ROOT}/references/profile.md` holen.
+**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
 
-Regeln: `${CLAUDE_PLUGIN_ROOT}/data/mm-rules.json` → `status_levels`, `points_per_segment`, `airlines`, `non_flight_status_sources`.
+**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+
+Regeln: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `status_levels`, `points_per_segment`, `airlines`, `non_flight_status_sources`.
 
 Zwei Modi:
 - **Statusplan** (ganzjährig): Prognose, Lücke, günstigste Hebel. Abschnitt „Statusplan“.

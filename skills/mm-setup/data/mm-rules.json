@@ -1,0 +1,494 @@
+{
+  "_meta": {
+    "description": "Miles & More Regelwerk für Status (Points, Qualifying Points, HON Circle Points), Prämienmeilen und Prämienbuchung. Einzige Datenquelle für alle Skills dieses Plugins.",
+    "last_verified": "2026-11-15",
+    "refresh_after_days": 90,
+    "confidence_legend": {
+      "VERIFIED": "von miles-and-more.com oder mindestens zwei Fachportalen bestätigt",
+      "LIKELY": "eine seriöse Quelle, nicht offiziell gegengeprüft",
+      "CHECK": "widersprüchliche Angaben, vor Nutzung auf miles-and-more.com prüfen"
+    }
+  },
+  "status_levels": {
+    "qualification_period": "Kalenderjahr (1. Januar bis 31. Dezember)",
+    "validity": "Status gilt bis Ende Februar des übernächsten Jahres. Beispiel: erreicht 2026, gültig bis 29. Februar 2028.",
+    "frequent_traveller": {
+      "points": 650,
+      "qualifying_points_min": 325,
+      "confidence": "VERIFIED"
+    },
+    "senator": {
+      "points": 2000,
+      "qualifying_points_min": 1000,
+      "confidence": "VERIFIED"
+    },
+    "hon_circle": {
+      "hon_circle_points": 6000,
+      "note": "Nur HON Circle Points zählen. Nur Business und First auf QP-Airlines.",
+      "confidence": "VERIFIED"
+    },
+    "lifetime_note": "Lifetime-Status zählt ausschließlich Qualifying Points über die gesamte Mitgliedschaft.",
+    "sources": [
+      "https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html",
+      "https://meilenoptimieren.com/miles-and-more-meilenarten/",
+      "https://reisetopia.ch/guides/miles-more-qualifizierende-punkte"
+    ],
+    "year_change": {
+      "reset": "Points, Qualifying Points und HON Circle Points starten am 1. Januar bei 0. Qualifikationsperiode ist das Kalenderjahr.",
+      "status_after": "Ein im Jahr erreichter Status gilt bis Ende Februar des übernächsten Jahres (2026 erreicht: bis 29.02.2028).",
+      "late_credit": "Nachträgliche Gutschriften zählen für das Kalenderjahr, in dem der Flug stattfand.",
+      "not_reset": "Prämienmeilen bleiben. Ohne Kreditkarte und ohne Status verfallen sie nach 36 Monaten zum Quartalsende.",
+      "card_exchange": "Kartentausch einmal pro Kalenderjahr. Kartenumsatz aus aktuellem und vorherigem Kalenderjahr zählt.",
+      "confidence": "VERIFIED",
+      "last_verified": "2026-12-21",
+      "sources": [
+        "https://www.miles-and-more.com/de/de/general-information/help-and-contact/help/status-validity.html",
+        "https://www.miles-and-more.com/de/de/general-information/help-and-contact/help/retrocredit-points.html",
+        "https://pointsmag.com/miles-more-meilen-points-und-qualifying-points-unterschiede/"
+      ]
+    }
+  },
+  "points_per_segment": {
+    "rule": "Pro Flugsegment. Nur Reiseklasse und kontinental/interkontinental zählen. Buchungsklasse, Distanz und Preis spielen keine Rolle. Points, QP und HON Circle Points werden in gleicher Höhe gutgeschrieben, sofern die Airline qualifiziert.",
+    "continental": {
+      "economy": 20,
+      "premium_economy": 20,
+      "business": 40,
+      "first": 40
+    },
+    "intercontinental": {
+      "economy": 60,
+      "premium_economy": 80,
+      "business": 200,
+      "first": 400
+    },
+    "continental_definition": "Start und Ziel liegen in derselben Miles & More Region (sechs Regionen). Europa inkl. Nordafrika-Sonderfälle laut Miles & More Regionenliste prüfen.",
+    "hon_circle_points": "Nur Business und First.",
+    "change_log": "1. Januar 2026: First interkontinental von 300 auf 400.",
+    "confidence": "VERIFIED",
+    "sources": [
+      "https://www.miles-and-more.com/be/de/program/status-benefits/points-system.html",
+      "https://pointsmag.com/umfangreiche-veraenderungen-miles-more-statusprogramm"
+    ]
+  },
+  "airlines": {
+    "qp_airlines": {
+      "description": "Points + Qualifying Points (+ HON Circle Points in J/F). Lufthansa Group und mitherausgebende Miles & More Airlines.",
+      "list": [
+        {
+          "code": "LH",
+          "name": "Lufthansa",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "LH*",
+          "name": "Lufthansa City Airlines",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "LX",
+          "name": "SWISS",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "OS",
+          "name": "Austrian Airlines",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "SN",
+          "name": "Brussels Airlines",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "EN",
+          "name": "Air Dolomiti",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "OU",
+          "name": "Croatia Airlines",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "LO",
+          "name": "LOT Polish Airlines",
+          "miles_factor_status": 6
+        },
+        {
+          "code": "AZ",
+          "name": "ITA Airways",
+          "miles_factor_status": 6,
+          "confidence": "CHECK",
+          "note": "reisetopia nennt Faktor 6, die offizielle Executive-Bonus-Liste nennt ITA nicht explizit."
+        },
+        {
+          "code": "4Y",
+          "name": "Discover Airlines",
+          "miles_factor_status": 5
+        },
+        {
+          "code": "EW",
+          "name": "Eurowings",
+          "miles_factor_status": 5
+        },
+        {
+          "code": "LG",
+          "name": "Luxair",
+          "miles_factor_status": 5
+        },
+        {
+          "code": "WK",
+          "name": "Edelweiss",
+          "miles_factor_status": 5,
+          "note": "Nur Flugnummern LX8000 bis LX8499 bringen QP.",
+          "confidence": "CHECK"
+        }
+      ],
+      "confidence": "VERIFIED",
+      "sources": [
+        "https://pointsmag.com/?p=73640",
+        "https://reisetopia.ch/guides/miles-more-qualifizierende-punkte"
+      ]
+    },
+    "points_only_airlines": {
+      "description": "Nur Points, keine QP, keine HON Circle Points. Alle übrigen Star Alliance Airlines plus bilaterale Partner.",
+      "examples": [
+        "United (Meilenfaktor 6 bei LH-Ticket)",
+        "Air Canada (Meilenfaktor 6 bei LH-Ticket)",
+        "ANA (Meilenfaktor 6 bei LH-Ticket)",
+        "Singapore Airlines",
+        "Turkish Airlines",
+        "Thai Airways",
+        "TAP Air Portugal",
+        "EVA Air",
+        "Air India",
+        "Cathay Pacific (nicht Star Alliance)"
+      ],
+      "confidence": "VERIFIED"
+    }
+  },
+  "award_miles_earning": {
+    "lh_group_tickets": {
+      "formula": "Prämienmeilen = (Flugpreis + Airline-Zuschläge, ohne Steuern und Gebühren) × Faktor",
+      "factor_no_status": 4,
+      "factor_status_lh_core": 6,
+      "factor_status_lh_core_airlines": "Air Canada, Air Dolomiti, ANA, Austrian, Brussels, Croatia, LOT, Lufthansa, Lufthansa City, SWISS, United",
+      "factor_status_other": 5,
+      "factor_status_other_airlines": "Discover, Eurowings, Luxair und alle anderen Partner",
+      "note": "Faktor gilt für Tickets, die von einer Miles & More Airline ausgestellt wurden (Ticket beginnt mit 220, 724, 257, 082 usw.).",
+      "confidence": "VERIFIED",
+      "sources": [
+        "https://www.miles-and-more.com/de/de/program/status-benefits/status-level-comparison.html",
+        "https://meilenoptimieren.com/miles-and-more-ressourcen/"
+      ]
+    },
+    "partner_tickets": {
+      "formula": "Distanzbasiert: Prozentsatz der Flugstrecke je Buchungsklasse. Werte je Airline im Miles & More Meilenrechner prüfen.",
+      "typical_ranges": "Economy oft 25 bis 100 %, Business 100 bis 200 %, First 200 bis 300 % der Distanz",
+      "confidence": "LIKELY",
+      "sources": [
+        "https://meilenoptimieren.com/?p=193253"
+      ]
+    },
+    "credit_card": {
+      "miles_and_more_gold_private": "1 Meile je 2 € Umsatz",
+      "miles_and_more_business": "1 Meile je 1 € Umsatz (laut meilenoptimieren)",
+      "welcome_bonus_example": "20.000 Meilen + 4 Business-Lounge-Gutscheine + 40 Points, Antrag bis 30.11.2026 (danach laut Quellen 4.000 Meilen + 40 Points, CHECK)",
+      "miles_protection": "Meilen verfallen nicht, solange die Karte besteht. Mit Status ohnehin unbegrenzt gültig.",
+      "confidence": "VERIFIED",
+      "sources": [
+        "https://reisetopia.de/die-verschiedenen-meilenarten-bei-miles-more/"
+      ]
+    },
+    "ground_partners_generic": [
+      "Online-Shopping über das Miles & More Shopping-Portal (Aktionen bis 4 Meilen je Euro, z. B. Booking-Aktion September 2026)",
+      "Mietwagen und Hotels (Partner mit Aktionsboni)",
+      "Payback-Umwandlung",
+      "Zeitschriftenabos als Meilenkauf (meilenoptimieren: ab ca. 1,06 Cent je Meile, Stand Mai 2026)",
+      "Bundle&Go Meilenpakete (L und XL mit Points)"
+    ],
+    "rule_of_thumb": "Meilen nur dann gezielt kaufen oder 'erzeugen', wenn ein konkretes Einlöseziel existiert."
+  },
+  "non_flight_status_sources": {
+    "description": "Statuspunkte ohne eigenen Flug oder als Flug-Booster. Stand Oktober/November 2026.",
+    "items": [
+      {
+        "id": "cc_conversion",
+        "name": "Kreditkarte: Meilentausch",
+        "points": "20 je Paket, max. 100",
+        "qp": "20 je Paket, max. 100",
+        "cap_per_year": "1 Tausch pro Kalenderjahr, 5.000 bis 25.000 Meilen",
+        "cost": "5.000 bis 25.000 Kartenumsatz-Meilen",
+        "condition": "Nur Meilen aus Kartenumsatz. Privatkarte 1 Meile/2 € (50.000 € Umsatz für den vollen Tausch), Business 1 Meile/1 € (25.000 €). Umsatz aus aktuellem und vorherigem Kalenderjahr zählt.",
+        "confidence": "VERIFIED",
+        "eligible_cards": "Gold, Gold Business und Statuskarten (FTL, Senator, HON). Blue nicht.",
+        "tip": "Revolut-Umsätze zählen laut Leserkommentar bis 5.000 € pro Monat für die Kartenmeilen, ob auch für den Tausch ist unklar (CHECK).",
+        "packages": "5.000 / 10.000 / 15.000 / 20.000 / 25.000 Kartenumsatz-Meilen",
+        "rate": "5.000 Meilen = 20 Points + 20 QP (250 Meilen je Punkt)",
+        "sources": [
+          "https://www.miles-and-more.com/de/en/general-information/help-and-contact/help/exchanging-miles.html",
+          "https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html"
+        ]
+      },
+      {
+        "id": "cc_welcome",
+        "name": "Kreditkarte: Willkommensbonus",
+        "points": 40,
+        "qp": 0,
+        "cap_per_year": "einmalig",
+        "cost": "Kartenantrag",
+        "confidence": "VERIFIED",
+        "example": "Gold-Karte bis 30.11.2026: 20.000 Meilen + 40 Points (privat), 50.000 Meilen + 40 Points (Business). Nur Neukunden."
+      },
+      {
+        "id": "uptrip",
+        "name": "Uptrip 'Ready for Takeoff'",
+        "points_each": 20,
+        "qp_each": 20,
+        "max": 5,
+        "points": 100,
+        "qp": 100,
+        "cost": "1. Abschluss gratis, danach je 19,99 € (4 bezahlte = 79,96 €, ca. 0,80 € je Point und QP)",
+        "confidence": "VERIFIED",
+        "condition": "Sammelkarten entstehen aus Bordkarten der Lufthansa Group, die Sammlung muss erst voll sein. Seit Februar 2026 wieder verfügbar."
+      },
+      {
+        "id": "co2",
+        "name": "CO₂-Ausgleichspaket zum Flug",
+        "boost_pct_max": 80,
+        "qp": "ja",
+        "cap_per_year": "keine",
+        "cost": "variabel, teils unter 0,50 € je Statuspunkt",
+        "condition": "Nicht, wenn bereits ein CO₂-Beitrag über die Lufthansa Group geleistet wurde. Paketstufen und Preise können vom Buchungsdialog abweichen. Bekannter Fehler: Eurowings BIZclass wurde beim Kauf teils als Economy angezeigt.",
+        "confidence": "VERIFIED",
+        "hcp_boost_pct_max": 20,
+        "retroactive": "Seit Mitte Oktober 2026 auch nachträglich für bereits geflogene Flüge des laufenden Kalenderjahres kaufbar, auch für Flüge anderer Star Alliance Airlines (dort nur Points).",
+        "combinable_with_green_fare": false,
+        "example": "LH Business FRA-JFK: 200 Points/QP + 80 % = +160 Points/QP",
+        "rating": "Laut meilenoptimieren die preislich beste Option"
+      },
+      {
+        "id": "green_fare",
+        "name": "Green Fare buchen",
+        "boost_pct_europe": 20,
+        "boost_pct_intercont": 10,
+        "qp": "ja, wenn der Flug QP bringt",
+        "condition": "Nur bei Buchung, nicht nachträglich",
+        "confidence": "VERIFIED",
+        "combinable_with_co2": false,
+        "hcp": "Business und First bringen auch Zusatz-HON-Circle-Points"
+      },
+      {
+        "id": "planetblu",
+        "name": "Eurowings PlanetBlu",
+        "boost_pct": "Light +5, Plus +10, Pro +50",
+        "qp": "ja",
+        "confidence": "VERIFIED",
+        "hcp_boost_pct_max": 20,
+        "mechanism": "Prozentsatz entspricht dem SAF-Anteil im Paket",
+        "cost": "Je nach Strecke, Tarif und Paket, teils unter 1 € je Statuspunkt",
+        "sweet_spots": "Kurze Langstrecken und günstige Europastrecken in Eurowings BIZclass",
+        "example": "Langstrecke BIZclass hin und zurück 400 Points/QP + Pro 50 % = +200"
+      },
+      {
+        "id": "rail",
+        "name": "Bahnsegmente (Lufthansa Express Rail, AIRail, SWISS Air Rail)",
+        "points_each_economy": 20,
+        "points_each_business": 40,
+        "qp": "ja",
+        "cap_qp": "FTL max. 160 QP, Senator max. 500 QP",
+        "condition": "Nur Bahnfahrten mit LH-, OS- oder LX-Flugnummer im Flugticket. Lufthansa Express Bus zählt nicht.",
+        "confidence": "VERIFIED",
+        "hcp_each_business": 40,
+        "cap_hcp": "HON Circle max. 1.000 HON Circle Points"
+      },
+      {
+        "id": "marriott",
+        "name": "Marriott Bonvoy Aufenthalt",
+        "points_each": 40,
+        "qp": 0,
+        "cap_per_year": 120,
+        "condition": "Mind. 1 Nacht (teils 2 Nächte berichtet), nur mit bestimmten Miles & More Kreditkarten (Gold, FTL, Senator, HON). Gutschrift nach mehreren Wochen.",
+        "confidence": "CHECK",
+        "since": "September 2025, Konten müssen mit Marriott Bonvoy verknüpft sein",
+        "tip": "Buchungen über MO Luxe Hotels bringen weiterhin Marriott-Punkte (Werbeangabe der Seite)."
+      },
+      {
+        "id": "bundle_go",
+        "name": "Bundle&Go Meilenpaket L / XL",
+        "points": "100 (L) / 150 (XL)",
+        "qp": 0,
+        "cap_per_year": "rechnerisch 300",
+        "confidence": "VERIFIED",
+        "since": "September 2026",
+        "condition": "Nur ein Bundle pro Transaktion. Kauflimit 300.000 Meilen pro Jahr. Für das Maximum mind. ca. 5.300 € Kosten, ab 1,18 Cent je Meile."
+      },
+      {
+        "id": "extra_benefit_ftl",
+        "name": "Extra Benefits FTL: Meilentausch",
+        "points": 125,
+        "qp": 125,
+        "condition": "Aktiver FTL-Status und 800 QP im laufenden Kalenderjahr. Bis 20.000 Meilen zu 160 Meilen je Point/QP, besserer Kurs als der Kartentausch, Meilen aus jeder Quelle. Nicht für den erstmaligen FTL, dient dem Weg zum Senator.",
+        "confidence": "VERIFIED"
+      },
+      {
+        "id": "extra_benefit_evoucher",
+        "name": "Extra Benefits FTL: eVoucher",
+        "condition": "FTL erhalten ab 700 QP einen eVoucher (laut Leserkommentar auch bei 800 QP). Für ein Upgrade nutzen oder in 50 Points/QP/HCP tauschen. Vorher den Upgrade-Wert vergleichen.",
+        "confidence": "VERIFIED"
+      },
+      {
+        "id": "evoucher_conversion",
+        "name": "eVoucher in Statuspunkte tauschen",
+        "points_each": 50,
+        "qp_each": 50,
+        "cap_per_year": "keine (max. 4 je Transaktion)",
+        "condition": "Nur für die Qualifikation im Umwandlungsjahr",
+        "confidence": "VERIFIED",
+        "hcp_each": 50,
+        "timing": "Gutschrift meist innerhalb von 24 Stunden",
+        "lifetime": "QP aus eVouchern zählen für den Lifetime-Status",
+        "carry_over": "Senatoren und HON Circle können eVoucher ins Folgejahr übertragen: 100 Points + 100 QP je eVoucher (HON zusätzlich 100 HCP).",
+        "since": "Anfang Dezember 2025"
+      }
+    ],
+    "sources": [
+      "https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/",
+      "https://meilenoptimieren.com/?p=277630",
+      "https://reisetopia.de/guides/miles-more-points-ohne-fluege-sammeln/"
+    ],
+    "classification": {
+      "flight_independent": [
+        "marriott",
+        "bundle_go",
+        "cc_welcome",
+        "cc_conversion"
+      ],
+      "boosters_for_booked_flights": [
+        "co2",
+        "planetblu",
+        "green_fare"
+      ],
+      "boosters_existing_travel": [
+        "uptrip",
+        "rail"
+      ],
+      "status_dependent": [
+        "extra_benefit_ftl",
+        "extra_benefit_evoucher",
+        "evoucher_conversion"
+      ]
+    },
+    "ground_only_maximum": {
+      "points": 560,
+      "qp": 100,
+      "breakdown": "Marriott 120 + Bundle&Go 300 + Willkommensbonus 40 + Kartentausch 100",
+      "implication": "Etwa 86 % der FTL-Points, aber nur 31 % der QP. Mindestens 225 QP müssen aus Flügen oder Boostern kommen.",
+      "cost": "Mindestens ca. 5.300 €, theoretische Obergrenze, keine Kaufempfehlung",
+      "confidence": "VERIFIED"
+    },
+    "booster_example": "Langstrecke Business hin und zurück (400 Points/QP) + zwei CO₂-Pakete à 80 % = 720 Points und 720 QP, also FTL mit einer Reise."
+  },
+  "status_benefits_relevant": {
+    "frequent_traveller": [
+      "Faktor 6 statt 4 Prämienmeilen je Euro auf LH-Kern-Airlines, 5 auf Discover, Eurowings, Luxair und andere",
+      "Meilen verfallen nicht, solange der Status besteht, danach noch 36 Monate",
+      "Business Lounges LH/LX/OS/SN, Business Check-in, Star Alliance Silver",
+      "Keine bevorzugte Prämienverfügbarkeit und keine eVoucher (erst ab Senator, außer Extra Benefit ab 700 QP)"
+    ],
+    "senator": [
+      "Bessere Prämienverfügbarkeit und Senator-Warteliste",
+      "Companion Award",
+      "SWISS First als Prämie buchbar",
+      "eVoucher"
+    ],
+    "confidence": "VERIFIED"
+  },
+  "award_redemption": {
+    "dynamic_pricing": {
+      "airlines": "Lufthansa, Lufthansa City, SWISS, Austrian (seit 3. Juni 2025), Discover und Air Dolomiti (seit 3. März 2026)",
+      "fixed_chart": "Alle anderen Partner (United, ANA, Singapore, Air Canada, TAP, LOT, ITA, Brussels usw.) weiter mit fester Prämientabelle",
+      "taxes": "Steuern, Gebühren und Zuschläge lassen sich seit Juni 2025 nicht mehr mit Meilen bezahlen",
+      "confidence": "VERIFIED"
+    },
+    "valuation_eur_cent_per_mile": {
+      "economy_avg": 0.7,
+      "business_avg": 1.7,
+      "first_avg": 2.3,
+      "floor_rule": "Unter 1,0 Cent je Meile nicht einlösen (Ausnahme: Meilen würden sonst verfallen oder Kleinbeträge).",
+      "good": 1.5,
+      "excellent": 2.0,
+      "sources": [
+        "https://reisetopia.de/guides/wert-einer-miles-and-more-meile/"
+      ],
+      "confidence": "LIKELY"
+    },
+    "holds": {
+      "days": 5,
+      "method": "telefonisch über das Miles & More Service Center",
+      "note": "Gilt für LH, LX, OS, SN und ausgewählte Star Alliance Partner. Gebühren beim Ticketing prüfen.",
+      "confidence": "VERIFIED"
+    },
+    "partner_bookable_classes": "Partnerflüge sind über Miles & More verlässlich nur in den Prämienklassen X (Economy), I (Business), O (First) buchbar.",
+    "stopovers": {
+      "round_trip_max": 2,
+      "note": "Bis zu 2 Stopover und/oder Gabelflüge je Hin- und Rückflug bei 3-Regionen-Prämien",
+      "confidence": "LIKELY"
+    },
+    "round_the_world": {
+      "economy": 195000,
+      "business": 400000,
+      "first": 540000,
+      "booking": "telefonisch",
+      "rules": "Atlantik und Pazifik müssen gequert werden, max. 7 Stopover, max. 10 Segmente",
+      "confidence": "VERIFIED",
+      "last_verified": "2026-04-29"
+    },
+    "upgrades": "Seit 17. Februar 2026 Online-Warteliste unter 'Aktuelle Buchungen' im Konto. Seats.aero kennt keine LH-Upgradeverfügbarkeit.",
+    "lh_first_partner_note": "Lufthansa gibt laut The Points Guy seit 1. Juni keine First Class Prämienplätze mehr an Partnerprogramme frei. Miles & More ist damit der Weg für LH First.",
+    "mileage_bargains": "Meilenschnäppchen nur noch bei Partnern (z. B. Brussels, ITA, LOT im Oktober 2026), Europa Economy ab 12.000 Meilen hin und zurück.",
+    "cancellation": "Flex-Prämien in Economy, Premium Economy und Business seit Juni 2026 wieder kostenlos stornierbar. Sonst Gebühr laut Tarif prüfen.",
+    "feeder_warning": "Manche Langstrecken-Prämien sind nicht mehr buchbar, sobald ein Zubringer (z. B. ab einem Regionalflughafen) hinzugefügt wird. Immer die Gesamtstrecke auf miles-and-more.com prüfen."
+  },
+  "credit_cards": {
+    "as_of": "2026-11-15",
+    "issuer": "Deutsche Bank (seit 1. Oktober 2025)",
+    "new_customer_rule": "Neukunde ist, wer in den letzten 12 Monaten keine Lufthansa Miles & More Credit Card der Deutschen Bank hatte.",
+    "cards": {
+      "blue": {
+        "fee_year_eur": 66,
+        "fee_month_eur": 5.5,
+        "earn": "1 Meile je 2 €",
+        "miles_protection": true,
+        "exchange": false,
+        "welcome": "500 Meilen + 40 Points, Antrag bis 31.12.2026"
+      },
+      "gold": {
+        "fee_year_eur": 138,
+        "fee_month_eur": 11.5,
+        "earn": "1 Meile je 2 €",
+        "miles_protection": true,
+        "exchange": true,
+        "welcome": "20.000 Meilen + 4 Business-Lounge-Gutscheine + 40 Points, Antrag bis 30.11.2026 (danach laut Quellen 4.000 Meilen + 40 Points, CHECK)"
+      },
+      "gold_business": {
+        "fee_year_eur": 138,
+        "fee_month_eur": 11.5,
+        "earn": "1 Meile je 1 €",
+        "exchange": true,
+        "welcome": "50.000 Meilen + 40 Points, Antrag bis 30.11.2026"
+      },
+      "status": {
+        "note": "Frequent Traveller, Senator, HON Circle Karten. FTL-Karte laut Research ca. 65 € pro Jahr (CHECK).",
+        "exchange": true
+      }
+    },
+    "sources": [
+      "https://reisetopia.de/kolumne/miles-more-kreditkarte-lohnt-sich/",
+      "https://reisetopia.de/news/miles-more-kreditkarte-gold-bonus-comeback/",
+      "https://pointsmag.com/miles-and-more-gold-kreditkarte/",
+      "https://reisetopia.de/?p=8183"
+    ]
+  }
+}

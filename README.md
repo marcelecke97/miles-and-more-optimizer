@@ -39,7 +39,29 @@ Außerdem:
 
 ## Installation
 
-Das Repo ist privat. Du brauchst eine Einladung als Collaborator von `marcelecke97`. Frag Marcel nach Zugang.
+Du brauchst ein bezahltes Claude-Abo (Pro reicht). Das Cockpit ist ein Artifact und läuft in der Claude-App: im Browser auf claude.ai, in der Desktop-App und in Cowork.
+
+### Mit ZIP (für Kollegen)
+
+1. Die ZIP-Datei von Marcel speichern. Nicht entpacken.
+2. In Claude **Anpassen › Plugins** öffnen (https://claude.ai/customize/plugins).
+3. **Hinzufügen › Plugin hochladen** wählen und die ZIP auswählen.
+4. Im Plugin den Reiter **Connectors** öffnen und **Seats.aero** hinzufügen und verbinden. Ohne diesen Schritt geht alles außer der Prämiensuche.
+5. Einen neuen Chat öffnen und **`/mmsetup`** eingeben (oder „Richte mein Miles & More Cockpit ein“). Screenshots deines Miles & More Kontos kannst du direkt mitschicken.
+
+Claude legt dabei ein eigenes Artifact „Miles & More Cockpit“ in deinem Konto an. Nur du siehst es, deine Daten liegen nur dort. Beim ersten Öffnen fragt Claude, ob das Cockpit Claude und den Seats.aero Connector nutzen darf.
+
+### Update auf eine neue Version
+
+1. **Anpassen › Plugins**, „Miles & More Optimizer“ öffnen, im Menü **Entfernen**.
+2. Die neue ZIP wie oben hochladen.
+3. Neuer Chat, `/mmsetup`. Claude findet dein Cockpit, spielt die neue Version ein und behält deine Daten.
+
+Das Entfernen des Plugins löscht dein Cockpit nicht. Das Cockpit ist ein eigenes Artifact in deinem Konto.
+
+### Über GitHub (mit Zugang zum Repo)
+
+Das Repo ist privat. Mit Zugang geht statt der ZIP auch **Hinzufügen › Marketplace hinzufügen** mit `marcelecke97/miles-and-more-optimizer`. Claude fragt dann nach deinem GitHub-Konto. Updates kommen über **Nach Updates suchen**, ohne neue ZIP.
 
 ### Claude Code
 
@@ -49,15 +71,23 @@ claude
 /plugin install miles-and-more-optimizer@marcelecke
 ```
 
-Claude Code nutzt dafür deinen GitHub-Zugang (z. B. `gh auth login`). Danach Claude Code neu starten. Dann `/mmsetup` eingeben. In Claude Code legt das Setup das Cockpit als HTML-Datei an, die du im Browser öffnest.
+In Claude Code gibt es keine Artifacts. Das Setup legt das Cockpit dort als HTML-Datei an, die du im Browser öffnest. Die Daten bleiben dann nur in diesem Browser.
 
-### Claude (Web, Desktop, App)
+### Für die Pflege des Plugins
 
-1. Oben auf dieser Seite **Code → Download ZIP** wählen.
-2. In Claude als eigenes Plugin hochladen (dort, wo du auch andere Plugins verwaltest).
-3. In einem neuen Chat **`/mmsetup`** eingeben (oder „Richte mein Miles & More Cockpit ein“). Screenshots deines Miles & More Kontos kannst du direkt mitschicken.
+Quelle für gemeinsame Dateien ist der Hauptordner: `data/`, `references/`, `tracker/index.html`. Im Claude-Chat bekommt ein Skill nur seinen eigenen Ordner, deshalb liegt in jedem Skill-Ordner eine Kopie. Nach jeder Änderung im Hauptordner:
 
-In Claude wird das Cockpit ein eigenes Artifact in deinem Konto. Nur du siehst es, deine Daten liegen in deinem Konto. Beim ersten Einsatz der Tools fragt Claude, ob das Cockpit Claude und den Seats.aero Connector nutzen darf.
+```bash
+python3 tools/sync_skills.py
+```
+
+ZIP für die Weitergabe bauen:
+
+```bash
+python3 tools/sync_skills.py --check && git archive --format=zip -o miles-and-more-optimizer.zip HEAD
+```
+
+Die ZIP enthält nur Plugin-Dateien und die leere Cockpit-Vorlage, keine persönlichen Daten.
 
 ## Datenschutz und Sicherheit
 

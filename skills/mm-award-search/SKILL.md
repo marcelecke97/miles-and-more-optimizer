@@ -5,9 +5,11 @@ description: Prämienflug-Verfügbarkeit für Miles & More finden (Lufthansa, SW
 
 # Miles & More Prämiensuche
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_PLUGIN_ROOT}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen und Kreditkarte laut `${CLAUDE_PLUGIN_ROOT}/references/profile.md` holen.
+**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen und Kreditkarte laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
 
-Sucht Prämienplätze, die mit Miles & More Meilen buchbar sind. Basis ist der Seats.aero MCP-Server (`seats-aero`), den dieses Plugin mitbringt. Regeln und Werte stehen in `${CLAUDE_PLUGIN_ROOT}/data/mm-rules.json`.
+**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+
+Sucht Prämienplätze, die mit Miles & More Meilen buchbar sind. Basis ist der Seats.aero MCP-Server (`seats-aero`), den dieses Plugin mitbringt. Regeln und Werte stehen in `${CLAUDE_SKILL_DIR}/data/mm-rules.json`.
 
 ## Zugang
 

@@ -5,9 +5,11 @@ description: Zeigt alle Miles & More Optimierungsmöglichkeiten als bewerteten K
 
 # Alle Optimierungen
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_PLUGIN_ROOT}/references/output.md` lesen und anwenden. Kontext laut `${CLAUDE_PLUGIN_ROOT}/references/profile.md`.
+**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden. Kontext laut `${CLAUDE_SKILL_DIR}/references/profile.md`.
 
-Katalog: `${CLAUDE_PLUGIN_ROOT}/data/mm-levers.json` (57 Hebel, Stand im Feld `_meta.last_verified`). Jeder Hebel hat `id`, `cat`, `title`, `what`, `gain`, `cost`, `rating` (1 bis 5), `effort`, `freq`, `requires`, optional `until`, `source`, `confidence`.
+**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+
+Katalog: `${CLAUDE_SKILL_DIR}/data/mm-levers.json` (57 Hebel, Stand im Feld `_meta.last_verified`). Jeder Hebel hat `id`, `cat`, `title`, `what`, `gain`, `cost`, `rating` (1 bis 5), `effort`, `freq`, `requires`, optional `until`, `source`, `confidence`.
 
 ## Ablauf
 
@@ -42,4 +44,4 @@ Nichts abhaken, was der Nutzer nicht bestätigt hat.
 
 ## Pflege
 
-Der Katalog wird aus `${CLAUDE_PLUGIN_ROOT}/tools/levers_src.py` erzeugt. Neue Hebel dort ergänzen, dann `python3 tools/levers_src.py` und `python3 tools/build_tracker.py` ausführen, damit Tracker und Daten gleich bleiben.
+Nur für die Pflege im Repo, nicht im Chat: Der Katalog wird aus `tools/levers_src.py` im Plugin-Hauptordner erzeugt. Neue Hebel dort ergänzen, dann `python3 tools/levers_src.py`, `python3 tools/build_tracker.py` und `python3 tools/sync_skills.py` ausführen, damit Tracker, Daten und die Kopien in den Skill-Ordnern gleich bleiben.

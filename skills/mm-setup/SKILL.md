@@ -5,7 +5,9 @@ description: Richtet das persönliche Miles & More Cockpit ein und hält es aktu
 
 # Setup: persönliches Miles & More Cockpit
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_PLUGIN_ROOT}/references/output.md` lesen und anwenden. Kontext laut `${CLAUDE_PLUGIN_ROOT}/references/profile.md`.
+**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden. Kontext laut `${CLAUDE_SKILL_DIR}/references/profile.md`.
+
+**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
 
 Ziel: In wenigen Minuten ein fertiges Cockpit mit dem echten Stand des Nutzers. **Nie erfundene, geschätzte oder Beispielwerte eintragen.** Was nicht sicher abgelesen oder genannt wurde, bleibt leer und wird genannt.
 
@@ -18,18 +20,18 @@ Tempo-Regeln:
 ## 1. Cockpit anlegen (ohne Rückfrage)
 
 **claude.ai mit Artifact-Tools:**
-1. `list_artifacts` mit query „Miles & More Cockpit“, danach mit „Miles & More Status-Tracker“ (alter Name). Gibt es ein eigenes, dieses nehmen und auf die aktuelle Version bringen (Schritt 3).
-2. Sonst neu: `publish_files` mit `${CLAUDE_PLUGIN_ROOT}/tracker/index.html` als `index.html`, Titel „Miles & More Cockpit“, Icon „chart“.
+1. `list_artifacts` mit query „Miles & More Cockpit“, danach mit „Miles & More Status-Tracker“ (alter Name). **Nur Einträge mit `mine` zählen.** Ein Cockpit, das jemand anderes geteilt hat (`shared`), nie verwenden, nie lesen und nie überschreiben. Es gehört der anderen Person und enthält deren Daten. Gibt es ein eigenes, dieses nehmen und auf die aktuelle Version bringen: `get_artifact` für `version`, dann `publish_files` mit `slug`, `base_version` und `${CLAUDE_SKILL_DIR}/assets/cockpit.html` als `index.html`. Die gespeicherten Daten bleiben dabei erhalten. Weiter mit Schritt 3.
+2. Sonst neu: `publish_files` mit `${CLAUDE_SKILL_DIR}/assets/cockpit.html` als `index.html`, Titel „Miles & More Cockpit“, Icon „chart“. Lehnt `publish_files` die Datei ab, den Inhalt der Datei lesen und mit `publish_version` (gleicher Titel und Icon) anlegen.
 3. Danach `read_declaration` und `declare_capabilities` mit:
    ```json
    {"db":{"rules":[{"path":"","read":"owner","write":"owner"}]},
     "sample":{"images":true},
     "mcp":{"servers":[{"server":"seats-aero","tools":["get_flights"]}]}}
    ```
-   `db` speichert den Stand, `sample` erlaubt den Screenshot-Import unter „Profil & Kontostand“, `mcp` die Prämiensuche. Heißt der Seats.aero Connector im Konto anders, den Namen anpassen.
+   `db` speichert den Stand nur für den Besitzer, `sample` erlaubt den Screenshot-Import unter „Profil & Kontostand“, `mcp` die Prämiensuche. Heißt der Seats.aero Connector im Konto anders, den Namen anpassen.
 4. Ein neues Cockpit ist leer und zeigt nur eine Anleitung.
 
-**Claude Code oder ohne Artifact-Tools:** `${CLAUDE_PLUGIN_ROOT}/tracker/index.html` in den Arbeitsordner kopieren und zum Öffnen im Browser anbieten. Daten kommen per Sicherungstext (Schritt 5). Die Tools für Screenshot, Suche und Fragen laufen dort nicht, die Rechner schon.
+**Claude Code oder ohne Artifact-Tools:** `${CLAUDE_SKILL_DIR}/assets/cockpit.html` in den Arbeitsordner kopieren und zum Öffnen im Browser anbieten. Daten kommen per Sicherungstext (Schritt 5). Die Tools für Screenshot, Suche und Fragen laufen dort nicht, die Rechner schon.
 
 Dem Nutzer in einem Satz sagen, dass das Cockpit angelegt ist, dann direkt Schritt 2.
 
