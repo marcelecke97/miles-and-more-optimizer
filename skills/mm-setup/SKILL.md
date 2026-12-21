@@ -95,6 +95,7 @@ Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden 
   "cardMiles": 0,
   "entries": [],
   "levers": { "done": {} },
+  "history": [],
   "started": true,
   "source": "Screenshot TT.MM.JJJJ"
 }
@@ -107,9 +108,10 @@ Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden 
 - `profile.cardExchangeUsed`: genutzte 5.000er-Pakete dieses Jahr (0 bis 5).
 - `profile.cardPlan`: `status`, wenn von Gold zur Statuskarte gewechselt werden soll, sonst `""`. Das Cockpit zeigt dann automatisch die neue Karte, sobald der Status eingetragen ist.
 - `baseline`: nur bereits gutgeschriebene Werte des laufenden Jahres.
+- `history`: Rückblicke abgeschlossener Jahre, schreibt das Cockpit beim Jahreswechsel selbst. Nicht verändern.
 - `levers.done`: erledigte Optimierungen `{ "<id>": "<Datum>" }`, IDs aus `data/mm-levers.json`. Nur abhaken, was der Nutzer bestätigt.
 
-**claude.ai:** Erst `db_get` (Pfad `tracker/state`). Ist schon ein Stand da: Kontostand und Profil aktualisieren, Einträge und Haken behalten. Dann `db_write` (merge, mit `ifVersion`) plus `"updatedAt"`.
+**claude.ai:** Erst `db_get` (Pfad `tracker/state`). Ist schon ein Stand da: Kontostand und Profil aktualisieren, Einträge, Haken und `history` behalten. Ist `year` älter als das laufende Jahr, den Nutzer bitten, das Cockpit einmal zu öffnen und den Jahreswechsel zu bestätigen. Erst danach den neuen Kontostand eintragen, sonst landen die neuen Werte im alten Jahr. Dann `db_write` (merge, mit `ifVersion`) plus `"updatedAt"`.
 
 **Sonst:** Den vollständigen Zustand als JSON in einem Codeblock ausgeben: Cockpit öffnen → Flugbuch & Daten → „Sicherung und Übertragung“ → Text einfügen → „Einspielen“.
 

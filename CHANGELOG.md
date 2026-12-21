@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0 (21.12.2026)
+- Jahreswechsel im Cockpit: Beim ersten Öffnen im neuen Jahr fragt ein Dialog, ob umgestellt werden soll. Mit Rückblick auf das Vorjahr (Points, QP, HCP, Flüge, Status).
+- Beim Wechsel: Points, QP und HCP auf 0, erreichter Status wird mit Gültigkeit Ende Februar des übernächsten Jahres übernommen, Kartentausch wieder frei. Meilen, Kartenmeilen, Flugbuch und Profil bleiben.
+- „Später“ blendet oben den Hinweis „Jahreswechsel offen“ ein. Rückblicke bleiben unter „Profil & Kontostand“ abrufbar.
+- Gültigkeitsdatum wird berechnet statt fest „28.02.“ (Schaltjahr 2028).
+- Datum nach lokaler Zeit statt UTC.
+- Leeres Cockpit verweist auf `/mmsetup` und „Sicherung und Übertragung“.
+- Regeln zum Jahreswechsel in `data/mm-rules.json`.
+
 ## 3.0.0 (16.11.2026)
 - Neuer Befehl `/mmsetup`: Cockpit sofort anlegen, eine gebündelte Frage-Runde, Kontostand per Screenshot oder Browser, Bestätigung, fertig.
 - Tracker wird zum **Miles & More Cockpit** im Miles & More Farbschema mit sechs Reitern: Dashboard, Flugbuch & Daten, Kreditkarten, Tools, Meilen optimieren, Quick Guide.
