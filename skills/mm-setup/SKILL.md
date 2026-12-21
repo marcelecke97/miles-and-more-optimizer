@@ -1,88 +1,90 @@
 ---
 name: mm-setup
-description: Richtet das persönliche Miles & More Cockpit ein und hält es aktuell - legt das Cockpit an (Mein Stand, Jetzt tun, Flug buchen), übernimmt den echten Kontostand per Screenshot oder Browser-Login (Claude liest nur ab), fragt Profil und Kreditkarte ab und trägt optional geplante und geflogene Flüge ein. Verwenden bei /mmsetup, "Richte mein Miles & More Cockpit ein", "Richte meinen Tracker ein", "Kontostand übernehmen", "Cockpit aktualisieren" oder beim ersten Einsatz des Plugins.
+description: Sets up the personal Miles & More cockpit and keeps it current - creates the cockpit (My status, Do now, Book a flight), takes over the real balance via screenshot or browser login (Claude only reads), asks for profile and credit card and optionally enters planned and flown flights. Use for /mmsetup, "Set up my Miles & More cockpit", "Richte mein Miles & More Cockpit ein", "Set up my tracker", "Update my balance", "Kontostand übernehmen" or on first use of the plugin.
 ---
 
-# Setup: persönliches Miles & More Cockpit
+# Setup: personal Miles & More cockpit
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden. Kontext laut `${CLAUDE_SKILL_DIR}/references/profile.md`.
+**Output:** Before answering, read and apply `${CLAUDE_SKILL_DIR}/references/output.md`. Context as per `${CLAUDE_SKILL_DIR}/references/profile.md`.
 
-**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+**Files:** All paths in this skill are relative to its own folder (`${CLAUDE_SKILL_DIR}`). In the Claude chat this folder lives in the sandbox, so the files are there even without the plugin's main folder.
 
-Ziel: In wenigen Minuten ein fertiges Cockpit mit dem echten Stand des Nutzers. **Nie erfundene, geschätzte oder Beispielwerte eintragen.** Was nicht sicher abgelesen oder genannt wurde, bleibt leer und wird genannt.
+**Language:** Talk to the user in the language they write in (English or German). The cockpit is English by default and has an EN/DE toggle. Write the user's language into the state as `profile.lang` (`en` or `de`), so the cockpit opens in it.
 
-Tempo-Regeln:
-- Sofort loslegen. Das Cockpit wird ohne Rückfrage angelegt.
-- Alle Fragen einer Runde gebündelt in **einem** AskUserQuestion-Aufruf (bis zu vier Fragen), nie einzeln nacheinander.
-- Hat der Nutzer schon Screenshots angehängt oder Werte genannt, diese sofort nutzen und nicht noch einmal fragen.
-- Insgesamt höchstens zwei Frage-Runden vor dem Bestätigen.
+Goal: a finished cockpit with the user's real figures in a few minutes. **Never enter invented, estimated or sample values.** What was not read or stated with certainty stays empty and is named.
 
-## 1. Cockpit anlegen (ohne Rückfrage)
+Pace rules:
+- Start immediately. The cockpit is created without asking first.
+- Ask all questions of a round together in **one** AskUserQuestion call (up to four questions), never one by one.
+- If the user already attached screenshots or stated values, use them straight away and do not ask again.
+- At most two rounds of questions before confirmation.
 
-**claude.ai mit Artifact-Tools:**
-1. `list_artifacts` mit query „Miles & More Cockpit“, danach mit „Miles & More Status-Tracker“ (alter Name). **Nur Einträge mit `mine` zählen.** Ein Cockpit, das jemand anderes geteilt hat (`shared`), nie verwenden, nie lesen und nie überschreiben. Es gehört der anderen Person und enthält deren Daten. Gibt es ein eigenes, dieses nehmen und auf die aktuelle Version bringen: `get_artifact` für `version`, dann `publish_files` mit `slug`, `base_version` und `${CLAUDE_SKILL_DIR}/assets/cockpit.html` als `index.html`. Die gespeicherten Daten bleiben dabei erhalten. Weiter mit Schritt 3.
-2. Sonst neu: `publish_files` mit `${CLAUDE_SKILL_DIR}/assets/cockpit.html` als `index.html`, Titel „Miles & More Cockpit“, Icon „chart“. Lehnt `publish_files` die Datei ab, den Inhalt der Datei lesen und mit `publish_version` (gleicher Titel und Icon) anlegen.
-3. Danach `read_declaration` und `declare_capabilities` mit:
+## 1. Create the cockpit (no questions)
+
+**claude.ai with artifact tools:**
+1. `list_artifacts` with query “Miles & More Cockpit”, then with “Miles & More Status-Tracker” (old name). **Only entries marked `mine` count.** Never use, read or overwrite a cockpit someone else shared (`shared`). It belongs to the other person and holds their data. If there is one of their own, take it and bring it to the current version: `get_artifact` for `version`, then `publish_files` with `slug`, `base_version` and `${CLAUDE_SKILL_DIR}/assets/cockpit.html` as `index.html`. The stored data stays. Continue with step 3.
+2. Otherwise create a new one: `publish_files` with `${CLAUDE_SKILL_DIR}/assets/cockpit.html` as `index.html`, title “Miles & More Cockpit”, icon “chart”. If `publish_files` rejects the file, read the file content and create it with `publish_version` (same title and icon).
+3. Then `read_declaration` and `declare_capabilities` with:
    ```json
    {"db":{"rules":[{"path":"","read":"owner","write":"owner"}]},
     "sample":{"images":true},
     "mcp":{"servers":[{"server":"seats-aero","tools":["get_flights"]}]}}
    ```
-   `db` speichert den Stand nur für den Besitzer, `sample` erlaubt den Screenshot-Import unter „Profil & Kontostand“, `mcp` die Prämiensuche. Heißt der Seats.aero Connector im Konto anders, den Namen anpassen.
-4. Ein neues Cockpit ist leer und zeigt nur eine Anleitung.
+   `db` stores the state for the owner only, `sample` allows the screenshot import under “Profile & balance”, `mcp` the award search. If the Seats.aero connector has a different name in the account, adjust the name.
+4. A new cockpit is empty and only shows instructions.
 
-**Claude Code oder ohne Artifact-Tools:** `${CLAUDE_SKILL_DIR}/assets/cockpit.html` in den Arbeitsordner kopieren und zum Öffnen im Browser anbieten. Daten kommen per Sicherungstext (Schritt 5). Die Tools für Screenshot, Suche und Fragen laufen dort nicht, die Rechner schon.
+**Claude Code or without artifact tools:** Copy `${CLAUDE_SKILL_DIR}/assets/cockpit.html` into the working folder and offer to open it in the browser. Data arrives via backup text (step 5). The tools for screenshot, search and questions do not run there, the calculators do.
 
-Dem Nutzer in einem Satz sagen, dass das Cockpit angelegt ist, dann direkt Schritt 2.
+Tell the user in one sentence that the cockpit is created, then go straight to step 2.
 
-## 2. Eine Frage-Runde
+## 2. One round of questions
 
-Ein AskUserQuestion-Aufruf mit diesen Fragen (weglassen, was schon bekannt ist):
+One AskUserQuestion call with these questions (leave out what is already known):
 
-1. **Kontostand übernehmen** (Header „Kontostand“):
-   - „Screenshot hochladen (empfohlen)“: 1 bis 3 Bilder aus der Miles & More App oder von miles-and-more.com, Startseite und Statusseite.
-   - „Login im Browser“: Claude öffnet miles-and-more.com, du loggst dich selbst ein, Claude liest nur ab. Nur anbieten, wenn ein Browser-Tool vorhanden ist.
-   - „Später selbst eintragen“: im Cockpit über „Profil & Kontostand“ (selbst eintragen oder Screenshot).
-2. **Kreditkarte** (Header „Karte“): keine / MyFlex / Blue / Gold / Gold Business / Statuskarte (FTL, Senator, HON). Davon hängen Kartentausch, Willkommensbonus und das Kreditkarten-Cockpit ab.
-3. **Heimatflughafen** (Header „Flughafen“): zwei bis drei naheliegende Optionen, falls bekannt, sonst Freitext über „Other“.
-4. **Geplante Flüge** (Header „Flüge“): „Ja, ich schicke Buchungen“ / „Später“.
+1. **Take over the balance** (header “Balance”):
+   - “Upload screenshot (recommended)”: 1 to 3 images from the Miles & More app or miles-and-more.com, home page and status page.
+   - “Login in the browser”: Claude opens miles-and-more.com, you log in yourself, Claude only reads. Offer only if a browser tool is available.
+   - “Enter it myself later”: in the cockpit under “Profile & balance” (enter it or use a screenshot).
+2. **Credit card** (header “Card”): none / MyFlex / Blue / Gold / Gold Business / status card (FTL, Senator, HON). Miles exchange, welcome bonus and the credit card section depend on it.
+3. **Home airport** (header “Airport”): two or three likely options if known, otherwise free text via “Other”.
+4. **Planned flights** (header “Flights”): “Yes, I will send bookings” / “Later”.
 
-Antwortet der Nutzer nicht (unbeaufsichtigter Lauf), Screenshot-Weg annehmen und das oben im Text sagen.
+If the user does not answer (unattended run), assume the screenshot route and say so at the top of the text.
 
-## 3. Kontostand ablesen
+## 3. Read the balance
 
-**Screenshot:** Um App-Startseite (Meilen, Points, Status) und Statusseite (Points, QP, HON Circle Points, gültig bis) bitten. Unscharfe Zahlen nicht raten, nachfragen.
+**Screenshot:** Ask for the app home page (miles, Points, status) and the status page (Points, QP, HON Circle Points, valid until). Do not guess blurry numbers, ask. Screenshots may be in German or English.
 
 **Browser:**
-1. Vorher den passenden Browser-Skill laden (`chrome-browser` oder `built-in-browser`).
-2. https://www.miles-and-more.com öffnen: „Bitte logge dich jetzt selbst ein und sag Bescheid.“
-3. **Nie** nach Passwort, PIN, Servicekartennummer oder 2FA-Code fragen und nichts davon eintippen.
-4. Nur lesen: Kontoübersicht, Statusseite, Kontoauszug des Jahres, „Aktuelle Buchungen“.
-5. Nichts anklicken, was etwas auslöst: kein Meilentausch, keine Buchung, keine Upgrade-Anfrage, keine Profiländerung, keine Downloads.
+1. Load the matching browser skill first (`chrome-browser` or `built-in-browser`).
+2. Open https://www.miles-and-more.com: “Please log in yourself now and let me know.”
+3. **Never** ask for a password, PIN, service card number or 2FA code and never type any of them.
+4. Read only: account overview, status page, statement of the year, “Current bookings”.
+5. Click nothing that triggers something: no miles exchange, no booking, no upgrade request, no profile change, no downloads.
 
-Abzulesen: Qualifikationsjahr, aktueller Status, Status gültig bis, Points, QP, HON Circle Points, Meilenstand, Vorname (nur aus der Begrüßung).
+To read: qualification year, current status, status valid until, Points, QP, HON Circle Points, miles balance, first name (from the greeting only).
 
-Bei Gold oder Gold Business ohne Status in derselben Antwort kurz fragen, ob der Wechsel zur Frequent Traveller Karte geplant ist, sobald der Status steht (5,41 statt 11,50 € pro Monat). Bei Kartenbesitz nach Kartenumsatz-Meilen und genutztem Kartentausch fragen, ungefähr reicht.
+For Gold or Gold Business without status, briefly ask in the same answer whether a switch to the Frequent Traveller card is planned once status is reached (€5.41 instead of €11.50 a month). For card holders ask for card spend miles and miles exchange used, roughly is enough.
 
-## 4. Bestätigen lassen
+## 4. Get confirmation
 
-Eine Tabelle, bevor geschrieben wird:
+One table before anything is written:
 
-| Feld | Wert | Quelle |
+| Field | Value | Source |
 |---|---|---|
-| Vorname | ‹Wert› | ‹Bild, Seite oder „von dir“› |
-| Heimatflughafen | ‹Wert› | |
-| Status / gültig bis | ‹Wert› | |
-| Qualifikationsjahr | ‹Wert› | |
-| Points / QP / HCP | ‹Werte› | |
-| Meilenstand | ‹Wert› | |
-| Kreditkarte / Kartenmeilen / Tausch genutzt | ‹Werte oder „fehlt“› | |
+| First name | ‹value› | ‹image, page or “from you”› |
+| Home airport | ‹value› | |
+| Status / valid until | ‹value› | |
+| Qualification year | ‹value› | |
+| Points / QP / HCP | ‹values› | |
+| Miles balance | ‹value› | |
+| Credit card / card miles / exchange used | ‹values or “missing”› | |
 
-Darunter **Fehlt:** Liste. Dann: „Passt das? Soll ich es eintragen?“
+Below it a **Missing:** list. Then: “Is that right? Shall I enter it?”
 
-## 5. Ins Cockpit schreiben
+## 5. Write into the cockpit
 
-Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden nur bestätigte:
+State in the document `tracker/state`. Values are placeholders, only confirmed ones are entered:
 
 ```json
 {
@@ -91,7 +93,7 @@ Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden 
   "status": "BASE",
   "statusValidUntil": "",
   "target": "FTL",
-  "profile": { "name": "", "home": "", "card": "", "cardNew": false, "cardExchangeUsed": 0, "cardPlan": "" },
+  "profile": { "name": "", "home": "", "card": "", "cardNew": false, "cardExchangeUsed": 0, "cardPlan": "", "lang": "en" },
   "baseline": { "p": 0, "q": 0, "h": 0 },
   "miles": 0,
   "cardMiles": 0,
@@ -99,58 +101,59 @@ Zustand im Dokument `tracker/state`. Werte sind Platzhalter, eingetragen werden 
   "levers": { "done": {} },
   "history": [],
   "started": true,
-  "source": "Screenshot TT.MM.JJJJ"
+  "source": "Screenshot DD/MM/YYYY"
 }
 ```
 
-- `status`: `BASE` (Member), `FTL`, `SEN`, `HON`. `target`: nächster Status über dem aktuellen, bei HON `SEN` zur Requalifikation.
-- `statusValidUntil`: ISO-Datum.
-- `profile.card`: `none`, `myflex`, `blue`, `gold`, `gold_business`, `status`, `other` oder `""`.
-- `profile.cardNew`: true, wenn in den letzten 12 Monaten keine Miles & More Karte der Deutschen Bank.
-- `profile.cardExchangeUsed`: genutzte 5.000er-Pakete dieses Jahr (0 bis 5).
-- `profile.cardPlan`: `status`, wenn von Gold zur Statuskarte gewechselt werden soll, sonst `""`. Das Cockpit zeigt dann automatisch die neue Karte, sobald der Status eingetragen ist.
-- `baseline`: nur bereits gutgeschriebene Werte des laufenden Jahres.
-- `history`: Rückblicke abgeschlossener Jahre, schreibt das Cockpit beim Jahreswechsel selbst. Nicht verändern.
-- `levers.done`: erledigte Optimierungen `{ "<id>": "<Datum>" }`, IDs aus `data/mm-levers.json`. Nur abhaken, was der Nutzer bestätigt.
+- `status`: `BASE` (member), `FTL`, `SEN`, `HON`. `target`: next status above the current one, for HON `SEN` for requalification.
+- `statusValidUntil`: ISO date.
+- `profile.card`: `none`, `myflex`, `blue`, `gold`, `gold_business`, `status`, `other` or `""`.
+- `profile.cardNew`: true if no Miles & More card from Deutsche Bank in the last 12 months.
+- `profile.cardExchangeUsed`: 5,000-mile packages used this year (0 to 5).
+- `profile.cardPlan`: `status` if the user wants to switch from Gold to the status card, otherwise `""`. The cockpit then shows the new card automatically once the status is entered.
+- `profile.lang`: `en` or `de`, the language of the cockpit. Keep an existing value unless the user asks to change it.
+- `baseline`: only values already credited in the current year.
+- `history`: reviews of completed years, the cockpit writes them itself at the year change. Do not change.
+- `levers.done`: completed optimisations `{ "<id>": "<date>" }`, ids from `data/mm-levers.json`. Only tick what the user confirms.
 
-**claude.ai:** Erst `db_get` (Pfad `tracker/state`). Ist schon ein Stand da: Kontostand und Profil aktualisieren, Einträge, Haken und `history` behalten. Ist `year` älter als das laufende Jahr, den Nutzer bitten, das Cockpit einmal zu öffnen und den Jahreswechsel zu bestätigen. Erst danach den neuen Kontostand eintragen, sonst landen die neuen Werte im alten Jahr. Dann `db_write` (merge, mit `ifVersion`) plus `"updatedAt"`.
+**claude.ai:** First `db_get` (path `tracker/state`). If a state already exists: update balance and profile, keep entries, ticks and `history`. If `year` is older than the current year, ask the user to open the cockpit once and confirm the year change. Only then enter the new balance, otherwise the new values land in the old year. Then `db_write` (merge, with `ifVersion`) plus `"updatedAt"`.
 
-**Sonst:** Den vollständigen Zustand als JSON in einem Codeblock ausgeben: Cockpit öffnen → „Profil & Kontostand“ → „Sicherung und Übertragung“ → Text einfügen → „Einspielen“.
+**Otherwise:** Output the complete state as JSON in a code block: open the cockpit → “Profile & balance” → “Backup and transfer” → paste the text → “Restore”.
 
-## 6. Optional: Flüge
+## 6. Optional: flights
 
-**Geplante Flüge** aus „Aktuelle Buchungen“, Buchungsbestätigungen oder Angaben. **Jede Teilstrecke einzeln mit der durchführenden Airline**, weil nur Lufthansa Group und Miles & More Airlines QP bringen.
+**Planned flights** from “Current bookings”, booking confirmations or statements. **Every segment separately with the operating airline**, because only Lufthansa Group and Miles & More airlines earn QP.
 
 ```json
-{"id":"<zufällig 8 Zeichen>","kind":"flight","date":"2026-12-05","route":"HAM-MUC-JFK","cabin":"Y",
+{"id":"<random 8 characters>","kind":"flight","date":"2026-12-05","route":"HAM-MUC-JFK","cabin":"Y",
  "segments":[{"from":"HAM","to":"MUC","airline":"LH","region":"cont"},{"from":"MUC","to":"JFK","airline":"LH","region":"inter"}],
  "ticketAirline":"LH","fare":0,"co2":0,"green":false,"mm":true,"milesOverride":null,"state":"planned"}
 ```
 
-- `region`: `cont` innerhalb einer Miles & More Region, `inter` zwischen Regionen.
-- Airline-Codes: LH, LH-City, LX, OS, SN, EN, OU, LO, AZ, 4Y, EW, LG, WK (mit QP) sowie UA, AC, NH, CA, SQ, TK, TP, TG, SA-OTHER (nur Points).
-- `fare`: Flugpreis ohne Steuern, bei Hin- und Rückflug auf einem Ticket nur bei einer Richtung. Unbekannt: 0.
-- `state`: `planned`. Geflogen, aber nicht gutgeschrieben: `flown`. Gutgeschriebene Flüge nicht anlegen, sie stecken in `baseline`.
+- `region`: `cont` within one Miles & More region, `inter` between regions.
+- Airline codes: LH, LH-City, LX, OS, SN, EN, OU, LO, AZ, 4Y, EW, LG, WK (with QP) and UA, AC, NH, CA, SQ, TK, TP, TG, SA-OTHER (Points only).
+- `fare`: fare excl. taxes, for a return on one ticket for one direction only. Unknown: 0.
+- `state`: `planned`. Flown but not credited: `flown`. Do not create credited flights, they are in `baseline`.
 
-**Bereits geflogene Segmente des Jahres** (optional, z. B. aus einem Flighty-Screenshot „Top Airlines“) als Zählung:
+**Segments already flown this year** (optional, e.g. from a Flighty “Top airlines” screenshot) as a count:
 
 ```json
-"flightStats": {"year": 2026, "lh": 0, "group": 0, "star": 0, "none": 0, "source": "Flighty TT.MM.", "asOf": "JJJJ-MM-TT"}
+"flightStats": {"year": 2026, "lh": 0, "group": 0, "star": 0, "none": 0, "source": "Flighty DD/MM", "asOf": "YYYY-MM-DD"}
 ```
 
-`lh` = Lufthansa, `group` = übrige Lufthansa Group und QP-Airlines, `star` = Star Alliance Partner (nur Points), `none` = zählt nicht (z. B. Ryanair, Vueling, SAS seit 2024 nicht mehr Star Alliance). Unsichere Zuordnungen nennen.
+`lh` = Lufthansa, `group` = other Lufthansa Group and QP airlines, `star` = Star Alliance partners (Points only), `none` = does not count (e.g. Ryanair, Vueling, SAS no longer Star Alliance since 2024). Name uncertain assignments.
 
-Vor dem Schreiben die Flüge als kurze Liste zeigen und bestätigen lassen. Dubletten (gleiches Datum und gleiche Strecke) nicht doppelt anlegen.
+Before writing, show the flights as a short list and get confirmation. Do not create duplicates (same date and same route).
 
-## 7. Abschluss
+## 7. Wrap-up
 
-- Ein Satz zum Ergebnis, z. B. „Mit deinen Flügen erreichst du Frequent Traveller am 12.12.“
-- Kleine Grafik laut `references/output.md`: Points und QP gegen die Zielschwelle.
-- Kurz die drei Bereiche nennen: Mein Stand, Jetzt tun, Flug buchen. Hilfe über „?“ oben rechts.
-- Ein nächster Schritt, der zum Profil passt, z. B. Kartentausch, Willkommensbonus oder „Was kann ich noch optimieren?“.
+- One sentence on the result, e.g. “With your flights you reach Frequent Traveller on 12/12.”
+- Small chart as per `references/output.md`: Points and QP against the target threshold.
+- Name the three areas briefly: My status, Do now, Book a flight. Help via “?” at the top right. The EN/DE switch sits next to it.
+- One next step that fits the profile, e.g. miles exchange, welcome bonus or “What else can I optimise?”.
 
-## Datenschutz
+## Privacy
 
-- Nicht übernehmen oder wiederholen: Servicekartennummer, Kreditkartennummer, Adresse, Geburtsdatum, Buchungscodes. Stehen sie auf einem Screenshot, ignorieren.
-- Nur den Vornamen speichern.
-- Keine Werte im Gedächtnis speichern, außer der Nutzer bittet ausdrücklich darum.
+- Do not take over or repeat: service card number, credit card number, address, date of birth, booking codes. If they are on a screenshot, ignore them.
+- Store the first name only.
+- Do not store values in memory unless the user explicitly asks.

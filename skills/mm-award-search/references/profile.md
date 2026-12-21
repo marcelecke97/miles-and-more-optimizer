@@ -1,31 +1,31 @@
-# Nutzerprofil: woher die Skills den Kontext holen
+# User profile: where the skills get their context
 
-Das Plugin kennt den Nutzer nicht von selbst. Jeder Skill, der Status, Heimatflughafen oder Kreditkarte braucht, holt den Kontext in dieser Reihenfolge:
+The plugin does not know the user by itself. Every skill that needs status, home airport or credit card gets the context in this order:
 
-1. **Aus dem eigenen Tracker** (claude.ai mit Artifact-Tools): `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“), nur Einträge mit `mine` (nie ein geteiltes Cockpit einer anderen Person), dann `db_get` mit dessen slug und Pfad `tracker/state`. Relevante Felder:
-   - `status` (`BASE`, `FTL`, `SEN`, `HON`) und `statusValidUntil`
-   - `profile.name`, `profile.home` (Heimatflughafen), `profile.card`, `profile.cardPlan`
-   - `baseline` (Points, QP, HCP im Konto), `miles`, `cardMiles`
-   - `entries`: Flüge und Gutschriften mit `state` `planned`, `flown` (geflogen, nicht gutgeschrieben) oder `credited` (im Archiv, Werte stecken schon in `baseline`)
-   - `levers.done` (erledigte Optimierungen), `flightStats` (geflogene Segmente nach Airline-Gruppe)
-   - `history`: ein Rückblick je abgeschlossenem Jahr (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). Ist `year` im Zustand älter als das laufende Jahr, steht der Jahreswechsel noch aus: Werte als Vorjahr behandeln und auf den Jahreswechsel im Cockpit hinweisen.
-2. **Aus einem eingefügten Tracker-Export** (JSON mit `state` und `summary`).
-3. **Aus dem Gespräch:** was der Nutzer in dieser Unterhaltung gesagt hat.
-4. **Nachfragen**, aber nur, was für die Antwort wirklich nötig ist. Höchstens zwei Fragen.
-5. **Annahme**, wenn eine Frage den Fluss stört: dann klar markiert, z. B. „Annahme: ohne Status, Faktor 4“.
+1. **From the user's own tracker** (claude.ai with artifact tools): `list_artifacts` with query “Miles & More Cockpit” (old name: “Miles & More Status-Tracker”), only entries marked `mine` (never a cockpit shared by someone else), then `db_get` with its slug and path `tracker/state`. Relevant fields:
+   - `status` (`BASE`, `FTL`, `SEN`, `HON`) and `statusValidUntil`
+   - `profile.name`, `profile.home` (home airport), `profile.card`, `profile.cardPlan`, `profile.lang` (`en` or `de`, language of the cockpit)
+   - `baseline` (Points, QP, HCP in the account), `miles`, `cardMiles`
+   - `entries`: flights and credits with `state` `planned`, `flown` (flown, not credited) or `credited` (in the archive, values already in `baseline`)
+   - `levers.done` (completed optimisations), `flightStats` (flown segments by airline group)
+   - `history`: one review per completed year (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). If `year` in the state is older than the current year, the year change is still pending: treat the values as last year's and point to the year change in the cockpit.
+2. **From a pasted tracker export** (JSON with `state` and `summary`).
+3. **From the conversation:** what the user said in this chat.
+4. **Ask**, but only what the answer really needs. At most two questions.
+5. **Assume**, if a question would break the flow: then mark it clearly, e.g. “Assumption: no status, factor 4”.
 
-Gibt es kein Cockpit, einmal am Ende der Antwort `/mmsetup` anbieten: „Soll ich dir dein persönliches Miles & More Cockpit einrichten?“
+If there is no cockpit, offer `/mmsetup` once at the end of the answer: “Shall I set up your personal Miles & More cockpit?”
 
-## Was davon abhängt
+## What depends on what
 
-| Feld | Wofür | Wenn unbekannt |
+| Field | Used for | If unknown |
 |---|---|---|
-| Status am Flugdatum | Meilenfaktor (4 ohne Status, 6 bzw. 5 mit Status) | Fragen oder mit 4 rechnen und 6 als Vergleich nennen |
-| Heimatflughafen | Zubringer, Abflughafen-Vergleich | Fragen. Prämiensuche trotzdem ab FRA, MUC, ZRH, VIE |
-| Kreditkarte | Kartentausch, Willkommensbonus | Hebel nennen, aber als „mit Gold- oder Statuskarte“ kennzeichnen |
-| Ziel-Status | Statusplanung | Nächster Status über dem aktuellen |
-| Wer zahlt Tickets und Extras | Buchungs-Check | Fragen oder „Annahme: Firma zahlt Ticket, du zahlst Extras“ |
+| Status on the flight date | Miles factor (4 without status, 6 or 5 with status) | Ask, or calculate with 4 and name 6 for comparison |
+| Home airport | Feeders, departure airport comparison | Ask. Award search still works from FRA, MUC, ZRH, VIE |
+| Credit card | Miles exchange, welcome bonus | Name the actions but label them “with a Gold or status card” |
+| Target status | Status planning | Next status above the current one |
+| Who pays tickets and extras | Booking check | Ask, or “Assumption: company pays the ticket, you pay extras” |
 
-## Ansprache
+## Tone
 
-Den Nutzer mit „du“ ansprechen. Den Vornamen aus `profile.name` nur zur Begrüßung nutzen, nicht in jedem Satz. Antworten in der Sprache des Nutzers, Beträge in Euro (siehe `output.md`).
+Address the user directly. Use the first name from `profile.name` only for the greeting, not in every sentence. Answer in the user's language, amounts in euros (see `output.md`).

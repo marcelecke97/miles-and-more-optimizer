@@ -1,53 +1,61 @@
 # Changelog
 
-## 3.3.0 (21.12.2026)
-- Setup für Kollegen: Die Skills finden ihre Dateien jetzt auch im Claude-Chat. Jeder Skill-Ordner enthält eine Kopie von `references/`, `data/` und beim Setup die Cockpit-Vorlage (`skills/mm-setup/assets/cockpit.html`). Pfade über `${CLAUDE_SKILL_DIR}` statt `${CLAUDE_PLUGIN_ROOT}`.
-- Neues Skript `tools/sync_skills.py` hält die Kopien gleich (`--check` zum Prüfen).
-- Setup und Profil nutzen nur ein eigenes Cockpit (`mine`), nie ein geteiltes Cockpit einer anderen Person.
-- Setup aktualisiert ein vorhandenes Cockpit per `publish_files` mit `slug`, die Daten bleiben erhalten. Fallback auf `publish_version`, wenn eine Datei nicht angehängt werden kann.
-- README: Installation per ZIP, Update-Ablauf, Hinweis zu Pro und Claude Code, Pflege-Abschnitt.
-- Cockpit: Such-Beschreibung im Kopf der Seite, sonst unverändert.
+## 3.4.0 (21/12/2026)
+- English everywhere: repo, README, skills, references, rules, lever catalogue and cockpit are now written in British English.
+- Language toggle EN | DE in the cockpit header. English is the default. The choice is stored in `profile.lang` (and in the browser) and survives a reset and a backup restore.
+- Numbers, dates and currency follow the language (1,234 and 21/12/2026 in English, 1.234 and 21.12.2026 in German). The AI answers in the cockpit follow the language too.
+- Lever catalogue: English first, German under `de` for each lever. Category, effort and frequency are now ids (`status`, `earn`, `redeem`, `card`, `low`/`medium`/`high`). Maintained in `tools/levers_src.py` and `tools/levers_en.py`.
+- Setup asks for the language first and stores it as `profile.lang`. Skills answer in the language the user writes in.
+- Stored data stays valid. Free-text entries you made earlier keep the language you typed them in.
 
-## 3.2.0 (21.12.2026)
-- Cockpit vereinfacht: drei Bereiche statt sechs Reiter.
-  - **Mein Stand:** Ring, Status, Meilen mit Wert, Kreditkarte, Prognose. Segment-Kacheln und Jahresverlauf entfallen.
-  - **Jetzt tun:** Top 5 Hebel, Liste „Einmal einrichten“ (Shopping-Portal, Amazon, Payback, Kartentausch, App), Weg zum Status, Kartentausch und nächstes Kartenlevel. Alle 57 Hebel hinter „Alle Hebel anzeigen“.
-  - **Flug buchen:** Prämiensuche, Meilen oder bar, Verbindungsvergleich und „Meine Flüge“ als ein Ablauf in vier Schritten.
-  - Hilfe (früher Quick Guide) über „?“ oben rechts und in der Seitenleiste.
-  - Screenshot-Import und „Sicherung und Übertragung“ liegen jetzt unter „Profil & Kontostand“.
-  - Entfallen: Kartenvergleich aller Karten, „Frag Claude“, Jahresend-Check-Karte im Cockpit (bleibt als Skill), Filter im Flugbuch.
-- Skills von 9 auf 5 zusammengelegt: `mm-status` (Statusplaner und Jahresend-Check), `mm-flight` (Buchungs-Check, Meilen je Flug, Meilen oder bar, Buchungsregeln), `mm-award-search`, `mm-optimizations`, `mm-setup`.
-- Gespeicherte Daten bleiben unverändert. Ein zuletzt geöffneter alter Reiter wird auf den passenden neuen Bereich umgeleitet.
+## 3.3.0 (21/12/2026)
+- Setup for colleagues: the skills now find their files in the Claude chat as well. Each skill folder holds a copy of `references/`, `data/` and, for setup, the cockpit template (`skills/mm-setup/assets/cockpit.html`). Paths use `${CLAUDE_SKILL_DIR}` instead of `${CLAUDE_PLUGIN_ROOT}`.
+- New script `tools/sync_skills.py` keeps the copies identical (`--check` to verify).
+- Setup and profile only use your own cockpit (`mine`), never a shared cockpit of another person.
+- Setup updates an existing cockpit with `publish_files` and `slug`. Your data is kept. Fallback to `publish_version` if a file cannot be attached.
+- README: installation by ZIP, update steps, note on Pro and Claude Code, maintenance section.
+- Cockpit: search description in the page head, otherwise unchanged.
 
-## 3.1.0 (21.12.2026)
-- Jahreswechsel im Cockpit: Beim ersten Öffnen im neuen Jahr fragt ein Dialog, ob umgestellt werden soll. Mit Rückblick auf das Vorjahr (Points, QP, HCP, Flüge, Status).
-- Beim Wechsel: Points, QP und HCP auf 0, erreichter Status wird mit Gültigkeit Ende Februar des übernächsten Jahres übernommen, Kartentausch wieder frei. Meilen, Kartenmeilen, Flugbuch und Profil bleiben.
-- „Später“ blendet oben den Hinweis „Jahreswechsel offen“ ein. Rückblicke bleiben unter „Profil & Kontostand“ abrufbar.
-- Gültigkeitsdatum wird berechnet statt fest „28.02.“ (Schaltjahr 2028).
-- Datum nach lokaler Zeit statt UTC.
-- Leeres Cockpit verweist auf `/mmsetup` und „Sicherung und Übertragung“.
-- Regeln zum Jahreswechsel in `data/mm-rules.json`.
+## 3.2.0 (21/12/2026)
+- Cockpit simplified: three areas instead of six tabs.
+  - **My status:** ring, status, miles with value, credit card, forecast. Segment tiles and the year chart are gone.
+  - **Do now:** top 5 levers, "Set up once" list (shopping portal, Amazon, Payback, card exchange, app), path to status, card exchange and next card level. All 57 levers behind "Show all levers".
+  - **Book a flight:** award search, miles or cash, connection comparison and "My flights" as one four-step flow.
+  - Help (formerly Quick Guide) via "?" at the top right and in the side bar.
+  - Screenshot import and "Backup and transfer" moved to "Profile & balance".
+  - Removed: comparison of all cards, "Ask Claude", year-end check card in the cockpit (stays as a skill), filters in the flight log.
+- Skills reduced from 9 to 5: `mm-status` (status planner and year-end check), `mm-flight` (booking check, miles per flight, miles or cash, booking rules), `mm-award-search`, `mm-optimizations`, `mm-setup`.
+- Stored data is unchanged. A previously opened old tab is redirected to the matching new area.
 
-## 3.0.0 (16.11.2026)
-- Neuer Befehl `/mmsetup`: Cockpit sofort anlegen, eine gebündelte Frage-Runde, Kontostand per Screenshot oder Browser, Bestätigung, fertig.
-- Tracker wird zum **Miles & More Cockpit** im Miles & More Farbschema mit sechs Reitern: Dashboard, Flugbuch & Daten, Kreditkarten, Tools, Meilen optimieren, Quick Guide.
-- Dashboard: Ring mit Points, QP und HCP (nur Kontostand), Kacheln ohne Dopplungen, Kreditkarte mit automatischem Wechsel zur Statuskarte, Prognose mit „erreicht“-Anzeige, Jahresverlauf mit durchgezogener Linie bis heute.
-- Flugbuch: Filter, Status geplant, geflogen und gutgeschrieben, Archiv mit „Zurückholen“, geflogene Segmente nach Airline-Gruppe.
-- Kreditkarten-Cockpit: Kartenvergleich (MyFlex bis HON Circle), Kartentausch-Fortschritt, Nutzungstipps, nächstes Kartenlevel mit Bewertung.
-- Tools: Plugin-Workflows mit Eingabe im Cockpit, Screenshot-Setup, Prämiensuche und Fragen über Claude im Artifact.
-- „Sicherung und Übertragung“ ersetzt „Daten importieren oder exportieren“, mit Erklärung.
-- „Member“ statt „ohne Status“.
+## 3.1.0 (21/12/2026)
+- Year change in the cockpit: on the first visit in a new year a dialogue asks whether to switch over. It includes a review of the previous year (Points, QP, HCP, flights, status).
+- On switching: Points, QP and HCP go to 0, the status reached is carried over with validity to the end of February of the year after next, card exchange is free again. Miles, card miles, flight log and profile stay.
+- "Later" shows the note "Year change pending" at the top. Reviews stay available under "Profile & balance".
+- The validity date is calculated instead of a fixed "28 Feb" (leap year 2028).
+- Date uses local time instead of UTC.
+- The empty cockpit points to `/mmsetup` and "Backup and transfer".
+- Year-change rules added to `data/mm-rules.json`.
 
-## 2.1.0 (15.11.2026)
-- Neuer Skill `mm-optimizations`: 57 Optimierungshebel in vier Kategorien mit Bewertung 1 bis 5, Ertrag, Kosten, Aufwand, Häufigkeit, Eignung und Quelle.
-- Katalog in `data/mm-levers.json`, erzeugt aus `tools/levers_src.py`. `tools/build_tracker.py` überträgt ihn in den Tracker.
-- Tracker: Bereich „Alle Optimierungen“ mit Filter (Kategorie, Bewertung, nur passende, Sortierung), Abhaken mit Datum und Archiv „Erledigt“. Jährliche Hebel öffnen sich im neuen Jahr wieder.
+## 3.0.0 (16/11/2026)
+- New command `/mmsetup`: create the cockpit at once, one bundled round of questions, balance by screenshot or browser, confirmation, done.
+- The tracker becomes the **Miles & More Cockpit** in the Miles & More colour scheme with six tabs: Dashboard, Flight log & data, Credit cards, Tools, Optimise miles, Quick Guide.
+- Dashboard: ring with Points, QP and HCP (account balance only), tiles without duplicates, credit card with automatic switch to the status card, forecast with an "achieved" marker, year chart with a solid line up to today.
+- Flight log: filters, statuses planned, flown and credited, archive with "Restore", flown segments by airline group.
+- Credit card cockpit: card comparison (MyFlex to HON Circle), card exchange progress, usage tips, next card level with rating.
+- Tools: plugin workflows with input in the cockpit, screenshot setup, award search and questions to Claude in the artifact.
+- "Backup and transfer" replaces "Import or export data", with an explanation.
+- "Member" instead of "no status".
 
-## 2.0.0 (15.11.2026)
-- Für alle nutzbar: keine persönlichen Annahmen mehr, Kontext kommt aus dem eigenen Tracker oder wird abgefragt (`references/profile.md`).
-- Tracker v2: Profil, Kreditkarte mit Kosten und Willkommensbonus, geplanter Kartenwechsel, Prognose gestrichelt mit Jahresverlauf, Flüge mit Teilstrecken und Info-Hinweisen, Warnung bei knappem Statustermin.
-- `mm-setup`: Screenshot oder Browser-Login, Profil, optional geplante Flüge.
-- Kartentausch in 5.000er-Paketen.
+## 2.1.0 (15/11/2026)
+- New skill `mm-optimizations`: 57 optimisation levers in four categories with a rating from 1 to 5, gain, cost, effort, frequency, fit and source.
+- Catalogue in `data/mm-levers.json`, generated from `tools/levers_src.py`. `tools/build_tracker.py` copies it into the tracker.
+- Tracker: "All optimisations" area with filters (category, rating, fitting only, sorting), ticking off with date and a "Done" archive. Yearly levers reopen in the new year.
+
+## 2.0.0 (15/11/2026)
+- Usable for everyone: no personal assumptions any more. Context comes from the own tracker or is asked for (`references/profile.md`).
+- Tracker v2: profile, credit card with cost and welcome bonus, planned card change, dashed forecast with year chart, flights with segments and info notes, warning when the status deadline is tight.
+- `mm-setup`: screenshot or browser login, profile, optional planned flights.
+- Card exchange in packs of 5,000.
 
 ## 1.x
-- Erste Skills, Status-Tracker, Testlauf mit 25 Testfällen.
+- First skills, status tracker, test run with 25 test cases.

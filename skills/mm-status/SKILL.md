@@ -1,49 +1,49 @@
 ---
 name: mm-status
-description: Miles & More Status planen und absichern - Points und Qualifying Points berechnen, Prognose bis 31.12., Lücke zu Frequent Traveller oder Senator, günstigste Wege für Points und QP und ab Oktober der Jahresend-Check mit datierter To-do-Liste. Verwenden bei "reicht das für meinen Status?", "wie viele Points fehlen mir?", "wie sammle ich effizient QP?", "was muss ich vor Jahresende tun?" oder bei einem geplanten Jahresend-Lauf.
+description: Plan and secure Miles & More status - calculate Points and Qualifying Points, forecast to 31/12, gap to Frequent Traveller or Senator, cheapest ways to earn Points and QP and, from October, the year-end check with a dated to-do list. Use for "Will I make my status?", "How many Points am I missing?", "How do I earn QP efficiently?", "What do I need to do before year end?" ("Reicht das für meinen Status?", "Was muss ich vor Jahresende tun?") or for a scheduled year-end run.
 ---
 
-# Miles & More Status
+# Miles & More status
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
+**Output:** Before answering, read and apply `${CLAUDE_SKILL_DIR}/references/output.md`: amounts in euros first, one small chart with the key numbers, cash prices from the sources named there. Get status, home airport, credit card and target as per `${CLAUDE_SKILL_DIR}/references/profile.md`.
 
-**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+**Files:** All paths in this skill are relative to its own folder (`${CLAUDE_SKILL_DIR}`). In the Claude chat this folder lives in the sandbox, so the files are there even without the plugin's main folder.
 
-Regeln: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `status_levels`, `points_per_segment`, `airlines`, `non_flight_status_sources`.
+Rules: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `status_levels`, `points_per_segment`, `airlines`, `non_flight_status_sources`.
 
-Zwei Modi:
-- **Statusplan** (ganzjährig): Prognose, Lücke, günstigste Hebel. Abschnitt „Statusplan“.
-- **Jahresend-Check** (ab Oktober oder auf Nachfrage): zusätzlich der Abschnitt „Jahresend-Check“ mit Fristen und datierter To-do-Liste.
+Two modes:
+- **Status plan** (all year): forecast, gap, cheapest actions. Section “Status plan”.
+- **Year-end check** (from October or on request): additionally the section “Year-end check” with deadlines and a dated to-do list.
 
-Ein im Jahr X erreichter Status gilt bis Ende Februar X+2. Für die Verlängerung zählt das folgende Kalenderjahr.
+Status reached in year X is valid until the end of February X+2. The following calendar year counts for the extension.
 
-## Statusplan
+## Status plan
 
-### Schwellen pro Kalenderjahr
+### Thresholds per calendar year
 
-| Status | Points | davon mind. Qualifying Points |
+| Status | Points | of which at least Qualifying Points |
 |---|---|---|
 | Frequent Traveller | 650 | 325 |
-| Senator | 2.000 | 1.000 |
-| HON Circle | 6.000 HON Circle Points | nur J/F auf QP-Airlines |
+| Senator | 2,000 | 1,000 |
+| HON Circle | 6,000 HON Circle Points | only J/F on QP airlines |
 
-QP sind der Engpass. Points lassen sich auch über Star Alliance Partner und am Boden auffüllen, QP nur über QP-Airlines und wenige Bodenwege.
+QP are the bottleneck. Points can also be topped up via Star Alliance partners and on the ground, QP only via QP airlines and a few ground routes.
 
-### Punkte je Flugsegment
+### Points per flight segment
 
 | | Economy | Premium Eco | Business | First |
 |---|---|---|---|---|
-| Kontinental | 20 | 20 | 40 | 40 |
-| Interkontinental | 60 | 80 | 200 | 400 |
+| Continental | 20 | 20 | 40 | 40 |
+| Intercontinental | 60 | 80 | 200 | 400 |
 
-- Jedes Segment zählt einzeln. HAM–FRA–JFK in Business = 40 + 200 = 240.
-- **QP-Airlines** (Points + QP): LH, LH City, LX, OS, SN, EN, 4Y, EW, AZ, LO, OU, LG, WK (nur LX8000–8499).
-- **Andere Star Alliance** (nur Points): United, Air Canada, Turkish, Singapore usw.
-- Prämienflüge bringen keine Points.
+- Every segment counts separately. HAM–FRA–JFK in Business = 40 + 200 = 240.
+- **QP airlines** (Points + QP): LH, LH City, LX, OS, SN, EN, 4Y, EW, AZ, LO, OU, LG, WK (only LX8000–8499).
+- **Other Star Alliance** (Points only): United, Air Canada, Turkish, Singapore etc.
+- Award flights earn no Points.
 
-### Prognose rechnen
+### Calculate the forecast
 
-Eingaben: bisherige Points und QP des Jahres, geplante Flüge (Airline, Kabine, kontinental/interkontinental, Segmente), geplante Bodenquellen.
+Inputs: Points and QP so far this year, planned flights (airline, cabin, continental/intercontinental, segments), planned ground sources.
 
 ```python
 TABLE = {"cont": {"Y":20,"W":20,"J":40,"F":40}, "inter": {"Y":60,"W":80,"J":200,"F":400}}
@@ -63,112 +63,112 @@ def forecast(current_p, current_qp, segments, extra_p=0, extra_qp=0, target=(650
             "reached": gap_p == 0 and gap_qp == 0}
 ```
 
-Ausgabe: Stand heute, Prognose zum 31.12., Lücke zu FTL und Senator, ab welchem Datum der Status erreicht wird. Jede Annahme nennen.
+Output: position today, forecast to 31/12, gap to FTL and Senator, from which date the status is reached. Name every assumption.
 
-Für laufendes Tracking auf den **Miles & More Cockpit** verweisen: das eigene Miles & More Cockpit (per `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“) finden, sonst `mm-setup` anbieten)
+For ongoing tracking point to the **Miles & More Cockpit**: the user's own Miles & More Cockpit (find it with `list_artifacts`, query “Miles & More Cockpit” (old name: “Miles & More Status-Tracker”), otherwise offer `mm-setup`).
 
-- Wenn der Nutzer einen JSON-Export aus dem Tracker einfügt, `state` und `summary` als Eingabe nutzen.
-- Wenn die Artifact-Tools verfügbar sind (claude.ai), den aktuellen Stand direkt lesen: `list_artifacts` (query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“)), dann `db_get` mit dessen slug, Pfad `tracker/state`. Nur lesen, nichts schreiben ohne Zustimmung des Nutzers.
+- If the user pastes a JSON export from the tracker, use `state` and `summary` as input.
+- If the artifact tools are available (claude.ai), read the current state directly: `list_artifacts` (query “Miles & More Cockpit” (old name: “Miles & More Status-Tracker”)), then `db_get` with its slug, path `tracker/state`. Read only, write nothing without the user's consent.
 
-### Grundregel: Boden zuerst, Lücke mit Boostern schließen
+### Basic rule: ground first, close the gap with boosters
 
-Am Boden sind maximal etwa 560 Points, aber nur 100 QP möglich (Marriott 120 + Bundle&Go 300 + Willkommensbonus 40 + Kartentausch 100). Mindestens 225 QP für den FTL müssen also aus Flügen oder Boostern kommen. Das Boden-Maximum kostet mindestens rund 5.300 € und ist keine Kaufempfehlung.
+On the ground at most about 560 Points but only 100 QP are possible (Marriott 120 + Bundle&Go 300 + welcome bonus 40 + miles exchange 100). At least 225 QP for the FTL must come from flights or boosters. The ground maximum costs at least around €5,300 and is not a purchase recommendation.
 
-Stärkster Einzelhebel: eine Langstrecke Business hin und zurück mit CO₂-Paket +80 % auf beide Richtungen. Nonstop ab FRA sind das 720 Points und QP, mit Zubringern ab einem Regionalflughafen (2 × 40 + 2 × 200) × 1,8 = 864. Damit ist der FTL mit einer Reise erreicht.
+Strongest single action: a long-haul Business return with the CO₂ package +80% on both directions. Nonstop from FRA that is 720 Points and QP, with feeders from a regional airport (2 × 40 + 2 × 200) × 1.8 = 864. That reaches the FTL with one trip.
 
-### Effizient Qualifying Points sammeln (Engpass)
+### Earn Qualifying Points efficiently (the bottleneck)
 
-Reihenfolge nach Kosten je QP, günstigste zuerst:
+Order by cost per QP, cheapest first:
 
-1. **CO₂-Ausgleichspaket:** bis +80 % Points und QP, bis +20 % HON Circle Points, kein Jahresdeckel, teils unter 0,50 € je Punkt. Laut meilenoptimieren die preislich beste Option. Seit Mitte Oktober 2026 auch nachträglich für bereits geflogene Flüge des laufenden Jahres kaufbar, auch für andere Star Alliance Airlines (dort nur Points). Nicht möglich, wenn schon ein CO₂-Beitrag über die Lufthansa Group geleistet wurde. **Nicht mit Green Fare kombinierbar.** Bei Geschäftsreisen kann der Nutzer das Paket privat dazukaufen.
-2. **Green Fare:** +20 % in Europa und Europa–Nordafrika, +10 % interkontinental, J/F auch mit Extra-HCP. Nur bei Buchung wählbar. Nur sinnvoll, wenn kein CO₂-Paket geplant ist.
-3. **Eurowings PlanetBlu** (nur Eurowings): Light +5 %, Plus +10 %, Pro +50 % Points und QP, bis +20 % HCP. Teils unter 1 € je Punkt. Sweet Spot: Eurowings BIZclass auf kurzen Langstrecken oder günstigen Europastrecken.
-4. **Geschäftsreisen auf QP-Airlines lenken:** LH/LX/OS/SN/LO statt Partner. Ein Europa-Segment Economy = 20 QP.
-5. **Kreditkarten-Meilentausch:** Je 5.000 Kartenumsatz-Meilen 20 Points + 20 QP, 5.000 bis 25.000 Meilen (max. 100 Points + 100 QP), 1 Tausch pro Kalenderjahr. Geht mit Gold-, Gold-Business- und Statuskarte, nicht mit Blue. Umsatz aus aktuellem und vorherigem Jahr zählt (privat 50.000 €, Business 25.000 €).
-6. **Uptrip „Ready for Takeoff“:** 5 × 20 = 100 Points + 100 QP. Erster Abschluss gratis, danach je 19,99 € (ca. 0,80 € je Point und QP). Die Sammelkarten entstehen aus Bordkarten der Lufthansa Group.
-7. **Bahn mit Flugnummer** (Lufthansa Express Rail, AIRail, SWISS Air Rail): 20 Points/QP je Economy-Segment, 40 Points/QP/HCP in Business/First. Deckel 160 QP (FTL), 500 QP (Senator), 1.000 HCP (HON). Nur mit LH-, OS- oder LX-Flugnummer im Ticket. Express Bus zählt nicht.
-8. **eVoucher:** FTL erhalten ab 700 QP einen eVoucher. Tausch: 50 Points + 50 QP + 50 HCP je eVoucher, bis 4 je Transaktion, Gutschrift meist binnen 24 Stunden. Zählt nur im Jahr des Tauschs, QP zählen für Lifetime. Vorher den Wert eines Upgrades vergleichen.
-9. **Extra Benefit ab 800 QP** (aktiver FTL): bis 20.000 Meilen zu 160 Meilen je Point/QP in bis zu 125 Points + 125 QP tauschen. Besserer Kurs als der Kartentausch, Meilen aus jeder Quelle. Nicht für den erstmaligen FTL, also erst ab Requalifikation 2027 und vor allem für den Weg zum Senator.
+1. **CO₂ offset package:** up to +80% Points and QP, up to +20% HON Circle Points, no annual cap, often under €0.50 per point. According to meilenoptimieren the best option on price. Since mid-October 2026 also available retroactively for flights already flown in the current year, including other Star Alliance airlines (Points only there). Not possible if a CO₂ contribution was already made via Lufthansa Group. **Cannot be combined with Green Fare.** On business trips the user can add the package privately.
+2. **Green Fare:** +20% in Europe and Europe–North Africa, +10% intercontinental, J/F also with extra HCP. Selectable at booking only. Only sensible if no CO₂ package is planned.
+3. **Eurowings PlanetBlu** (Eurowings only): Light +5%, Plus +10%, Pro +50% Points and QP, up to +20% HCP. Often under €1 per point. Sweet spot: Eurowings BIZclass on short long-haul or cheap European routes.
+4. **Steer business trips to QP airlines:** LH/LX/OS/SN/LO instead of partners. One European Economy segment = 20 QP.
+5. **Credit card miles exchange:** per 5,000 card spend miles 20 Points + 20 QP, 5,000 to 25,000 miles (max. 100 Points + 100 QP), 1 exchange per calendar year. Works with Gold, Gold Business and status cards, not with Blue. Spend from the current and previous year counts (personal €50,000, business €25,000).
+6. **Uptrip “Ready for Takeoff”:** 5 × 20 = 100 Points + 100 QP. First completion free, then €19.99 each (about €0.80 per Point and QP). The collector cards come from Lufthansa Group boarding passes.
+7. **Train with flight number** (Lufthansa Express Rail, AIRail, SWISS Air Rail): 20 Points/QP per Economy segment, 40 Points/QP/HCP in Business/First. Cap 160 QP (FTL), 500 QP (Senator), 1,000 HCP (HON). Only with an LH, OS or LX flight number on the ticket. Express Bus does not count.
+8. **eVoucher:** FTL members receive an eVoucher from 700 QP. Swap: 50 Points + 50 QP + 50 HCP per eVoucher, up to 4 per transaction, usually credited within 24 hours. Counts only in the year of the swap, QP count towards Lifetime. Compare the value of an upgrade first.
+9. **Extra Benefit from 800 QP** (active FTL): swap up to 20,000 miles at 160 miles per Point/QP for up to 125 Points + 125 QP. Better rate than the miles exchange, miles from any source. Not for first-time FTL, so only from requalification in 2027 and mainly for the path to Senator.
 
-### Effizient Points sammeln (ohne QP)
+### Earn Points efficiently (without QP)
 
-Points ohne QP füllen die Differenz zwischen 325 QP und 650 Points:
+Points without QP fill the difference between 325 QP and 650 Points:
 
-- **Star Alliance Partnerflüge** (United, Turkish, Singapore …): volle Points nach Tabelle, mit nachträglichem CO₂-Paket bis +80 %.
-- **Marriott Bonvoy:** 40 Points je Aufenthalt, max. 120 pro Jahr, Konto muss mit Marriott Bonvoy verknüpft sein. Mindestaufenthalt widersprüchlich: 1 Nacht laut Artikel, 2 aufeinanderfolgende Nächte laut Miles & More Seite (CHECK). Gutschrift nach mehreren Wochen, also nicht als Last-Minute-Lückenfüller.
-- **Bundle&Go Meilenpaket:** L = 100, XL = 150 Points, max. 300 pro Jahr, ein Bundle pro Transaktion. Nur sinnvoll, wenn die gekauften Meilen ein konkretes Ziel haben.
-- **Kreditkarte Willkommensbonus:** Gold bis 30.11.2026 mit 20.000 Meilen + 40 Points (privat) oder 50.000 Meilen + 40 Points (Business). Nur Neukunden.
+- **Star Alliance partner flights** (United, Turkish, Singapore …): full Points by table, with a retroactive CO₂ package up to +80%.
+- **Marriott Bonvoy:** 40 Points per stay, max. 120 per year, account must be linked to Marriott Bonvoy. Minimum stay is contradictory: 1 night per an article, 2 consecutive nights per the Miles & More page (CHECK). Credited after several weeks, so not a last-minute gap filler.
+- **Bundle&Go mile package:** L = 100, XL = 150 Points, max. 300 per year, one bundle per transaction. Only sensible if the purchased miles have a specific goal.
+- **Credit card welcome bonus:** Gold until 30/11/2026 with 20,000 miles + 40 Points (personal) or 50,000 miles + 40 Points (business). New customers only.
 
-### Annahmen, die immer genannt werden
+### Assumptions that are always named
 
-- **Umfang des CO₂-Pakets:** Ob ein Paket alle Segmente eines Tickets inklusive Zubringer abdeckt oder je Flug gekauft wird, ist nicht belegt (CHECK). Rechnungen wie 864 für HAM–FRA–JFK–FRA–HAM gehen von allen Segmenten aus. Diese Annahme immer nennen.
-- **Qualifikationsjahr:** Nennt der Nutzer Stände für ein Jahr, das noch nicht begonnen hat, als Startwert für dieses Jahr behandeln und das sagen.
+- **Scope of the CO₂ package:** Whether a package covers all segments of a ticket including feeders or is bought per flight is not documented (CHECK). Calculations such as 864 for HAM–FRA–JFK–FRA–HAM assume all segments. Always name this assumption.
+- **Qualification year:** If the user gives figures for a year that has not started yet, treat them as the starting value for that year and say so.
 
-### Timing zum Jahresende
+### Timing towards year end
 
-- Schnell gutgeschrieben: eVoucher-Tausch (24 Stunden), CO₂-Paket nachträglich.
-- Langsam: Marriott (mehrere Wochen). Nicht für Lücken im Dezember einplanen.
-- Ein Kartenwechsel kann laut Lesern beeinflussen, in welchem Jahr Statuspunkte zählen. Vor einem Wechsel im Q4 prüfen.
+- Credited quickly: eVoucher swap (24 hours), retroactive CO₂ package.
+- Slow: Marriott (several weeks). Do not plan it for gaps in December.
+- A card switch can, according to readers, influence which year status points count in. Check before a switch in Q4.
 
-### Faustregel für FTL-Requalifikation
+### Rule of thumb for FTL requalification
 
-325 QP aus Flügen und QP-Boostern, Rest der 650 Points aus Partnerflügen oder Marriott/Bundle&Go. Beispiel: 12 Europa-Segmente auf QP-Airlines mit CO₂-Paket (+80 %) = 12 × 36 = 432 QP und Points. Dazu 120 Points Marriott und 100 Points/QP Kreditkarte = 652 Points, 532 QP. Kosten und Annahmen immer konkret ausweisen und gegen einen Statuskauf vergleichen, falls Miles & More wieder eine Aktion anbietet (zuletzt bis 30.09.2026: 650 € oder 80.000 Meilen).
+325 QP from flights and QP boosters, the rest of the 650 Points from partner flights or Marriott/Bundle&Go. Example: 12 European segments on QP airlines with the CO₂ package (+80%) = 12 × 36 = 432 QP and Points. Plus 120 Points Marriott and 100 Points/QP credit card = 652 Points, 532 QP. Always state costs and assumptions concretely and compare against a status purchase if Miles & More offers a promotion again (last until 30/09/2026: €650 or 80,000 miles).
 
-Quelle der Bodenregeln: https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/ (Stand November 2026).
+Source of the ground rules: https://meilenoptimieren.com/miles-and-more-statuspunkte-am-boden-sammeln/ (as of November 2026).
 
-## Jahresend-Check
+## Year-end check
 
-Ziel: Bis 31.12. nichts verlieren, was dieses Jahr noch zählt.
+Goal: lose nothing by 31/12 that still counts this year.
 
-### Stand holen
+### Get the position
 
-In dieser Reihenfolge:
-1. Tracker-Daten: auf claude.ai per `list_artifacts` (query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“)) und `db_get` (Pfad `tracker/state`), sonst einen JSON-Export aus dem Tracker erfragen.
-2. Fehlt beides: Points, QP, HON Circle Points des Jahres, geplante Flüge bis 31.12., Kartenumsatz-Meilen dieses und letztes Jahr, genutzte Uptrip-Abschlüsse, vorhandene eVoucher erfragen.
-3. Wenn der Lauf geplant und unbeaufsichtigt ist: mit den Tracker-Daten rechnen, fehlende Werte als Annahme oben nennen, nicht auf Antworten warten.
+In this order:
+1. Tracker data: on claude.ai via `list_artifacts` (query “Miles & More Cockpit” (old name: “Miles & More Status-Tracker”)) and `db_get` (path `tracker/state`), otherwise ask for a JSON export from the tracker.
+2. If both are missing: ask for Points, QP, HON Circle Points of the year, planned flights until 31/12, card spend miles this and last year, Uptrip completions used, eVouchers held.
+3. If the run is scheduled and unattended: calculate with the tracker data, name missing values as an assumption at the top, do not wait for answers.
 
-Hinweis: Das Miles & More Konto ist verbindlich. Gutschriften für geflogene Strecken können Tage bis Wochen dauern.
+Note: The Miles & More account is binding. Credits for flown segments can take days to weeks.
 
-### Lücke berechnen
+### Calculate the gap
 
-Wie oben unter „Prognose rechnen“: Stand + geflogene, noch nicht gutgeschriebene Einträge + geplante Flüge bis 31.12. gegen die Schwelle (FTL 650/325, Senator 2.000/1.000). Ergebnis: fehlende Points und QP, Tage bis Jahresende.
+As above under “Calculate the forecast”: position + flown, not yet credited entries + planned flights until 31/12 against the threshold (FTL 650/325, Senator 2,000/1,000). Result: missing Points and QP, days to year end.
 
-### Hebel nach Frist sortieren
+### Sort actions by deadline
 
-**Langsam, spätestens bis Mitte November anstoßen:**
-- Marriott-Aufenthalte: Gutschrift nach mehreren Wochen, max. 120 Points, keine QP. Im Dezember nicht mehr als Lückenfüller einplanen.
-- Zusätzliche Flüge: Buchung, Flug und Gutschrift brauchen Zeit. Letzten sinnvollen Flugtermin nennen (Faustregel: bis ca. 20.12., damit die Gutschrift sicher im Jahr zählt, Annahme).
+**Slow, start by mid-November at the latest:**
+- Marriott stays: credited after several weeks, max. 120 Points, no QP. Do not plan them as gap fillers in December.
+- Additional flights: booking, flight and credit take time. Name the last sensible flight date (rule of thumb: by about 20/12 so the credit surely counts in the year, assumption).
 
-**Einmal pro Kalenderjahr, sonst verfällt die Chance:**
-- Kreditkarten-Meilentausch: 5.000 bis 25.000 Kartenumsatz-Meilen in 5.000er-Paketen, je Paket 20 Points + 20 QP, 1 Tausch pro Jahr. Prüfen, ob schon genutzt. Umsatz aus diesem und dem Vorjahr zählt.
-- Uptrip: bis zu 5 Abschlüsse à 20 Points/QP, Sammelkarten aus Lufthansa-Group-Bordkarten. Offene Abschlüsse zählen.
-- Bundle&Go Points (max. 300) nur, wenn die Meilen ein Ziel haben.
+**Once per calendar year, otherwise the chance is gone:**
+- Credit card miles exchange: 5,000 to 25,000 card spend miles in 5,000 packages, 20 Points + 20 QP per package, 1 exchange per year. Check whether already used. Spend from this and last year counts.
+- Uptrip: up to 5 completions at 20 Points/QP, collector cards from Lufthansa Group boarding passes. Open completions count.
+- Bundle&Go Points (max. 300) only if the miles have a goal.
 
-**Schnell, auch kurz vor Jahresende möglich:**
-- CO₂-Pakete nachträglich für geflogene Flüge des laufenden Jahres, auch Star Alliance Partner (dort nur Points). Bis +80 %. Nicht bei Flügen mit Green Fare oder bereits geleistetem CO₂-Beitrag. Der günstigste Hebel je Punkt.
-- eVoucher-Tausch: 50 Points/QP/HCP je eVoucher, Gutschrift meist binnen 24 Stunden. Zählt nur im Jahr des Tauschs. FTL erhalten ab 700 QP einen eVoucher. Vorher den Upgrade-Wert abwägen.
-- Extra Benefit ab 800 QP (aktiver FTL, nicht erstmalig): bis 20.000 Meilen in 125 Points/QP.
+**Fast, possible even shortly before year end:**
+- CO₂ packages retroactively for flights flown in the current year, also Star Alliance partners (Points only there). Up to +80%. Not for flights with Green Fare or an existing CO₂ contribution. The cheapest action per Point.
+- eVoucher swap: 50 Points/QP/HCP per eVoucher, usually credited within 24 hours. Counts only in the year of the swap. FTL members receive an eVoucher from 700 QP. Weigh the upgrade value first.
+- Extra Benefit from 800 QP (active FTL, not first-time): up to 20,000 miles into 125 Points/QP.
 
-**Sonderfall Kartenwechsel:** Ein Kartenwechsel im Q4 kann laut Lesern beeinflussen, in welchem Jahr Statuspunkte zählen. Vor einem Wechsel prüfen.
+**Special case card switch:** A card switch in Q4 can, according to readers, influence which year status points count in. Check before a switch.
 
-### Ausgabe: datierte To-do-Liste
+### Output: dated to-do list
 
 ```
-Stand [Datum]: X / 650 Points, Y / 325 QP. Lücke: A Points, B QP. [Ziel erreicht / gefährdet]
+Position [date]: X / 650 Points, Y / 325 QP. Gap: A Points, B QP. [Target reached / at risk]
 
-Bis [Datum]: [Aktion] - +P Points / +Q QP - ca. € - Gutschrift: [Dauer]
+By [date]: [action] - +P Points / +Q QP - approx. € - credit: [duration]
 ...
-Puffer nach Plan: +P Points / +Q QP
+Buffer after plan: +P Points / +Q QP
 ```
 
-Regeln:
-- Günstigste Kosten je Punkt zuerst, Fristen schlagen Kosten.
-- Puffer von mindestens 10 % einplanen, falls eine Gutschrift ausbleibt.
-- Ist das Ziel schon erreicht: nur prüfen, ob sich ein Hebel für den nächsten Status oder für 2 Jahre Gültigkeit lohnt, sonst „nichts zu tun“ melden.
-- Ist das Ziel unerreichbar: das ehrlich sagen und auf das nächste Jahr umplanen.
+Rules:
+- Cheapest cost per point first, deadlines beat cost.
+- Plan a buffer of at least 10% in case a credit does not arrive.
+- If the target is already reached: only check whether an action pays off for the next status or for 2 years of validity, otherwise report “nothing to do”.
+- If the target is out of reach: say so honestly and re-plan for next year.
 
-Keine Käufe oder Tauschaktionen selbst ausführen. Nur die Liste liefern.
+Do not execute purchases or exchanges yourself. Only deliver the list.
 
-### Planung
+### Scheduling
 
-Dieser Check eignet sich als geplante Aufgabe am 1. Oktober und am 1. Dezember jedes Jahres.
+This check suits a scheduled task on 1 October and 1 December each year.

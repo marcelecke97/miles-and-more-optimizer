@@ -1,50 +1,50 @@
 ---
 name: mm-award-search
-description: Prämienflug-Verfügbarkeit für Miles & More finden (Lufthansa, SWISS, Austrian und Star Alliance Partner) über den offiziellen Seats.aero MCP-Server. Verwenden bei Fragen nach freien Prämienplätzen, günstigen Prämientagen oder Business/First mit Meilen.
+description: Finds award flight availability for Miles & More (Lufthansa, SWISS, Austrian and Star Alliance partners) via the official Seats.aero MCP server. Use for questions about free award seats, cheap award days or Business/First with miles ("Prämienflug", "Prämienplätze").
 ---
 
-# Miles & More Prämiensuche
+# Miles & More award search
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen und Kreditkarte laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
+**Output:** Before answering, read and apply `${CLAUDE_SKILL_DIR}/references/output.md`: amounts in euros first, one small chart with the key numbers, cash prices from the sources named there. Get status, home airport and credit card as per `${CLAUDE_SKILL_DIR}/references/profile.md`.
 
-**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+**Files:** All paths in this skill are relative to its own folder (`${CLAUDE_SKILL_DIR}`). In the Claude chat this folder lives in the sandbox, so the files are there even without the plugin's main folder.
 
-Sucht Prämienplätze, die mit Miles & More Meilen buchbar sind. Basis ist der Seats.aero MCP-Server (`seats-aero`), den dieses Plugin mitbringt. Regeln und Werte stehen in `${CLAUDE_SKILL_DIR}/data/mm-rules.json`.
+Searches award seats that can be booked with Miles & More miles. The basis is the Seats.aero MCP server (`seats-aero`) that this plugin brings along. Rules and values are in `${CLAUDE_SKILL_DIR}/data/mm-rules.json`.
 
-## Zugang
+## Access
 
-| Situation | Weg |
+| Situation | Route |
 |---|---|
-| Standard (kein Abo) | MCP anonym. Cache-Daten, Abflug max. 60 Tage im Voraus, 50 Treffer je Abfrage, 1.000 Anfragen pro Tag und IP |
-| Konkrete Langstrecke mit mehr als 60 Tagen Vorlauf | Den Nutzer fragen, ob er Seats.aero Pro für einen Monat aktivieren will. Dann `/mcp` → `seats-aero` → Authenticate |
-| `SEATS_AERO_API_KEY` gesetzt | Partner API per curl (siehe unten) |
+| Default (no subscription) | MCP anonymous. Cached data, departure max. 60 days ahead, 50 hits per query, 1,000 requests per day and IP |
+| Specific long-haul more than 60 days ahead | Ask the user whether they want to activate Seats.aero Pro for a month. Then `/mcp` → `seats-aero` → Authenticate |
+| `SEATS_AERO_API_KEY` set | Partner API via curl (see below) |
 
-Zuerst immer `get_capabilities` aufrufen. Das zeigt, ob der Nutzer angemeldet ist und welches Zeitfenster gilt. Nie nach Passwort oder Token fragen. Live-Suchen und Alerts verbrauchen sein Kontingent, also vorher nachfragen.
+Always call `get_capabilities` first. It shows whether the user is signed in and which time window applies. Never ask for a password or token. Live searches and alerts use up their quota, so ask first.
 
-## Suchstrategie für Miles & More
+## Search strategy for Miles & More
 
-1. **Programm filtern:** `programs: ["lufthansa"]` für die Miles & More Quelle. Für Partner mit fester Prämientabelle zusätzlich `united` und `aeroplan` als Signal abfragen. Was dort als Saver-Platz bei einer Star Alliance Airline auftaucht, ist oft auch über Miles & More in Klasse X/I/O buchbar.
-2. **Abflughäfen:** Seats.aero erfasst Miles & More vor allem ab FRA, MUC, ZRH und VIE. Regionale Flughäfen (z. B. HAM, DUS, BER) sind kaum abgedeckt. Deshalb ab den Hubs suchen und den Zubringer ab dem Heimatflughafen (`profile.home`) separat einplanen.
-3. **`max_stops` setzen:** Standard ist 0 (nur Nonstop). Für Umsteigeverbindungen explizit erhöhen.
-4. **Kabine:** `business` oder `first` für hohe Meilenwerte. Economy-Prämien lohnen sich selten (Ø 0,7 Cent je Meile).
-5. **Dynamische Preise:** LH, LX, OS, Discover und Air Dolomiti sind dynamisch bepreist. Seats.aero filtert teure dynamische Prämien standardmäßig aus. Mit Pro `include_filtered=true` (Partner API) oder `show_dynamic_pricing=true` (Live) setzen, sonst fehlen Treffer.
-6. **Frische:** `minutes_old` prüfen. Ältere Werte als 24 Stunden als unsicher markieren.
+1. **Filter the programme:** `programs: ["lufthansa"]` for the Miles & More source. For partners with a fixed award chart also query `united` and `aeroplan` as a signal. What shows up there as a saver seat on a Star Alliance airline can often also be booked through Miles & More in class X/I/O.
+2. **Departure airports:** Seats.aero covers Miles & More mainly from FRA, MUC, ZRH and VIE. Regional airports (e.g. HAM, DUS, BER) are barely covered. So search from the hubs and plan the feeder from the home airport (`profile.home`) separately.
+3. **Set `max_stops`:** The default is 0 (nonstop only). Raise it explicitly for connections.
+4. **Cabin:** `business` or `first` for high miles value. Economy awards are rarely worth it (avg. 0.7 cents per mile).
+5. **Dynamic prices:** LH, LX, OS, Discover and Air Dolomiti are priced dynamically. Seats.aero filters expensive dynamic awards by default. With Pro set `include_filtered=true` (Partner API) or `show_dynamic_pricing=true` (live), otherwise hits are missing.
+6. **Freshness:** Check `minutes_old`. Mark values older than 24 hours as uncertain.
 
-## Ergebnis prüfen, bevor der Nutzer handelt
+## Check the result before the user acts
 
-- `get_flights` liefert keinen direkten Suchlink. Keinen Link erfinden. Stattdessen den Gegenprüfweg nennen: seats.aero mit Programm „Lufthansa Miles & More“ und Strecke, plus Kalendersuche auf miles-and-more.com. Liefert ein Tool doch eine URL, diese mitgeben.
-- Gesamtstrecke inkl. Zubringer auf miles-and-more.com nachsuchen. Manche Langstrecken-Prämien verschwinden, sobald ein Zubringer dazukommt.
-- Steuern und Zuschläge sind in bar zu zahlen. Seats.aero liefert sie in USD (bei Aeroplan in CAD). Mit dem EZB-Kurs in Euro umrechnen (siehe `references/output.md`) und als „X Meilen + ca. Z €“ angeben, USD-Betrag und Kursdatum klein dahinter. Den verbindlichen Euro-Betrag zeigt miles-and-more.com.
-- Regionale Flughäfen liefern bei Seats.aero oft `ERROR_INDIRECT_ROUTE`. Nicht ab dort suchen, sondern ab FRA, MUC, ZRH, VIE.
-- Bei Fragen zu SWISS First daran denken: als Prämie nur für Senator und HON Circle buchbar.
-- Danach im Skill `mm-flight` den Teil „Meilen oder bar“ für den Cent-pro-Meile-Wert verwenden.
-- Hold-Option nennen: Miles & More hält Prämien bis zu 5 Tage telefonisch.
+- `get_flights` returns no direct search link. Do not invent a link. Name the cross-check route instead: seats.aero with programme “Lufthansa Miles & More” and the route, plus the calendar search on miles-and-more.com. If a tool does return a URL, pass it on.
+- Search the whole route including the feeder on miles-and-more.com. Some long-haul awards disappear as soon as a feeder is added.
+- Taxes and surcharges are paid in cash. Seats.aero returns them in USD (CAD for Aeroplan). Convert to euros at the ECB rate (see `references/output.md`) and state “X miles + approx. €Z”, USD amount and rate date in small print behind it. The binding euro amount is shown by miles-and-more.com.
+- Regional airports often return `ERROR_INDIRECT_ROUTE` on Seats.aero. Do not search from there, search from FRA, MUC, ZRH, VIE.
+- For questions on SWISS First remember: as an award it can only be booked by Senator and HON Circle.
+- Afterwards use the “Miles or cash” part of the `mm-flight` skill for the cents-per-mile value.
+- Mention the hold option: Miles & More holds awards for up to 5 days by phone.
 
-## Quellenstatus
+## Source status
 
-Die Miles & More Quelle bei Seats.aero ist als Beta markiert und fällt zeitweise aus. Wenn `get_flights` für `lufthansa` leer bleibt, auf https://seats.aero/status verweisen und auf United/Aeroplan-Signale plus die Kalendersuche auf miles-and-more.com ausweichen. Google Flights dient als Preisindikator: günstige Cash-Tage sind bei LH/LX/OS meist auch günstige Prämientage.
+The Miles & More source on Seats.aero is marked beta and drops out from time to time. If `get_flights` stays empty for `lufthansa`, point to https://seats.aero/status and fall back to United/Aeroplan signals plus the calendar search on miles-and-more.com. Google Flights serves as a price indicator: cheap cash days on LH/LX/OS are usually cheap award days too.
 
-## Partner API (nur mit Pro-Key)
+## Partner API (Pro key only)
 
 ```bash
 curl -s -H "Partner-Authorization: $SEATS_AERO_API_KEY" \
@@ -52,11 +52,11 @@ curl -s -H "Partner-Authorization: $SEATS_AERO_API_KEY" \
   | jq '.data[] | {date: .Date, route: "\(.Route.OriginAirport)-\(.Route.DestinationAirport)", miles: .JMileageCost, seats: .JRemainingSeats, carriers: .JAirlines, direct: .JDirect}'
 ```
 
-Routen, die Seats.aero für Miles & More verfolgt: `GET /partnerapi/routes?source=lufthansa`.
+Routes that Seats.aero tracks for Miles & More: `GET /partnerapi/routes?source=lufthansa`.
 
-Die Pro-API ist nur für nicht-kommerzielle Nutzung erlaubt. Nicht für die Reiseplanung im Auftrag eines Unternehmens einsetzen.
+The Pro API is for non-commercial use only. Do not use it for travel planning on behalf of a company.
 
-## Grenzen
+## Limits
 
-- Keine Upgrade-Verfügbarkeit für Lufthansa. Upgrades laufen über die Online-Warteliste im Miles & More Konto.
-- Kein direkter Zugriff auf das Miles & More Konto. Den Meilenstand liefert der Tracker (siehe `references/profile.md`).
+- No upgrade availability for Lufthansa. Upgrades run through the online waiting list in the Miles & More account.
+- No direct access to the Miles & More account. The tracker provides the miles balance (see `references/profile.md`).
