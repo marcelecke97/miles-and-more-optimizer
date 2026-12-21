@@ -23,24 +23,17 @@ Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit S
 | Skill | Wofür |
 |---|---|
 | `mm-setup` (Befehl `/mmsetup`) | Erster Schritt: Cockpit anlegen, Kontostand, Profil, Kreditkarte, optional Flüge |
-| `mm-status-planner` | Statusprognose, Lücke zu Frequent Traveller oder Senator, günstigste Points und QP |
-| `mm-optimizations` | Katalog aller Hebel (Status, Meilen sammeln, Einlösen, Kreditkarte) mit Bewertung, Filter und Abhaken |
-| `mm-year-end-check` | Ab Oktober: Hebel nach Frist und Gutschriftdauer |
-| `mm-booking-check` | Vor jeder Buchung: Airline, Bonuspaket, Zubringer, Kosten je Statuspunkt |
+| `mm-status` | Statusprognose, Lücke zu Frequent Traveller oder Senator, günstigste Points und QP, ab Oktober Jahresend-Check |
+| `mm-flight` | Rund um einen Flug: Buchung prüfen, Meilen je Flug, Meilen oder bar, Prämienregeln |
 | `mm-award-search` | Prämienplätze über den Seats.aero MCP-Server (gratis bis 60 Tage im Voraus) |
-| `mm-cash-vs-miles` | Meilen oder bar, in Cent je Meile |
-| `mm-booking-rules` | Was mit Meilen buchbar ist, Prämienklassen, Hold, Upgrades, Round the World |
-| `mm-earn-miles` | Meilen je Flug berechnen, Sammelhebel am Boden |
+| `mm-optimizations` | Katalog aller Hebel (Status, Meilen sammeln, Einlösen, Kreditkarte) mit Bewertung, Filter und Abhaken |
 
 Außerdem:
-- **Cockpit** (`tracker/index.html`): startet leer mit Anleitung, keine Beispieldaten. Sechs Reiter:
-  - **Dashboard:** Ring mit Points, QP und HON Circle Points, Kacheln zu Meilen, Status, geflogenen und geplanten Segmenten und Kreditkarte, Prognose mit „erreicht“-Anzeige, Jahresverlauf.
-  - **Flugbuch & Daten:** Flüge und Gutschriften mit Filtern, „geflogen“ und „gutgeschrieben“ zählen direkt ins Dashboard, Archiv, Sicherung und Übertragung.
-  - **Kreditkarten:** deine Karte, Kartentausch-Fortschritt, Tipps zum Abhaken, nächstes Kartenlevel und Vergleich aller Miles & More Karten.
-  - **Tools:** die Plugin-Workflows mit Eingabemasken: Einrichten per Screenshot, Prämiensuche, Meilen oder bar, Buchung prüfen, Jahresend-Check, Frag Claude.
-  - **Meilen optimieren:** 57 bewertete Hebel mit Filter und Archiv.
-  - **Quick Guide:** Basics, Begriffe, Faustregeln.
-  - Oben rechts „Profil & Kontostand“ zum Anpassen.
+- **Cockpit** (`tracker/index.html`): startet leer mit Anleitung, keine Beispieldaten. Drei Bereiche:
+  - **Mein Stand:** Status, Points und QP mit Ziel, Meilen, Kreditkarte und ein Satz Prognose bis 31.12.
+  - **Jetzt tun:** deine Top 5 Hebel, einmal einzurichtende Sammelwege (Shopping-Portal, Amazon, Payback, Kartentausch, App), dein Weg zum Status und das nächste Kartenlevel. Alle 57 Hebel hinter „Alle Hebel anzeigen“.
+  - **Flug buchen:** ein Ablauf aus Prämiensuche, Meilen oder bar, Verbindungsvergleich für Points und „Meine Flüge“ mit geplanten und geflogenen Flügen.
+  - Oben rechts „?“ für Hilfe und Grundlagen und „Profil & Kontostand“ mit Screenshot-Import, Sicherung und Rückblick.
 - **MCP-Server:** nur `seats-aero` (https://seats.aero/mcp), anonym nutzbar.
 - **Ausgaberegeln** (`references/output.md`): Beträge in Euro, eine kleine Grafik pro Antwort.
 

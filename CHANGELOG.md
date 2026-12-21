@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.2.0 (21.12.2026)
+- Cockpit vereinfacht: drei Bereiche statt sechs Reiter.
+  - **Mein Stand:** Ring, Status, Meilen mit Wert, Kreditkarte, Prognose. Segment-Kacheln und Jahresverlauf entfallen.
+  - **Jetzt tun:** Top 5 Hebel, Liste „Einmal einrichten“ (Shopping-Portal, Amazon, Payback, Kartentausch, App), Weg zum Status, Kartentausch und nächstes Kartenlevel. Alle 57 Hebel hinter „Alle Hebel anzeigen“.
+  - **Flug buchen:** Prämiensuche, Meilen oder bar, Verbindungsvergleich und „Meine Flüge“ als ein Ablauf in vier Schritten.
+  - Hilfe (früher Quick Guide) über „?“ oben rechts und in der Seitenleiste.
+  - Screenshot-Import und „Sicherung und Übertragung“ liegen jetzt unter „Profil & Kontostand“.
+  - Entfallen: Kartenvergleich aller Karten, „Frag Claude“, Jahresend-Check-Karte im Cockpit (bleibt als Skill), Filter im Flugbuch.
+- Skills von 9 auf 5 zusammengelegt: `mm-status` (Statusplaner und Jahresend-Check), `mm-flight` (Buchungs-Check, Meilen je Flug, Meilen oder bar, Buchungsregeln), `mm-award-search`, `mm-optimizations`, `mm-setup`.
+- Gespeicherte Daten bleiben unverändert. Ein zuletzt geöffneter alter Reiter wird auf den passenden neuen Bereich umgeleitet.
+
 ## 3.1.0 (21.12.2026)
 - Jahreswechsel im Cockpit: Beim ersten Öffnen im neuen Jahr fragt ein Dialog, ob umgestellt werden soll. Mit Rückblick auf das Vorjahr (Points, QP, HCP, Flüge, Status).
 - Beim Wechsel: Points, QP und HCP auf 0, erreichter Status wird mit Gültigkeit Ende Februar des übernächsten Jahres übernommen, Kartentausch wieder frei. Meilen, Kartenmeilen, Flugbuch und Profil bleiben.

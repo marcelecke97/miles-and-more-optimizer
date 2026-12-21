@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "miles-and-more-optimizer",
-  "version": "3.1.0",
-  "description": "Miles & More Optimizer für alle: Start mit /mmsetup, persönliches Cockpit mit Dashboard, Flugbuch, Kreditkarten, Tools und Optimierungen, Statusplanung für Points und Qualifying Points, Prämiensuche über Seats.aero, Cash-vs-Meilen-Rechner, Buchungs-Check und Jahresend-Check. Inoffiziell, Regeln mit Quellen.",
+  "version": "3.2.0",
+  "description": "Miles & More Optimizer für alle: Start mit /mmsetup, persönliches Cockpit mit drei Bereichen (Mein Stand, Jetzt tun, Flug buchen), Statusplanung mit Jahresend-Check, Flug-Check mit Meilen oder bar, Prämiensuche über Seats.aero und bewertete Optimierungen. Inoffiziell, Regeln mit Quellen.",
   "author": {
     "name": "Marcel Ecke",
     "url": "https://marcelecke.de"
