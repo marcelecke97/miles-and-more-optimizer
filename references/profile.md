@@ -2,7 +2,7 @@
 
 Das Plugin kennt den Nutzer nicht von selbst. Jeder Skill, der Status, Heimatflughafen oder Kreditkarte braucht, holt den Kontext in dieser Reihenfolge:
 
-1. **Aus dem eigenen Tracker** (claude.ai mit Artifact-Tools): `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“), dann `db_get` mit dessen slug und Pfad `tracker/state`. Relevante Felder:
+1. **Aus dem eigenen Tracker** (claude.ai mit Artifact-Tools): `list_artifacts` mit query „Miles & More Cockpit“ (alter Name: „Miles & More Status-Tracker“), nur Einträge mit `mine` (nie ein geteiltes Cockpit einer anderen Person), dann `db_get` mit dessen slug und Pfad `tracker/state`. Relevante Felder:
    - `status` (`BASE`, `FTL`, `SEN`, `HON`) und `statusValidUntil`
    - `profile.name`, `profile.home` (Heimatflughafen), `profile.card`, `profile.cardPlan`
    - `baseline` (Points, QP, HCP im Konto), `miles`, `cardMiles`
