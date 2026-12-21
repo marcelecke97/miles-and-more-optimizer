@@ -1,9 +1,14 @@
-# Quelle der Wahrheit für data/mm-levers.json. Ausführen: python3 tools/levers_src.py
-import json, os
+# Source of truth for data/mm-levers.json. Run: python3 tools/levers_src.py
+# The German texts are defined here and end up under "de". English texts live in levers_en.py.
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from levers_en import EN, FREQ, EFFORT, CAT
 MO="https://meilenoptimieren.com/"
 def L(id,cat,title,what,gain,cost,rating,effort,freq,src,req=None,until=None,conf="VERIFIED",tags=None):
-    return {k:v for k,v in dict(id=id,cat=cat,title=title,what=what,gain=gain,cost=cost,rating=rating,effort=effort,freq=freq,
-        requires=req or {},until=until,source=src,confidence=conf,tags=tags or []).items() if v is not None}
+    en=EN[id]
+    return {k:v for k,v in dict(id=id,cat=CAT[cat],title=en[0],what=en[1],gain=en[2],cost=en[3],rating=rating,effort=EFFORT[effort],freq=FREQ[freq],
+        requires=req or {},until=until,source=src,confidence=conf,tags=tags or [],
+        de=dict(title=title,what=what,gain=gain,cost=cost)).items() if v is not None}
 S,M,E,K="status","sammeln","einloesen","karte"
 levers=[
 # ---------- Status: Points und QP ----------
@@ -68,9 +73,12 @@ L("miles_protect","karte","Meilen vor Verfall schützen","Mit Status oder Miles 
 L("card_exchange_plan","karte","Kartenumsatz für den Tausch planen","Für 25.000 Kartenmeilen brauchst du privat ca. 50.000 € Umsatz. Umsatz aus Vorjahr und laufendem Jahr zählt.","bis 100 Points/QP","Umsatz",3,"mittel","jährlich","https://www.miles-and-more.com/ch/en/general-information/conditions-for-the-miles-exchange.html",{"card":["gold","gold_business","status"]}),
 L("business_card","karte","Business-Karte für Firmenausgaben","Gold Business bringt 1 Meile je 1 € statt je 2 €, wenn Ausgaben darüber laufen dürfen.","doppelte Kartenmeilen","138 € pro Jahr",3,"mittel","einmalig",MO+"miles-and-more-meilen-sammeln-alle-moeglichkeiten/",conf="LIKELY"),
 ]
-CATS={"status":"Status: Points und QP","sammeln":"Meilen sammeln","einloesen":"Meilen einlösen","karte":"Kreditkarte und Kosten"}
-out={"_meta":{"description":"Katalog aller Miles & More Optimierungen mit Bewertung (1 bis 5) aus Sicht Wert pro Aufwand. Basis: meilenoptimieren.com und weitere Quellen.","last_verified":"2026-11-15","rating_scale":"5 = fast immer lohnend, 1 = nur im Sonderfall","categories":CATS,
- "requires_keys":{"flight":"setzt eigene Flüge voraus","card":"nur mit diesen Kartentypen","cardNone":"nur ohne Deutsche-Bank-Karte in 12 Monaten","status":"nur mit diesem Status","minQP":"ab diesen QP im Jahr","statusOrPlanned":"Status vorhanden oder Wechsel geplant"}},
+CATS={"status":"Status: Points and QP","earn":"Earn miles","redeem":"Redeem miles","card":"Credit card and costs"}
+out={"_meta":{"description":"Catalogue of all Miles & More optimisations rated 1 to 5 for value per effort. Based on meilenoptimieren.com and other sources. Texts are English, German under \"de\".","last_verified":"2026-11-15","rating_scale":"5 = almost always worthwhile, 1 = special cases only","categories":CATS,
+ "categories_de":{"status":"Status: Points und QP","earn":"Meilen sammeln","redeem":"Meilen einlösen","card":"Kreditkarte und Kosten"},
+ "effort_values":["low","medium","high"],
+ "freq_values":sorted(set(FREQ.values())),
+ "requires_keys":{"flight":"needs own flights","card":"only with these card types","cardNone":"only without a Deutsche Bank card in the last 12 months","status":"only with this status","minQP":"from this many QP in the year","statusOrPlanned":"status held or switch planned"}},
  "levers":levers}
 here=os.path.dirname(os.path.abspath(__file__))
 json.dump(out,open(os.path.join(here,"..","data","mm-levers.json"),"w"),ensure_ascii=False,indent=1)

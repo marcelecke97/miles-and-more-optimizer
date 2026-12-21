@@ -1,9 +1,9 @@
-# Kopiert die gemeinsamen Dateien in jeden Skill-Ordner.
-# Grund: Im Claude-Chat bekommt ein Skill nur seinen eigenen Ordner in die Sandbox,
-# Dateien im Hauptordner des Plugins sind dort nicht erreichbar.
-# Quelle bleibt der Hauptordner (data/, references/, tracker/). Nach jeder Änderung dort ausführen:
-#   python3 tools/sync_skills.py          kopieren
-#   python3 tools/sync_skills.py --check  nur prüfen, Exit 1 bei Abweichung
+# Copies the shared files into every skill folder.
+# Reason: in the Claude chat a skill only gets its own folder in the sandbox,
+# files in the main plugin folder are not reachable there.
+# The source stays the main folder (data/, references/, tracker/). Run after every change there:
+#   python3 tools/sync_skills.py          copy
+#   python3 tools/sync_skills.py --check  check only, exit 1 on mismatch
 import filecmp, os, shutil, sys
 
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -27,6 +27,6 @@ for skill in sorted(os.listdir(os.path.join(root, "skills"))):
             shutil.copyfile(s, d)
 
 if check and bad:
-    print("Nicht synchron:\n  " + "\n  ".join(bad) + "\nBitte python3 tools/sync_skills.py ausführen.")
+    print("Out of sync:\n  " + "\n  ".join(bad) + "\nPlease run python3 tools/sync_skills.py.")
     sys.exit(1)
-print(("Geprüft" if check else "Synchronisiert") + f", {len(bad)} Datei(en) " + ("abweichend" if check else "aktualisiert"))
+print(("Checked" if check else "Synchronised") + f", {len(bad)} file(s) " + ("differing" if check else "updated"))

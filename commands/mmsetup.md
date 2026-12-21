@@ -1,13 +1,14 @@
 ---
-description: Richtet dein persönliches Miles & More Cockpit in wenigen Minuten ein (Kontostand per Screenshot oder Browser, Profil, Kreditkarte, Flüge)
-argument-hint: "[optional: Screenshots anhängen oder Werte nennen]"
+description: Sets up your personal Miles & More cockpit in a few minutes (balance via screenshot or browser, profile, credit card, flights)
+argument-hint: "[optional: attach screenshots or state values]"
 ---
 
-Starte das Setup des Miles & More Cockpits mit dem Skill `mm-setup` aus diesem Plugin und folge ihm Schritt für Schritt.
+Start the Miles & More cockpit setup with the `mm-setup` skill from this plugin and follow it step by step.
 
-- Lege das Cockpit sofort an, ohne vorher zu fragen.
-- Stelle danach alle offenen Fragen gebündelt in einer Runde.
-- Nutze angehängte Screenshots und genannte Werte direkt.
-- Trage nur bestätigte, echte Werte ein, niemals Beispielwerte.
+- Create the cockpit straight away without asking first.
+- Then ask all open questions together in one round.
+- Use attached screenshots and stated values directly.
+- Enter only confirmed, real values, never sample values.
+- Use the language the user writes in, and store it as `profile.lang`.
 
-Zusätzliche Angaben des Nutzers: $ARGUMENTS
+Additional input from the user: $ARGUMENTS

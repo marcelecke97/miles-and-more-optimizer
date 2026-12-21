@@ -1,159 +1,159 @@
 ---
 name: mm-flight
-description: Alles rund um einen konkreten Flug mit Miles & More - Buchung vor dem Kauf prüfen (Airline, Umstieg, CO₂-Paket, Green Fare, PlanetBlu, Express Rail, Kosten je Statuspunkt), Meilen je Flug berechnen, Meilen oder bar in Cent je Meile, Prämienregeln (buchbare Airlines, Prämienklassen X/I/O, Hold, Stopover, Upgrades, Stornierung). Verwenden bei "ich muss nach X fliegen", "welche Verbindung soll ich buchen?", "wie viele Meilen bekomme ich?", "Meilen oder bar?", "kann ich X mit Meilen buchen?".
+description: Everything about a specific flight with Miles & More - check a booking before buying (airline, connection, CO₂ package, Green Fare, PlanetBlu, Express Rail, cost per status point), calculate miles per flight, miles or cash in cents per mile, award rules (bookable airlines, award classes X/I/O, hold, stopover, upgrades, cancellation). Use for "I have to fly to X", "Which connection should I book?", "How many miles will I get?", "Miles or cash?", "Can I book X with miles?" (also in German - "Ich muss nach X fliegen", "Meilen oder bar?").
 ---
 
-# Flug buchen mit Miles & More
+# Book a flight with Miles & More
 
-**Ausgabe:** Vor dem Antworten `${CLAUDE_SKILL_DIR}/references/output.md` lesen und anwenden: Beträge in Euro zuerst, eine kleine Grafik mit den wichtigsten Zahlen, Barpreise aus den dort genannten Quellen. Status, Heimatflughafen, Kreditkarte und Ziel laut `${CLAUDE_SKILL_DIR}/references/profile.md` holen.
+**Output:** Before answering, read and apply `${CLAUDE_SKILL_DIR}/references/output.md`: amounts in euros first, one small chart with the key numbers, cash prices from the sources named there. Get status, home airport, credit card and target as per `${CLAUDE_SKILL_DIR}/references/profile.md`.
 
-**Dateien:** Alle Pfade in diesem Skill gelten relativ zu seinem eigenen Ordner (`${CLAUDE_SKILL_DIR}`). Im Claude-Chat liegt dieser Ordner in der Sandbox, die Dateien sind also dort, auch ohne Plugin-Hauptordner.
+**Files:** All paths in this skill are relative to its own folder (`${CLAUDE_SKILL_DIR}`). In the Claude chat this folder lives in the sandbox, so the files are there even without the plugin's main folder.
 
-Regeln: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `points_per_segment`, `airlines`, `award_miles_earning`, `award_redemption`, `non_flight_status_sources`. Einträge mit `confidence: CHECK` oder `LIKELY` vor einer verbindlichen Aussage auf miles-and-more.com prüfen und das im Text sagen.
+Rules: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `points_per_segment`, `airlines`, `award_miles_earning`, `award_redemption`, `non_flight_status_sources`. Check entries with `confidence: CHECK` or `LIKELY` on miles-and-more.com before making a binding statement and say so in the text.
 
-Welcher Teil passt:
-- Bar buchen und Points sammeln → „Buchung prüfen“
-- Meilen für einen Flug oder Sammelwege → „Meilen sammeln“
-- Prämie gefunden, lohnt sie sich? → „Meilen oder bar“
-- Was ist mit Meilen buchbar? → „Prämienregeln“
-- Freie Prämienplätze suchen → Skill `mm-award-search`
+Which part fits:
+- Pay cash and earn Points → “Check a booking”
+- Miles for a flight or ways to earn → “Earn miles”
+- Found an award, is it worth it? → “Miles or cash”
+- What can be booked with miles? → “Award rules”
+- Search free award seats → skill `mm-award-search`
 
-## Buchung prüfen
+## Check a booking
 
-Bei Geschäftsreisen zahlt oft der Arbeitgeber das Ticket. Dann ist der Flugpreis nicht das Geld des Nutzers, Bonuspakete wie das CO₂-Paket aber schon. Immer fragen oder annehmen und nennen: **Wer zahlt das Ticket, wer zahlt Extras?**
+On business trips the employer often pays the ticket. Then the fare is not the user's money, but bonus packages such as the CO₂ package are. Always ask, or assume and state: **Who pays the ticket, who pays extras?**
 
-### Eingaben
+### Inputs
 
-- Strecke und Datum (Pflicht)
-- Kabine und Budget- oder Reiserichtlinie (falls Firma zahlt)
-- Aktueller Stand im Jahr: Points, QP, Ziel (FTL oder Senator). Wenn unbekannt: Tracker-Export erfragen oder ohne Statuslücke rechnen.
+- Route and date (required)
+- Cabin and budget or travel policy (if the company pays)
+- Current position in the year: Points, QP, target (FTL or Senator). If unknown: ask for a tracker export or calculate without a status gap.
 
-### Ablauf
+### Procedure
 
-1. **Optionen sammeln** (2 bis 4 realistische Varianten):
-   - Direkt oder über Hub mit QP-Airline (LH via FRA/MUC, LX via ZRH, OS via VIE, LO via WAW, SN via BRU, AZ via FCO)
-   - Eurowings direkt ab dem Heimatflughafen (Faktor 5, QP ja, PlanetBlu möglich)
-   - Star Alliance Partner (nur Points, keine QP)
-   - Bahn mit Flugnummer als Zubringer (Lufthansa Express Rail zu FRA oder MUC, nur wenn im Flugticket mit LH-Flugnummer)
-   Barpreise live holen, Reihenfolge laut `references/output.md`: Expedia-Connector für den schnellen Überblick (Gesamtpreise, Umstiege), lufthansa.com im Browser für die Aufschlüsselung in Tarif und Steuern. Bei Expedia die durchführende Airline je Segment prüfen. Geschätzte Werte als Annahme markieren.
+1. **Collect options** (2 to 4 realistic variants):
+   - Direct or via a hub with a QP airline (LH via FRA/MUC, LX via ZRH, OS via VIE, LO via WAW, SN via BRU, AZ via FCO)
+   - Eurowings direct from the home airport (factor 5, QP yes, PlanetBlu possible)
+   - Star Alliance partners (Points only, no QP)
+   - Train with a flight number as feeder (Lufthansa Express Rail to FRA or MUC, only if on the flight ticket with an LH flight number)
+   Fetch cash prices live, in the order from `references/output.md`: Expedia connector for a quick overview (total prices, connections), lufthansa.com in the browser for the breakdown into fare and taxes. With Expedia check the operating airline per segment. Mark estimated values as assumptions.
 
-2. **Je Option rechnen:**
-   - Segmente zählen, jedes kontinental oder interkontinental. Ein Umstieg verdoppelt die Segmente und damit die Points und QP.
-   - Points/QP nach Tabelle (kontinental 20/20/40/40, interkontinental 60/80/200/400 für Y/W/J/F). QP nur auf QP-Airlines.
-   - Meilen = Flugpreis ohne Steuern × 6 (LH, LX, OS, SN, EN, OU, LO, UA, AC, NH) oder × 5 (Eurowings, Discover, Luxair, andere), bei Ticket einer Miles & More Airline.
-   - Bonus wählen, **nur einer pro Flug**:
-     - CO₂-Paket: bis +80 % Points/QP, bis +20 % HCP. Auch nachträglich im laufenden Jahr kaufbar. Nicht für Flüge mit bereits geleistetem Lufthansa-Group-CO₂-Beitrag.
-     - Green Fare: +20 % Europa, +10 % Langstrecke. Nur bei Buchung. Nicht mit CO₂-Paket kombinierbar.
-     - PlanetBlu (nur Eurowings): +5 / +10 / +50 %. Sweet Spot Eurowings BIZclass.
-   - Kosten je Statuspunkt = Aufpreis in € / zusätzliche QP (oder Points). Benchmarks: CO₂-Paket teils unter 0,50 €, PlanetBlu teils unter 1 €, Uptrip ca. 0,80 €.
+2. **Calculate per option:**
+   - Count segments, each continental or intercontinental. A connection doubles the segments and with them Points and QP.
+   - Points/QP by table (continental 20/20/40/40, intercontinental 60/80/200/400 for Y/W/J/F). QP only on QP airlines.
+   - Miles = fare excl. taxes × 6 (LH, LX, OS, SN, EN, OU, LO, UA, AC, NH) or × 5 (Eurowings, Discover, Luxair, others), for a ticket from a Miles & More airline.
+   - Choose a bonus, **only one per flight**:
+     - CO₂ package: up to +80% Points/QP, up to +20% HCP. Can also be bought retroactively in the current year. Not for flights with an existing Lufthansa Group CO₂ contribution.
+     - Green Fare: +20% Europe, +10% long-haul. At booking only. Cannot be combined with the CO₂ package.
+     - PlanetBlu (Eurowings only): +5 / +10 / +50%. Sweet spot Eurowings BIZclass.
+   - Cost per status point = surcharge in € / additional QP (or Points). Benchmarks: CO₂ package often under €0.50, PlanetBlu often under €1, Uptrip about €0.80.
 
-3. **Bewerten:**
-   - Fehlen dem Nutzer QP für sein Ziel, zählen QP am meisten.
-   - Ist der Status sicher, zählen Meilen und Reisezeit mehr.
-   - Mehr Umstiege nur empfehlen, wenn der Zusatznutzen die Reisezeit klar rechtfertigt. Bei Geschäftsreisen die Reiserichtlinie respektieren.
+3. **Evaluate:**
+   - If the user lacks QP for their target, QP count most.
+   - If status is safe, miles and travel time count more.
+   - Only recommend more connections if the extra benefit clearly justifies the travel time. On business trips respect the travel policy.
 
-### Ausgabeformat
+### Output format
 
-Eine kurze Tabelle, danach eine Empfehlung in ein bis zwei Sätzen:
+A short table, then a recommendation in one or two sentences:
 
-| Option | Preis | Segmente | Points | QP | Meilen | Bonus | Kosten je QP |
+| Option | Price | Segments | Points | QP | Miles | Bonus | Cost per QP |
 |---|---|---|---|---|---|---|---|
 
-Dann:
-- **Empfehlung:** welche Option, welcher Bonus.
-- **Annahmen:** Preise, Steuern, Paketpreise.
-- **Nach der Buchung:** CO₂-Paket gleich oder später kaufen, Miles & More Nummer in der Buchung prüfen, Flug im Cockpit unter „Flug buchen“ → „Meine Flüge“ als „geplant“ eintragen (das eigene Miles & More Cockpit per `list_artifacts` mit query „Miles & More Cockpit“ finden, sonst `mm-setup` anbieten).
+Then:
+- **Recommendation:** which option, which bonus.
+- **Assumptions:** prices, taxes, package prices.
+- **After booking:** buy the CO₂ package straight away or later, check the Miles & More number in the booking, enter the flight in the cockpit under “Book a flight” → “My flights” as “planned” (find the user's own Miles & More cockpit with `list_artifacts`, query “Miles & More Cockpit”, otherwise offer `mm-setup`).
 
-### Beispiel
+### Example
 
-Hamburg–Mailand, Economy, Firma zahlt, dem Nutzer fehlen 120 QP (Verbindungen hypothetisch, vor Nutzung Flugplan prüfen):
-- LH HAM–FRA–MXP: 2 Segmente = 40 QP, mit CO₂ +80 % = 72 QP
-- Eurowings HAM–MXP direkt: 1 Segment = 20 QP, mit PlanetBlu Pro = 30 QP
-- Ergebnis: LH via FRA bringt 2,4× so viele QP. Bei kurzer Umsteigezeit und gleicher Firmenkostenlage LH empfehlen, das CO₂-Paket privat dazubuchen.
+Hamburg–Milan, Economy, company pays, the user lacks 120 QP (connections hypothetical, check the schedule before use):
+- LH HAM–FRA–MXP: 2 segments = 40 QP, with CO₂ +80% = 72 QP
+- Eurowings HAM–MXP direct: 1 segment = 20 QP, with PlanetBlu Pro = 30 QP
+- Result: LH via FRA earns 2.4× as many QP. With a short connection time and the same company cost position recommend LH and add the CO₂ package privately.
 
-### Grenzen
-- **Umfang des CO₂-Pakets:** Ob ein Paket alle Segmente eines Tickets inklusive Zubringer abdeckt oder je Flug gekauft wird, ist nicht belegt (CHECK). Rechnungen wie 864 für HAM–FRA–JFK–FRA–HAM gehen von allen Segmenten aus. Diese Annahme immer nennen.
+### Limits
+- **Scope of the CO₂ package:** Whether a package covers all segments of a ticket including feeders or is bought per flight is not documented (CHECK). Calculations such as 864 for HAM–FRA–JFK–FRA–HAM assume all segments. Always name this assumption.
 
-- Paketpreise schwanken je Strecke und Tarif. Erst im Buchungsdialog sichtbar, daher immer als Schätzung kennzeichnen.
-- Bei Eurowings BIZclass wurde die Kabine beim CO₂-Kauf teils falsch als Economy angezeigt. Vor dem Kauf prüfen.
-- Keine Buchung ausführen. Nur empfehlen.
+- Package prices vary by route and fare. They only show in the booking dialog, so always label them as an estimate.
+- On Eurowings BIZclass the cabin was sometimes wrongly shown as Economy when buying the CO₂ package. Check before buying.
+- Do not execute a booking. Only recommend.
 
-## Meilen sammeln
+## Earn miles
 
-### Meilen für einen Flug berechnen
+### Calculate miles for a flight
 
-**Ticket von einer Miles & More Airline ausgestellt** (LH, LX, OS, SN, EN, 4Y, EW, AZ, LO, OU, LG):
+**Ticket issued by a Miles & More airline** (LH, LX, OS, SN, EN, 4Y, EW, AZ, LO, OU, LG):
 
 ```
-Meilen = (Flugpreis + Airline-Zuschläge, ohne Steuern/Gebühren) × Faktor
+Miles = (fare + airline surcharges, excl. taxes/fees) × factor
 ```
 
-| Status | LH, LH City, LX, OS, SN, EN, OU, LO, UA, AC, NH | Discover, Eurowings, Luxair, andere |
+| Status | LH, LH City, LX, OS, SN, EN, OU, LO, UA, AC, NH | Discover, Eurowings, Luxair, others |
 |---|---|---|
-| ohne Status | 4 | 4 |
-| Frequent Traveller und höher | 6 | 5 |
+| no status | 4 | 4 |
+| Frequent Traveller and higher | 6 | 5 |
 
-Beispiel mit Status: 1.000 € Flugbasis auf LH = 6.000 Meilen, ohne Status 4.000.
+Example with status: €1,000 fare base on LH = 6,000 miles, without status 4,000.
 
-Wenn nur der Gesamtpreis bekannt ist, Steuern grob abziehen und das als Annahme markieren (Europa oft 50 bis 120 €, Langstrecke 150 bis 400 €).
+If only the total price is known, subtract taxes roughly and mark it as an assumption (Europe often €50 to €120, long-haul €150 to €400).
 
-**Ticket von einer Partner-Airline ausgestellt** (z. B. united.com): distanzbasiert, Prozentsatz der Flugstrecke je Buchungsklasse. Den Miles & More Meilenrechner auf miles-and-more.com nennen und keine Prozentwerte erfinden.
+**Ticket issued by a partner airline** (e.g. united.com): distance-based, a percentage of the flight distance per booking class. Point to the Miles & More mileage calculator on miles-and-more.com and do not invent percentages.
 
-### Status zum Flugdatum
+### Status on the flight date
 
-Der Meilenfaktor richtet sich nach dem Status am Flugdatum (siehe `${CLAUDE_SKILL_DIR}/references/profile.md`). Ohne Status Faktor 4. Ist der Status zum Flugdatum unklar, beide Varianten nennen.
+The miles factor depends on the status on the flight date (see `${CLAUDE_SKILL_DIR}/references/profile.md`). Without status factor 4. If the status on the flight date is unclear, name both variants.
 
-### Effizient Meilen sammeln
+### Earn miles efficiently
 
-1. **Fliegen mit Status-Faktor 6:** Geschäftsreisen auf LH, LX, OS, SN, LO, United, Air Canada, ANA mit Miles & More Nummer buchen. Partner-Tickets bringen oft weniger.
-2. **Miles & More Kreditkarte:** 1 Meile je 2 € (Gold privat), Business-Karte 1 je 1 €. Kartenumsatz-Meilen zählen zusätzlich für den Points-Tausch (je 5.000 Meilen 20 Points + 20 QP, max. 25.000 Meilen pro Jahr, nur Gold, Gold Business, Statuskarte). Doppeleffekt. Willkommensbonus Gold bis 30.11.2026: 20.000 Meilen + 40 Points (privat), 50.000 + 40 (Business). Revolut-Umsätze zählen laut Leserkommentar bis 5.000 € pro Monat für die Kartenmeilen (CHECK).
-3. **Shopping-Portal und Aktionen:** regelmäßig 2 bis 4 Meilen je Euro bei Partnern (Booking, Mietwagen). Vor großen Online-Käufen prüfen.
-4. **Hotels und Mietwagen:** Partner mit Meilengutschrift wählen, wenn der Preis gleich ist.
-5. **Meilenkauf:** Bundle&Go ab ca. 1,18 Cent je Meile, Pakete L/XL bringen zusätzlich 100/150 Points. Zeitschriftenabos ab ca. 1,06 Cent je Meile. Nur bei konkretem Einlöseziel mit Wert über 1,5 Cent.
-6. **Meilen nicht horten ohne Ziel:** Dynamische Preise und Abwertungen (Business-Prämien 2026 im Schnitt +6,8 % Meilen und deutlich höhere Zuzahlungen) drücken den Wert gelagerter Meilen.
+1. **Fly with status factor 6:** book business trips on LH, LX, OS, SN, LO, United, Air Canada, ANA with a Miles & More number. Partner tickets often earn less.
+2. **Miles & More credit card:** 1 mile per €2 (Gold personal), business card 1 per €1. Card spend miles also count for the Points exchange (per 5,000 miles 20 Points + 20 QP, max. 25,000 miles per year, Gold, Gold Business, status card only). Double effect. Gold welcome bonus until 30/11/2026: 20,000 miles + 40 Points (personal), 50,000 + 40 (business). According to a reader comment, Revolut spend counts up to €5,000 a month towards card miles (CHECK).
+3. **Shopping portal and promotions:** regularly 2 to 4 miles per euro at partners (Booking, car rental). Check before big online purchases.
+4. **Hotels and car rental:** choose partners with miles credit if the price is the same.
+5. **Buying miles:** Bundle&Go from about 1.18 cents per mile, packages L/XL also earn 100/150 Points. Magazine subscriptions from about 1.06 cents per mile. Only with a specific redemption goal worth over 1.5 cents.
+6. **Do not hoard miles without a goal:** dynamic prices and devaluations (Business awards in 2026 on average +6.8% miles and much higher surcharges) erode the value of stored miles.
 
-### Meilenverfall
+### Miles expiry
 
-Mit Status verfallen Meilen nicht, nach Statusverlust bleiben sie 36 Monate gültig. Eine Miles & More Kreditkarte schützt zusätzlich.
+With status miles do not expire, after losing status they stay valid for 36 months. A Miles & More credit card protects them as well.
 
-### Ausgabeformat
+### Output format
 
-Für eine Flugberechnung: Tabelle mit Strecke, Airline, Flugbasis, Faktor, Meilen, Points, QP. Für eine Sammelstrategie: drei bis fünf konkrete Hebel mit geschätztem Jahresertrag und Aufwand.
+For a flight calculation: table with route, airline, fare base, factor, miles, Points, QP. For an earning strategy: three to five concrete actions with estimated yearly yield and effort.
 
-## Meilen oder bar
+## Miles or cash
 
-### Formel
+### Formula
 
 ```
-Wert je Meile (Cent) = (Cash-Preis − Zuzahlung bei Prämie − entgangene Meilen × 1,0 ct) / Meilenpreis × 100
+Value per mile (cents) = (cash price − award surcharges − forgone miles × 1.0 ct) / miles price × 100
 ```
 
-- **Cash-Preis:** gleicher Flug, gleiche Kabine, gleicher Tag. Quelle nennen (miles-and-more.com Barpreis, Google Flights, Airline-Website).
-- **Zuzahlung:** Steuern, Gebühren und Zuschläge der Prämie in Euro. Bei LH-Langstrecke in Business oft mehrere hundert Euro.
-- **Entgangene Meilen:** Wer bar zahlt, sammelt Meilen. Mit Status Faktor 6 (LH, LX, OS, SN, EN, OU, LO, United, Air Canada, ANA) oder 5 (Discover, Eurowings, Luxair, andere) auf Flugpreis + Airline-Zuschläge ohne Steuern. Mit 1,0 Cent je Meile ansetzen.
-- **Entgangene Statuspunkte:** Prämienflüge bringen keine Points und keine QP. Wenn der Nutzer Punkte für seinen Status braucht, separat ausweisen. Dafür den Skill `mm-status` nutzen.
+- **Cash price:** same flight, same cabin, same day. Name the source (miles-and-more.com cash price, Google Flights, airline website).
+- **Surcharges:** taxes, fees and surcharges of the award in euros. On LH long-haul in Business often several hundred euros.
+- **Forgone miles:** whoever pays cash earns miles. With status factor 6 (LH, LX, OS, SN, EN, OU, LO, United, Air Canada, ANA) or 5 (Discover, Eurowings, Luxair, others) on fare + airline surcharges excl. taxes. Value at 1.0 cent per mile.
+- **Forgone status points:** award flights earn no Points and no QP. If the user needs points for their status, show this separately. Use the `mm-status` skill for that.
 
-### Bewertung
+### Rating
 
-| Cent je Meile | Urteil |
+| Cents per mile | Verdict |
 |---|---|
-| unter 1,0 | Schwach. Bar zahlen und Meilen sammeln |
-| 1,0 bis 1,5 | Okay, wenn Meilen ohnehin für diesen Zweck gespart wurden |
-| 1,5 bis 2,0 | Gut |
-| über 2,0 | Sehr gut. Buchen |
+| under 1.0 | Weak. Pay cash and earn miles |
+| 1.0 to 1.5 | Okay if the miles were saved for this purpose anyway |
+| 1.5 to 2.0 | Good |
+| over 2.0 | Very good. Book it |
 
-Referenz laut reisetopia: Economy im Schnitt 0,7 Cent, Business 1,7 Cent, First 2,3 Cent.
+Reference per reisetopia: Economy on average 0.7 cents, Business 1.7 cents, First 2.3 cents.
 
-### Typische Muster
+### Typical patterns
 
-- **Europa-Economy mit LH/LX/OS:** dynamischer Preis plus Zuschläge, meist unter 1 Cent. Fast immer bar zahlen.
-- **Meilenschnäppchen bei Partnern** (Brussels, ITA, LOT): ab 12.000 Meilen Europa hin und zurück in Economy. Kann sich lohnen, Zuzahlung prüfen.
-- **Langstrecke Business/First:** hier entsteht der Wert. Partner mit fester Tabelle (United, ANA, Singapore, Air Canada) haben oft niedrigere Zuschläge als LH.
-- **Abflug im Ausland** (CPH, AMS, ZRH): Bar- und Prämienpreise ab dort vergleichen, Positionierungsflug ab dem Heimatflughafen einrechnen.
+- **European Economy with LH/LX/OS:** dynamic price plus surcharges, mostly under 1 cent. Almost always pay cash.
+- **Miles bargains at partners** (Brussels, ITA, LOT): from 12,000 miles Europe return in Economy. Can be worth it, check the surcharges.
+- **Long-haul Business/First:** this is where the value is. Partners with a fixed chart (United, ANA, Singapore, Air Canada) often have lower surcharges than LH.
+- **Departure abroad** (CPH, AMS, ZRH): compare cash and award prices from there, include the positioning flight from the home airport.
 
-### Ausgabeformat
+### Output format
 
-Kurze Tabelle mit Cash-Preis, Meilen + Zuzahlung, entgangene Meilen, Wert je Meile, Urteil. Darunter ein Satz Empfehlung. Annahmen (z. B. geschätzte Zuschläge) klar als Annahme markieren.
+Short table with cash price, miles + surcharges, forgone miles, value per mile, verdict. Below it one sentence of recommendation. Clearly mark assumptions (e.g. estimated surcharges) as assumptions.
 
 ```python
 def cents_per_mile(cash_eur, award_miles, award_cash_eur, fare_base_eur, factor=6, mile_value_ct=1.0):
@@ -161,47 +161,47 @@ def cents_per_mile(cash_eur, award_miles, award_cash_eur, fare_base_eur, factor=
     return round((cash_eur - award_cash_eur - forgone) / award_miles * 100, 2)
 ```
 
-## Prämienregeln
+## Award rules
 
-### Welche Airlines sind mit Meilen buchbar?
+### Which airlines can be booked with miles?
 
-- **Miles & More Airlines:** Lufthansa, Lufthansa City, SWISS, Austrian, Brussels, Air Dolomiti, Discover, Eurowings, ITA, LOT, Croatia, Luxair.
-- **Star Alliance:** alle Mitglieder, darunter United, Air Canada, ANA, Singapore, Turkish, Thai, TAP, EVA, Air India, Air New Zealand, Asiana, Avianca, Copa, EgyptAir, Ethiopian, Shenzhen, South African.
-- **Bilaterale Partner:** z. B. Cathay Pacific, Air Astana, LATAM. Verfügbarkeit im Einzelfall prüfen.
+- **Miles & More airlines:** Lufthansa, Lufthansa City, SWISS, Austrian, Brussels, Air Dolomiti, Discover, Eurowings, ITA, LOT, Croatia, Luxair.
+- **Star Alliance:** all members, including United, Air Canada, ANA, Singapore, Turkish, Thai, TAP, EVA, Air India, Air New Zealand, Asiana, Avianca, Copa, EgyptAir, Ethiopian, Shenzhen, South African.
+- **Bilateral partners:** e.g. Cathay Pacific, Air Astana, LATAM. Check availability case by case.
 
-### Preislogik
+### Pricing logic
 
-| Airline-Gruppe | Preis | Konsequenz |
+| Airline group | Price | Consequence |
 |---|---|---|
-| LH, LH City, LX, OS, Discover, Air Dolomiti | dynamisch, folgt dem Barpreis | Günstige Cash-Tage = günstige Prämientage. Google Flights als Indikator |
-| Alle anderen Partner | feste Prämientabelle | Nur die Verfügbarkeit in X/I/O zählt. Hier bringt die Prämiensuche am meisten |
+| LH, LH City, LX, OS, Discover, Air Dolomiti | dynamic, follows the cash price | Cheap cash days = cheap award days. Google Flights as an indicator |
+| All other partners | fixed award chart | Only availability in X/I/O counts. This is where the award search helps most |
 
-Steuern, Gebühren und Zuschläge sind immer bar zu zahlen. Meilen decken sie nicht mehr ab.
+Taxes, fees and surcharges always have to be paid in cash. Miles no longer cover them.
 
-### Prämienklassen für Partner
+### Award classes for partners
 
-Partnerflüge sind verlässlich nur in **X (Economy), I (Business), O (First)** buchbar. Auf united.com (ohne Login) lässt sich die Klasse in den Flugdetails ablesen.
+Partner flights can reliably be booked only in **X (Economy), I (Business), O (First)**. On united.com (without login) the class can be read in the flight details.
 
 ### Hold
 
-Bis zu **5 Tage** kostenlos telefonisch über das Miles & More Service Center. Gilt für LH, LX, OS, SN und ausgewählte Star Alliance Partner. Bei seltenen Business/First-Plätzen zuerst halten, dann in Ruhe Zuzahlung und Urlaub klären.
+Up to **5 days** free of charge by phone via the Miles & More Service Center. Applies to LH, LX, OS, SN and selected Star Alliance partners. For scarce Business/First seats hold first, then sort out surcharges and leave in peace.
 
-### Zubringer ab dem Heimatflughafen
+### Feeder from the home airport
 
-Langstrecken-Prämien starten meist ab FRA, MUC, ZRH oder VIE. Manche Prämie ist mit Zubringer nicht mehr buchbar. Immer die komplette Strecke vom Heimatflughafen bis zum Ziel auf miles-and-more.com testen. Alternative: Zubringer bar buchen, Mindestumsteigezeit großzügig planen.
+Long-haul awards mostly start from FRA, MUC, ZRH or VIE. Some awards can no longer be booked with a feeder. Always test the complete route from the home airport to the destination on miles-and-more.com. Alternative: book the feeder in cash, plan the minimum connection time generously.
 
-### Weitere Produkte
+### Other products
 
-- **Stopover:** bis 2 Stopover oder Gabelflüge je Hin- und Rückflug bei 3-Regionen-Prämien (LIKELY).
-- **Round the World:** 195.000 (Y) / 400.000 (J) / 540.000 (F) Meilen, Atlantik und Pazifik queren, max. 7 Stopover, 10 Segmente, nur telefonisch.
-- **Meilenschnäppchen:** nur noch bei Partnern, monatlich wechselnd. Europa Economy ab 12.000 Meilen hin und zurück.
-- **LH First:** wird nicht mehr an Partnerprogramme freigegeben. Miles & More ist der einzige Meilenweg.
-- **SWISS First als Prämie:** nur für Senator und HON Circle.
+- **Stopover:** up to 2 stopovers or open jaws per outbound and return on 3-region awards (LIKELY).
+- **Round the World:** 195,000 (Y) / 400,000 (J) / 540,000 (F) miles, cross the Atlantic and Pacific, max. 7 stopovers, 10 segments, by phone only.
+- **Miles bargains:** only at partners now, changing monthly. European Economy from 12,000 miles return.
+- **LH First:** no longer released to partner programmes. Miles & More is the only miles route.
+- **SWISS First as an award:** only for Senator and HON Circle.
 
 ### Upgrades
 
-Seit 17. Februar 2026 über die Online-Warteliste unter „Aktuelle Buchungen“. Frequent Traveller haben keine Upgrade-Priorität und keine eVoucher (Ausnahme: 1 eVoucher als Extra Benefit ab 700 QP). Die Prämiensuche zeigt keine LH-Upgradeverfügbarkeit.
+Since 17 February 2026 via the online waiting list under “Current bookings”. Frequent Travellers have no upgrade priority and no eVouchers (exception: 1 eVoucher as Extra Benefit from 700 QP). The award search shows no LH upgrade availability.
 
-### Stornierung
+### Cancellation
 
-Flex-Prämien in Economy, Premium Economy und Business seit Juni 2026 wieder kostenlos stornierbar. Bei anderen Tarifen Gebühr im Tarif prüfen.
+Flex awards in Economy, Premium Economy and Business have been cancellable free of charge again since June 2026. For other fares check the fee in the fare.

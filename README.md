@@ -1,67 +1,71 @@
 # Miles & More Optimizer
 
-Ein Plugin für Claude, das dir hilft, mit Lufthansa Miles & More mehr aus deinen Flügen herauszuholen: Status planen, Prämienflüge finden, Meilen richtig einsetzen. Dazu gehört ein persönliches Cockpit, das nur deine echten Daten zeigt.
+A plugin for Claude that helps you get more out of your Lufthansa Miles & More flights: plan your status, find award flights, use miles well. It includes a personal cockpit that shows only your real data. The cockpit and the skills work in English and German.
 
-**Schnellstart:** Plugin installieren, dann `/mmsetup` eingeben. Claude legt dein Cockpit an, liest deinen Kontostand per Screenshot oder Browser ab und fragt den Rest in einer Runde. Nach wenigen Minuten steht dein persönlicher Stand.
+**Quick start:** install the plugin, then type `/mmsetup`. Claude creates your cockpit, reads your balance from a screenshot or the browser and asks the rest in one round. After a few minutes your personal status is in place.
 
-Nicht offiziell. Kein Angebot von Lufthansa oder Miles & More. Alle Regeln mit Stand und Quelle in [`data/mm-rules.json`](data/mm-rules.json).
+Unofficial. Not an offer from Lufthansa or Miles & More. All rules with date and source are in [`data/mm-rules.json`](data/mm-rules.json).
 
-## Was du damit machen kannst
+## What you can do with it
 
-| Frag Claude zum Beispiel | Was passiert |
+| Ask Claude, for example | What happens |
 |---|---|
-| `/mmsetup` | Claude legt dein persönliches Cockpit an und übernimmt deinen Kontostand per Screenshot oder Login, bei dem Claude nur abliest |
-| „Reicht das dieses Jahr für Frequent Traveller?“ | Prognose für Points und Qualifying Points mit den günstigsten Wegen, die Lücke zu schließen |
-| „Finde Business-Prämien von FRA nach Tokio in den nächsten 4 Wochen.“ | Live-Suche nach freien Prämienplätzen über Seats.aero |
-| „70.000 Meilen + 450 € oder 2.900 € bar?“ | Wert je Meile in Cent, inklusive der Meilen, die dir beim Barzahlen entgehen |
-| „Ich muss nach Mailand, die Firma zahlt. Was soll ich buchen?“ | Vergleich der Verbindungen nach Points, QP und Meilen, mit Kosten je Statuspunkt |
-| „Jahresend-Check“ | Datierte To-do-Liste bis 31.12., damit nichts verfällt |
-| „Was kann ich noch optimieren?“ | Alle 57 Hebel bewertet und nach deinem Profil gefiltert, Erledigtes abgehakt |
+| `/mmsetup` | Claude creates your personal cockpit and takes your balance from a screenshot or a login in which Claude only reads |
+| "Is this enough for Frequent Traveller this year?" | Forecast for Points and Qualifying Points with the cheapest ways to close the gap |
+| "Find business award seats from FRA to Tokyo in the next 4 weeks." | Live search for free award seats via Seats.aero |
+| "70,000 miles + €450 or €2,900 in cash?" | Value per mile in cents, including the miles you forgo when paying cash |
+| "I have to go to Milan, the company pays. What should I book?" | Comparison of connections by Points, QP and miles, with cost per status point |
+| "Year-end check" | Dated to-do list up to 31 December so nothing expires |
+| "What else can I optimise?" | All 57 levers rated and filtered by your profile, completed ones ticked off |
 
-## Enthalten
+## Language
 
-| Skill | Wofür |
+English is the default. The cockpit has an **EN | DE** toggle in the header. The choice is stored in your profile (`profile.lang`) and in the browser, and survives a reset and a backup restore. Numbers, dates and currency follow the language. The skills answer in the language you write in, and `/mmsetup` asks for your language first.
+
+## What is included
+
+| Skill | Purpose |
 |---|---|
-| `mm-setup` (Befehl `/mmsetup`) | Erster Schritt: Cockpit anlegen, Kontostand, Profil, Kreditkarte, optional Flüge |
-| `mm-status` | Statusprognose, Lücke zu Frequent Traveller oder Senator, günstigste Points und QP, ab Oktober Jahresend-Check |
-| `mm-flight` | Rund um einen Flug: Buchung prüfen, Meilen je Flug, Meilen oder bar, Prämienregeln |
-| `mm-award-search` | Prämienplätze über den Seats.aero MCP-Server (gratis bis 60 Tage im Voraus) |
-| `mm-optimizations` | Katalog aller Hebel (Status, Meilen sammeln, Einlösen, Kreditkarte) mit Bewertung, Filter und Abhaken |
+| `mm-setup` (command `/mmsetup`) | First step: create the cockpit, balance, profile, credit card, optional flights |
+| `mm-status` | Status forecast, gap to Frequent Traveller or Senator, cheapest Points and QP, year-end check from October |
+| `mm-flight` | Everything about one flight: check the booking, miles per flight, miles or cash, award rules |
+| `mm-award-search` | Award seats via the Seats.aero MCP server (free up to 60 days ahead) |
+| `mm-optimizations` | Catalogue of all levers (status, earning miles, redeeming, credit card) with rating, filter and tick-off |
 
-Außerdem:
-- **Cockpit** (`tracker/index.html`): startet leer mit Anleitung, keine Beispieldaten. Drei Bereiche:
-  - **Mein Stand:** Status, Points und QP mit Ziel, Meilen, Kreditkarte und ein Satz Prognose bis 31.12.
-  - **Jetzt tun:** deine Top 5 Hebel, einmal einzurichtende Sammelwege (Shopping-Portal, Amazon, Payback, Kartentausch, App), dein Weg zum Status und das nächste Kartenlevel. Alle 57 Hebel hinter „Alle Hebel anzeigen“.
-  - **Flug buchen:** ein Ablauf aus Prämiensuche, Meilen oder bar, Verbindungsvergleich für Points und „Meine Flüge“ mit geplanten und geflogenen Flügen.
-  - Oben rechts „?“ für Hilfe und Grundlagen und „Profil & Kontostand“ mit Screenshot-Import, Sicherung und Rückblick.
-- **MCP-Server:** nur `seats-aero` (https://seats.aero/mcp), anonym nutzbar.
-- **Ausgaberegeln** (`references/output.md`): Beträge in Euro, eine kleine Grafik pro Antwort.
+Also:
+- **Cockpit** (`tracker/index.html`): starts empty with instructions and no sample data. Three areas:
+  - **My status:** status, Points and QP with target, miles, credit card and one sentence of forecast to 31 December.
+  - **Do now:** your top 5 levers, one-off earning routes (shopping portal, Amazon, Payback, card exchange, app), your path to status and the next card level. All 57 levers behind "Show all levers".
+  - **Book a flight:** one flow of award search, miles or cash, connection comparison for Points and "My flights" with planned and flown flights.
+  - Top right: "?" for help and basics, "Profile & balance" with screenshot import, backup and review, and the EN | DE toggle.
+- **MCP server:** only `seats-aero` (https://seats.aero/mcp), usable anonymously.
+- **Output rules** (`references/output.md`): amounts in euros, one small chart per answer.
 
 ## Installation
 
-Du brauchst ein bezahltes Claude-Abo (Pro reicht). Das Cockpit ist ein Artifact und läuft in der Claude-App: im Browser auf claude.ai, in der Desktop-App und in Cowork.
+You need a paid Claude plan (Pro is enough). The cockpit is an artifact and runs in the Claude app: in the browser on claude.ai, in the desktop app and in Cowork.
 
-### Mit ZIP (für Kollegen)
+### With a ZIP (for colleagues)
 
-1. Die ZIP-Datei von Marcel speichern. Nicht entpacken.
-2. In Claude **Anpassen › Plugins** öffnen (https://claude.ai/customize/plugins).
-3. **Hinzufügen › Plugin hochladen** wählen und die ZIP auswählen.
-4. Im Plugin den Reiter **Connectors** öffnen und **Seats.aero** hinzufügen und verbinden. Ohne diesen Schritt geht alles außer der Prämiensuche.
-5. Einen neuen Chat öffnen und **`/mmsetup`** eingeben (oder „Richte mein Miles & More Cockpit ein“). Screenshots deines Miles & More Kontos kannst du direkt mitschicken.
+1. Save the ZIP file you received. Do not unzip it.
+2. In Claude open **Customize › Plugins** (https://claude.ai/customize/plugins).
+3. Choose **Add › Upload plugin** and select the ZIP.
+4. In the plugin open the **Connectors** tab, add **Seats.aero** and connect it. Without this step everything works except the award search.
+5. Open a new chat and type **`/mmsetup`** (or "Set up my Miles & More cockpit"). You can send screenshots of your Miles & More account right away.
 
-Claude legt dabei ein eigenes Artifact „Miles & More Cockpit“ in deinem Konto an. Nur du siehst es, deine Daten liegen nur dort. Beim ersten Öffnen fragt Claude, ob das Cockpit Claude und den Seats.aero Connector nutzen darf.
+Claude creates its own artifact "Miles & More Cockpit" in your account. Only you see it, and your data is stored only there. On first opening, Claude asks whether the cockpit may use Claude and the Seats.aero connector.
 
-### Update auf eine neue Version
+### Update to a new version
 
-1. **Anpassen › Plugins**, „Miles & More Optimizer“ öffnen, im Menü **Entfernen**.
-2. Die neue ZIP wie oben hochladen.
-3. Neuer Chat, `/mmsetup`. Claude findet dein Cockpit, spielt die neue Version ein und behält deine Daten.
+1. **Customize › Plugins**, open "Miles & More Optimizer", choose **Remove** in the menu.
+2. Upload the new ZIP as above.
+3. New chat, `/mmsetup`. Claude finds your cockpit, installs the new version and keeps your data.
 
-Das Entfernen des Plugins löscht dein Cockpit nicht. Das Cockpit ist ein eigenes Artifact in deinem Konto.
+Removing the plugin does not delete your cockpit. The cockpit is a separate artifact in your account.
 
-### Über GitHub (mit Zugang zum Repo)
+### Via GitHub (with access to the repo)
 
-Das Repo ist privat. Mit Zugang geht statt der ZIP auch **Hinzufügen › Marketplace hinzufügen** mit `marcelecke97/miles-and-more-optimizer`. Claude fragt dann nach deinem GitHub-Konto. Updates kommen über **Nach Updates suchen**, ohne neue ZIP.
+The repo is private. With access you can use **Add › Add marketplace** with `marcelecke97/miles-and-more-optimizer` instead of the ZIP. Claude then asks for your GitHub account. Updates come through **Check for updates**, without a new ZIP.
 
 ### Claude Code
 
@@ -71,50 +75,56 @@ claude
 /plugin install miles-and-more-optimizer@marcelecke
 ```
 
-In Claude Code gibt es keine Artifacts. Das Setup legt das Cockpit dort als HTML-Datei an, die du im Browser öffnest. Die Daten bleiben dann nur in diesem Browser.
+Claude Code has no artifacts. Setup creates the cockpit there as an HTML file that you open in the browser. The data then stays in that browser only.
 
-### Für die Pflege des Plugins
+### Maintaining the plugin
 
-Quelle für gemeinsame Dateien ist der Hauptordner: `data/`, `references/`, `tracker/index.html`. Im Claude-Chat bekommt ein Skill nur seinen eigenen Ordner, deshalb liegt in jedem Skill-Ordner eine Kopie. Nach jeder Änderung im Hauptordner:
+The source for shared files is the main folder: `data/`, `references/`, `tracker/index.html`. In the Claude chat a skill only gets its own folder, so every skill folder holds a copy. After every change in the main folder:
 
 ```bash
 python3 tools/sync_skills.py
 ```
 
-ZIP für die Weitergabe bauen:
+The lever catalogue is generated. English texts live in `tools/levers_en.py`, German texts and the other fields in `tools/levers_src.py`. After editing them:
+
+```bash
+python3 tools/levers_src.py && python3 tools/build_tracker.py && python3 tools/sync_skills.py
+```
+
+Build a ZIP for distribution:
 
 ```bash
 python3 tools/sync_skills.py --check && git archive --format=zip -o miles-and-more-optimizer.zip HEAD
 ```
 
-Die ZIP enthält nur Plugin-Dateien und die leere Cockpit-Vorlage, keine persönlichen Daten.
+The ZIP contains only plugin files and the empty cockpit template, no personal data.
 
-## Datenschutz und Sicherheit
+## Privacy and security
 
-- Claude fragt **nie** nach Passwort, PIN, Servicekartennummer oder 2FA-Code. Beim Browser-Weg loggst du dich selbst ein, Claude liest nur ab.
-- Claude bucht nichts, tauscht keine Meilen und ändert nichts in deinem Miles & More Konto.
-- Der Tracker speichert nur, was du bestätigst: Vorname, Heimatflughafen, Status, Punkte, Meilen, Kreditkartentyp, geplante Flüge. Keine Karten- oder Servicekartennummern.
-- Seats.aero wird anonym genutzt. Ein Pro-Abo ist optional und nur für Suchen mehr als 60 Tage im Voraus nötig.
+- Claude **never** asks for a password, PIN, service card number or 2FA code. With the browser route you log in yourself and Claude only reads.
+- Claude books nothing, exchanges no miles and changes nothing in your Miles & More account.
+- The tracker stores only what you confirm: first name, home airport, status, points, miles, credit card type, planned flights. No card or service card numbers.
+- Seats.aero is used anonymously. A Pro subscription is optional and only needed for searches more than 60 days ahead.
 
-## Aktualität
+## Currency of the rules
 
-Miles & More ändert Regeln mehrmals im Jahr. Jede Regel in `data/mm-rules.json` hat ein Prüfdatum und eine Konfidenz (`VERIFIED`, `LIKELY`, `CHECK`). Die Skills nennen unsichere Regeln als solche. Verbindlich ist immer dein Miles & More Konto.
+Miles & More changes its rules several times a year. Every rule in `data/mm-rules.json` has a verification date and a confidence level (`VERIFIED`, `LIKELY`, `CHECK`). The skills name uncertain rules as such. Your Miles & More account is always authoritative.
 
-Stand der Regeln: 15.11.2026.
+Rules as of 15 November 2026.
 
-## Rechtliches
+## Legal
 
-- **Inoffiziell:** Dieses Projekt steht in keiner Verbindung zur Deutschen Lufthansa AG, zu Miles & More GmbH oder zur Deutschen Bank. „Lufthansa“, „Miles & More“ und alle Airline- und Kartennamen sind Marken ihrer Inhaber und werden nur genannt, um zu beschreiben, wofür das Plugin gedacht ist. Es werden keine Logos verwendet.
-- **Keine Beratung:** Alle Angaben zu Meilen, Statuspunkten, Kreditkarten und Kosten sind ohne Gewähr. Verbindlich sind die Bedingungen von Miles & More und der jeweiligen Anbieter. Prüfe wichtige Entscheidungen immer dort.
-- **Quellen:** Regeln sind als Fakten mit eigenen Worten zusammengefasst und mit Quelle verlinkt. Es werden keine Texte von Drittseiten wiedergegeben.
-- **Seats.aero:** Die Prämiensuche nutzt den öffentlichen MCP-Server von Seats.aero. Die Pro-API von Seats.aero ist laut deren Bedingungen nur für nicht-kommerzielle Nutzung erlaubt. Wer das Plugin kommerziell einsetzen will, muss das vorher mit Seats.aero klären.
-- **Open Source:** Teile der Struktur und der Seats.aero-Anleitung stammen aus [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit), Copyright (c) 2026 Michael Borohovski, veröffentlicht unter der MIT-Lizenz. Der Lizenz- und Copyright-Hinweis ist in [LICENSE](LICENSE) enthalten.
-- **Haftung:** Die Software wird ohne Gewährleistung bereitgestellt, siehe MIT-Lizenz.
+- **Unofficial:** This project is not connected to Deutsche Lufthansa AG, Miles & More GmbH or Deutsche Bank. "Lufthansa", "Miles & More" and all airline and card names are trademarks of their owners and are named only to describe what the plugin is for. No logos are used.
+- **No advice:** All information on miles, status points, credit cards and costs is without guarantee. The terms of Miles & More and the respective providers are binding. Always check important decisions there.
+- **Sources:** Rules are summarised as facts in our own words and linked to their source. No text from third-party sites is reproduced.
+- **Seats.aero:** The award search uses the public MCP server of Seats.aero. According to its terms, the Seats.aero Pro API is only permitted for non-commercial use. Anyone who wants to use the plugin commercially must clear this with Seats.aero first.
+- **Open source:** Parts of the structure and of the Seats.aero guide come from [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit), Copyright (c) 2026 Michael Borohovski, released under the MIT licence. The licence and copyright notice is in [LICENSE](LICENSE).
+- **Liability:** The software is provided without warranty, see the MIT licence.
 
 ## Credits
 
-Abgeleitet aus [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit) (MIT), auf Miles & More reduziert und neu geschrieben. Regeln und Quellen u. a. von miles-and-more.com, meilenoptimieren.com, reisetopia.de, pointsmag.com, travel-dealz.de.
+Derived from [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit) (MIT), reduced to Miles & More and rewritten. Rules and sources include miles-and-more.com, meilenoptimieren.com, reisetopia.de, pointsmag.com, travel-dealz.de.
 
-## Lizenz
+## Licence
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
