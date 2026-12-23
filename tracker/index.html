@@ -1649,6 +1649,15 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       }
     }
 
+    // Last two weeks of the year: final check before Points start at 0
+    if (left <= 14) L.push({ id: "yearend-" + s.year, rank: 27, title: T("Compare your balance before the year ends", "Kontostand vor dem Jahreswechsel abgleichen"), gain: "", due: end,
+      why: T("Points, QP and HON Circle Points start at 0 on 1 January. Compare the cockpit with your Miles & More account now, so that no flight is missing and the review of {0} is right.", "Points, QP und HON Circle Points starten am 1. Januar bei 0. Vergleiche das Cockpit jetzt mit deinem Miles & More Konto, damit kein Flug fehlt und der Rückblick auf {0} stimmt.", s.year),
+      done: [T("Done", "Erledigt"), markDone("yearend-" + s.year)], cta: [T("Open balance", "Kontostand öffnen"), function () { el("profBtn").click(); }] });
+    // Enough miles for a sensible award
+    if ((s.miles || 0) >= 30000) L.push({ id: "award", rank: 45, title: T("Look for an award flight with your {0} miles", "Prämienflug mit deinen {0} Meilen suchen", n(s.miles)), gain: T("about {0} value in Business", "ca. {0} Wert in Business", eur(s.miles * 0.017)), due: null,
+      why: T("Miles gain nothing by waiting, and award prices can rise. Long-haul Business usually gives the best value, about 1.7 cents per mile. The search covers the next 60 days.", "Meilen werden durch Warten nicht mehr wert, und Prämienpreise können steigen. Business auf der Langstrecke bringt meist den besten Wert, rund 1,7 Cent je Meile. Die Suche deckt die nächsten 60 Tage ab."),
+      cta: [T("Search awards", "Prämie suchen"), function () { var hm = (s.profile.home || "").toUpperCase(); if (/^[A-Z]{3}$/.test(hm) && el("taFrom").value === "FRA" && hm !== "FRA") el("taFrom").value = hm + ", FRA"; go("fly"); el("taTo").focus(); }] });
+
     // 3. One-off steps from the catalogue
     STEP_LEVERS.forEach(function (x) {
       var l = LEV.filter(function (y) { return y.id === x[0]; })[0]; if (!l || lvDone(l, s) || !lvFit(l, s, fc).ok) return;
