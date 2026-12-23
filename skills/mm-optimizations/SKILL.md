@@ -1,6 +1,6 @@
 ---
 name: mm-optimizations
-description: Shows all Miles & More optimisation options as a rated catalogue (status Points and QP, earning miles, redeeming miles, credit card), filtered by the user's profile, with done status from the tracker. Use for "What else can I optimise?", "Show me all options", "Which actions have I not used yet?", "What is worth it for me?" ("Was kann ich noch optimieren?") or to tick actions off as done.
+description: Shows all Miles & More optimisation options as a rated catalogue (status Points and QP, earning miles, redeeming miles, credit card), filtered by the user's profile, with done status from the tracker. Use for "What else can I optimise?", "Show me all options", "Which actions have I not used yet?", "What is worth it for me?" ("Was kann ich noch optimieren?") to tick actions off as done, or for benefits and vouchers: "What does my status give me?", "Which benefits does my card have?", "Which vouchers expire soon?" ("Was bringt mir mein Status?", "Welche Gutscheine laufen ab?").
 ---
 
 # All optimisations
@@ -10,6 +10,14 @@ description: Shows all Miles & More optimisation options as a rated catalogue (s
 **Files:** All paths in this skill are relative to its own folder (`${CLAUDE_SKILL_DIR}`). In the Claude chat this folder lives in the sandbox, so the files are there even without the plugin's main folder.
 
 Catalogue: `${CLAUDE_SKILL_DIR}/data/mm-levers.json` (57 actions, date in `_meta.last_verified`). Every action has `id`, `cat` (`status`, `earn`, `redeem`, `card`), `title`, `what`, `gain`, `cost` (English), `de` (the same four texts in German), `rating` (1 to 5), `effort` (`low`, `medium`, `high`), `freq`, `requires`, optional `until`, `source`, `confidence`. Use the `de` texts if the user writes German or `profile.lang` is `de`.
+
+## Benefits and vouchers
+
+For questions about what a status or card includes, use `${CLAUDE_SKILL_DIR}/data/mm-benefits.json`: `benefits` (filter by `status` or `card`, status cards are `FTL` and `SEN`) and `extra_benefits` (thresholds per calendar year). Texts in German under `de`. Vouchers are in the tracker state under `vouchers`.
+- Name only the benefits that apply to the user, the condition that matters and the source. Check entries with `confidence: LIKELY` in the official terms before a binding statement.
+- With `activate`, say whether it is already set up (`benefits.done`).
+- Lounges per airport: `${CLAUDE_SKILL_DIR}/data/mm-lounges.json` (`_meta.note` explains the fields). Name location, services and link, and say that opening hours can change. Airports not in the list: check the official lounge finder.
+- Vouchers: sort by expiry date and suggest a concrete use, for example on a planned flight. Do not redeem anything yourself.
 
 ## Procedure
 

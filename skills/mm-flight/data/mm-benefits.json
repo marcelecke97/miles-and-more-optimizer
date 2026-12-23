@@ -1,0 +1,490 @@
+{
+ "_meta": {
+  "last_verified": "2026-12-23",
+  "note": "What a status and a Miles & More credit card (Deutsche Bank) include. card: gold, gold_business, blue, myflex, or FTL/SEN for the status cards. activate: has to be set up once. confidence LIKELY: from a specialist site, check the official terms.",
+  "sources": [
+   "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "https://www.lufthansa.com/xx/de/admission-rules",
+   "https://www.miles-and-more.com/pl/en/program/status-benefits/extra-benefits.html",
+   "https://www.miles-and-more.com/de/en/general-information/help-and-contact/help/amount-of-evouchers.html",
+   "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten/miles-and-more-gold-credit-card/kartenleistungen.html"
+  ]
+ },
+ "benefits": [
+  {
+   "id": "lounge_ftl",
+   "status": [
+    "FTL"
+   ],
+   "title": "Lufthansa Group Business Lounges",
+   "text": "Before departure with a Lufthansa Group, Star Alliance or codeshare boarding pass, also in Economy. No partner lounges, no guest. Not with Eurowings BASIC. After a Lufthansa long-haul flight also the Welcome Lounge in Frankfurt.",
+   "activate": false,
+   "source": "https://www.lufthansa.com/xx/de/admission-rules",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Business Lounges der Lufthansa Group",
+    "text": "Vor dem Abflug mit Bordkarte für einen Flug der Lufthansa Group, Star Alliance oder im Codeshare, auch in Economy. Keine Partner-Lounges, keine Begleitperson. Nicht im BASIC-Tarif von Eurowings. Nach einem Lufthansa-Langstreckenflug auch die Welcome Lounge in Frankfurt."
+   }
+  },
+  {
+   "id": "lounge_sen",
+   "status": [
+    "SEN"
+   ],
+   "title": "Senator and Star Gold Lounges",
+   "text": "With 1 guest on the same flight and your own children under 18. Business Lounges are included.",
+   "activate": false,
+   "source": "https://www.lufthansa.com/xx/de/admission-rules",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Senator und Star Gold Lounges",
+    "text": "Mit 1 Begleitperson auf demselben Flug und eigenen Kindern unter 18. Business Lounges sind enthalten."
+   }
+  },
+  {
+   "id": "lounge_hon",
+   "status": [
+    "HON"
+   ],
+   "title": "First Class and HON Circle Lounges",
+   "text": "With 2 guests and your own children under 18. The First Class Terminal in Frankfurt is included on selected airlines.",
+   "activate": false,
+   "source": "https://www.lufthansa.com/xx/de/admission-rules",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "First Class und HON Circle Lounges",
+    "text": "Mit 2 Begleitpersonen und eigenen Kindern unter 18. Das First Class Terminal in Frankfurt gehört bei ausgewählten Airlines dazu."
+   }
+  },
+  {
+   "id": "bag_ftl",
+   "status": [
+    "FTL"
+   ],
+   "title": "1 extra bag in Economy",
+   "text": "On selected Miles & More airlines, one golf bag travels free too. Not with Economy Basic and Economy Light.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "1 zusätzliches Gepäckstück in Economy",
+    "text": "Bei ausgewählten Miles & More Airlines, ein Golfbag fliegt ebenfalls frei mit. Nicht in Economy Basic und Economy Light."
+   }
+  },
+  {
+   "id": "bag_sen",
+   "status": [
+    "SEN",
+    "HON"
+   ],
+   "title": "1 extra bag in every class",
+   "text": "Or 20 kg more where weight counts. A golf bag travels free. Not with Economy Basic and Economy Light.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "1 zusätzliches Gepäckstück in jeder Klasse",
+    "text": "Oder 20 kg mehr, wo das Gewicht zählt. Ein Golfbag fliegt frei mit. Nicht in Economy Basic und Economy Light."
+   }
+  },
+  {
+   "id": "checkin_ftl",
+   "status": [
+    "FTL"
+   ],
+   "title": "Business Class check-in",
+   "text": "At the counters of the Miles & More airlines, whatever class you booked.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Business Class Check-in",
+    "text": "An den Schaltern der Miles & More Airlines, egal welche Klasse du gebucht hast."
+   }
+  },
+  {
+   "id": "checkin_sen",
+   "status": [
+    "SEN",
+    "HON"
+   ],
+   "title": "Premium check-in, Fast Lane, Priority Boarding",
+   "text": "First Class or premium counter. The Fast Lane exists at selected airports.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Premium Check-in, Fast Lane, Priority Boarding",
+    "text": "First Class oder Premium-Schalter. Die Fast Lane gibt es an ausgewählten Flughäfen."
+   }
+  },
+  {
+   "id": "seat_sen",
+   "status": [
+    "SEN",
+    "HON"
+   ],
+   "title": "Free seat reservation and booking guarantee",
+   "text": "Seats in advance with a few exceptions. Senators have a booking guarantee up to 48 hours before departure, HON Circle Members up to 24 hours.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Freie Sitzplatzwahl und Buchungsgarantie",
+    "text": "Sitzplätze vorab mit einzelnen Ausnahmen. Senatoren haben eine Buchungsgarantie bis 48 Stunden vor Abflug, HON Circle Member bis 24 Stunden."
+   }
+  },
+  {
+   "id": "miles",
+   "status": [
+    "FTL",
+    "SEN",
+    "HON"
+   ],
+   "title": "More miles, no expiry",
+   "text": "Up to 50% extra miles depending on the airline. Your miles do not expire while you hold a status.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Mehr Meilen, kein Verfall",
+    "text": "Bis zu 50 % mehr Meilen, je nach Airline. Deine Meilen verfallen nicht, solange du einen Status hast."
+   }
+  },
+  {
+   "id": "evoucher_sen",
+   "status": [
+    "SEN"
+   ],
+   "title": "2 upgrade eVouchers",
+   "text": "For every qualification and renewal, valid for 24 months. Add them below under vouchers.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/de/en/general-information/help-and-contact/help/amount-of-evouchers.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "2 Upgrade-eVoucher",
+    "text": "Bei jeder Qualifikation und Verlängerung, 24 Monate gültig. Trag sie unten bei den Gutscheinen ein."
+   }
+  },
+  {
+   "id": "evoucher_hon",
+   "status": [
+    "HON"
+   ],
+   "title": "4 upgrade eVouchers",
+   "text": "For every qualification and renewal, valid for 24 months. Add them below under vouchers.",
+   "activate": false,
+   "source": "https://www.miles-and-more.com/de/en/general-information/help-and-contact/help/amount-of-evouchers.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "4 Upgrade-eVoucher",
+    "text": "Bei jeder Qualifikation und Verlängerung, 24 Monate gültig. Trag sie unten bei den Gutscheinen ein."
+   }
+  },
+  {
+   "id": "marriott_sen",
+   "status": [
+    "SEN",
+    "HON"
+   ],
+   "title": "Marriott Bonvoy Gold Elite",
+   "text": "Link your Miles & More and Marriott Bonvoy accounts once.",
+   "activate": true,
+   "source": "https://www.miles-and-more.com/row/en/program/status-benefits/status-level-comparison.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Marriott Bonvoy Gold Elite",
+    "text": "Verknüpfe einmalig dein Miles & More und dein Marriott Bonvoy Konto."
+   }
+  },
+  {
+   "id": "ins_health",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Travel health insurance abroad",
+   "text": "Applies even if you did not pay with the card. Trips up to 90 days.",
+   "activate": false,
+   "source": "https://meilenoptimieren.com/miles-and-more-frequent-traveller-kreditkarte/",
+   "confidence": "LIKELY",
+   "de": {
+    "title": "Auslandsreise-Krankenversicherung",
+    "text": "Gilt auch, wenn du nicht mit der Karte bezahlt hast. Reisen bis 90 Tage.",
+    "business": "Deine Business-Karte deckt nur Geschäftsreisen ab."
+   },
+   "business": "Your business card covers business trips only."
+  },
+  {
+   "id": "ins_cancel",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Trip cancellation and interruption insurance",
+   "text": "Up to €5,000 per trip if you pay for the whole trip with the card. Excess 10%, at least €100.",
+   "activate": false,
+   "source": "https://meilenoptimieren.com/miles-and-more-frequent-traveller-kreditkarte/",
+   "confidence": "LIKELY",
+   "de": {
+    "title": "Reiserücktritt und Reiseabbruch",
+    "text": "Bis 5.000 € je Reise, wenn du die ganze Reise mit der Karte bezahlst. Selbstbeteiligung 10 %, mindestens 100 €.",
+    "business": "Deine Business-Karte deckt nur Geschäftsreisen ab."
+   },
+   "business": "Your business card covers business trips only."
+  },
+  {
+   "id": "ins_car",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Rental car cover",
+   "text": "Damage and theft up to €75,000 if you pay for the rental with the card. Excess €200, no liability cover.",
+   "activate": false,
+   "source": "https://meilenoptimieren.com/miles-and-more-frequent-traveller-kreditkarte/",
+   "confidence": "LIKELY",
+   "de": {
+    "title": "Mietwagen-Zusatzversicherung",
+    "text": "Schäden und Diebstahl bis 75.000 €, wenn du die Miete mit der Karte bezahlst. Selbstbeteiligung 200 €, keine Haftpflicht.",
+    "business": "Deine Business-Karte deckt nur Geschäftsreisen ab."
+   },
+   "business": "Your business card covers business trips only."
+  },
+  {
+   "id": "avis",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Avis: up to 30% off and extra miles",
+   "text": "Register once with Avis. There are 1,000 miles as a welcome gift.",
+   "activate": true,
+   "source": "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Avis: bis 30 % Rabatt und Extrameilen",
+    "text": "Registriere dich einmal bei Avis. Zum Start gibt es 1.000 Meilen."
+   }
+  },
+  {
+   "id": "marriott_silver",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL"
+   ],
+   "title": "Marriott Bonvoy Silver Elite",
+   "text": "Link the accounts once. With 8 paid stays within 90 days you get Gold Elite, registration until 16/09/2027.",
+   "activate": true,
+   "source": "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Marriott Bonvoy Silver Elite",
+    "text": "Verknüpfe die Konten einmal. Mit 8 bezahlten Aufenthalten in 90 Tagen gibt es Gold Elite, Anmeldung bis 16.09.2027."
+   }
+  },
+  {
+   "id": "flexiroam",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Flexiroam: 5 free data packages a year",
+   "text": "1 GB each for 5 days abroad. Register once with your card in the Flexiroam app.",
+   "activate": true,
+   "source": "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Flexiroam: 5 kostenlose Datenpakete im Jahr",
+    "text": "Je 1 GB für 5 Tage im Ausland. Registriere dich einmal mit der Karte in der Flexiroam App."
+   }
+  },
+  {
+   "id": "wolt",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "Wolt+ for free",
+   "text": "Free delivery from €12 at restaurants and €25 at shops, double miles if you pay with the card. Register once at Wolt.",
+   "activate": true,
+   "source": "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Wolt+ kostenlos",
+    "text": "Kostenlose Lieferung ab 12 € im Restaurant und 25 € im Laden, doppelte Meilen bei Zahlung mit der Karte. Registriere dich einmal bei Wolt."
+   }
+  },
+  {
+   "id": "cash",
+   "card": [
+    "gold",
+    "gold_business",
+    "FTL",
+    "SEN"
+   ],
+   "title": "2 cash withdrawals abroad without the 2% fee",
+   "text": "Per calendar year at ATMs outside Germany. The foreign currency fee still applies.",
+   "activate": false,
+   "source": "https://www.miles-and-more-kreditkarte.com/de/privatkunden/kreditkarten-fuer-vielfliegende/lufthansa-frequent-traveller-credit-card.html",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "2 Bargeldabhebungen im Ausland ohne 2 % Entgelt",
+    "text": "Je Kalenderjahr an Automaten außerhalb Deutschlands. Das Fremdwährungsentgelt fällt weiter an."
+   }
+  },
+  {
+   "id": "noexpiry",
+   "card": [
+    "blue",
+    "gold",
+    "gold_business"
+   ],
+   "title": "Miles do not expire",
+   "text": "As long as you hold the card.",
+   "activate": false,
+   "source": "https://reisetopia.de/kreditkarten/miles-and-more-kreditkarte/",
+   "confidence": "VERIFIED",
+   "de": {
+    "title": "Meilen verfallen nicht",
+    "text": "Solange du die Karte hast."
+   }
+  },
+  {
+   "id": "avis_blue",
+   "card": [
+    "blue",
+    "myflex"
+   ],
+   "title": "Avis: 4 extra miles per euro",
+   "text": "Book via the Miles & More offer from Avis.",
+   "activate": false,
+   "source": "https://reisetopia.de/kreditkarten/miles-and-more-kreditkarte/",
+   "confidence": "LIKELY",
+   "de": {
+    "title": "Avis: 4 Extrameilen je Euro",
+    "text": "Buche über das Miles & More Angebot von Avis."
+   }
+  }
+ ],
+ "extra_benefits": {
+  "_note": "Granted automatically when the threshold is reached within a calendar year with the active status. FTL and SEN count Qualifying Points, HON counts HON Circle Points.",
+  "source": "https://www.miles-and-more.com/pl/en/program/status-benefits/extra-benefits.html",
+  "FTL": [
+   {
+    "at": 700,
+    "title": "1 upgrade eVoucher",
+    "de": {
+     "title": "1 Upgrade-eVoucher"
+    },
+    "voucher": "evoucher",
+    "qty": 1
+   },
+   {
+    "at": 800,
+    "title": "Exchange up to 20,000 miles for 125 Points and QP",
+    "de": {
+     "title": "Bis 20.000 Meilen in 125 Points und QP tauschen"
+    }
+   }
+  ],
+  "SEN": [
+   {
+    "at": 2200,
+    "title": "€50 Worldshop gift card",
+    "de": {
+     "title": "50 € Worldshop Gutschein"
+    },
+    "voucher": "worldshop",
+    "qty": 1
+   },
+   {
+    "at": 2500,
+    "title": "2 upgrade eVouchers",
+    "de": {
+     "title": "2 Upgrade-eVoucher"
+    },
+    "voucher": "evoucher",
+    "qty": 2
+   },
+   {
+    "at": 3500,
+    "title": "Frequent Traveller partner card",
+    "de": {
+     "title": "Frequent Traveller Partnerkarte"
+    }
+   },
+   {
+    "at": 4500,
+    "title": "15,000 miles",
+    "de": {
+     "title": "15.000 Meilen"
+    }
+   },
+   {
+    "at": 5500,
+    "title": "First Class Lounge voucher",
+    "de": {
+     "title": "First Class Lounge Gutschein"
+    },
+    "voucher": "first_lounge",
+    "qty": 1
+   }
+  ],
+  "HON": [
+   {
+    "at": 7000,
+    "title": "2 upgrade eVouchers",
+    "de": {
+     "title": "2 Upgrade-eVoucher"
+    },
+    "voucher": "evoucher",
+    "qty": 2
+   },
+   {
+    "at": 8500,
+    "title": "30,000 miles",
+    "de": {
+     "title": "30.000 Meilen"
+    }
+   },
+   {
+    "at": 10000,
+    "title": "2 upgrade eVouchers",
+    "de": {
+     "title": "2 Upgrade-eVoucher"
+    },
+    "voucher": "evoucher",
+    "qty": 2
+   },
+   {
+    "at": 11500,
+    "title": "Frequent Traveller partner card and 35,000 miles",
+    "de": {
+     "title": "Frequent Traveller Partnerkarte und 35.000 Meilen"
+    }
+   },
+   {
+    "at": 13000,
+    "title": "Senator partner card and 50,000 miles",
+    "de": {
+     "title": "Senator Partnerkarte und 50.000 Meilen"
+    }
+   }
+  ]
+ }
+}
