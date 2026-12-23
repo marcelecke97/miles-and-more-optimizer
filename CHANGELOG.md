@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.7.0 (23/12/2026)
+- New section "My benefits" on "My status": what your status and your credit card include, each with a source. Without a status it shows what the target status would bring.
+- Vouchers with remaining quantity and expiry date: eVouchers, lounge vouchers, Flexiroam packages, Worldshop and your own. "Use 1" counts down. From 60 days before the expiry the voucher appears in your next steps.
+- Next Extra Benefit with progress (e.g. an eVoucher from 700 QP as a Frequent Traveller). Once reached, a step reminds you to check it, "Received" adds the voucher.
+- Planned flights show the matching benefits: lounge, extra bag, check-in, cancellation cover, eVoucher. If the status ends before the flight, its benefits are not shown.
+- Benefits that need a one-off registration (Avis, Marriott Bonvoy, Flexiroam, Wolt+) can be ticked off. One step reminds you of the open ones.
+- If you are short of your target and hold eVouchers, swapping them for status points is part of the plan.
+- New data file `data/mm-benefits.json`, embedded with `tools/build_tracker.py`. `mm-optimizations` answers questions about benefits and vouchers.
+- Not included: card benefits of the HON Circle credit card, because no source was checked.
+- Stored data stays valid. New optional fields `benefits` and `vouchers`.
+
 ## 3.6.0 (23/12/2026)
 - "Paste booking" under "My flights": paste the text of a booking confirmation, choose a screenshot or paste one from the clipboard. Claude reads route, date, operating airline, cabin and fare. You check and correct, then the flights are in the forecast. Outbound and return become two entries, a change of cabin becomes separate entries.
 - Flights already in the cockpit, past flights that are probably in your balance and airlines without Points are recognised and not ticked.
