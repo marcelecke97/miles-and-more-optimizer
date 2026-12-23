@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7.1 (23/12/2026)
+- Planned flights list the lounges for the trip: per departure and transfer airport with location, opening hours, services and a link. Chosen by status, cabin, operating airline and Schengen or non-Schengen.
+- For the destination the cockpit shows what applies to a return flight. Where no lounge is included (e.g. Barcelona) it names a paid one.
+- New data file `data/mm-lounges.json` with 24 airports, checked on 23/12/2026. It is not a complete list. Airports outside it link to the official lounge finder. Outside the hubs some locations come from a specialist site, marked with `source`.
+- Stored data stays valid.
+
 ## 3.7.0 (23/12/2026)
 - New section "My benefits" on "My status": what your status and your credit card include, each with a source. Without a status it shows what the target status would bring.
 - Vouchers with remaining quantity and expiry date: eVouchers, lounge vouchers, Flexiroam packages, Worldshop and your own. "Use 1" counts down. From 60 days before the expiry the voucher appears in your next steps.

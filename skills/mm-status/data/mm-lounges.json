@@ -1,0 +1,952 @@
+{
+ "_meta": {
+  "last_verified": "2026-12-23",
+  "note": "Lounges per airport for planned flights. types: B Business, S Senator, F First Class or HON Circle, P open to anyone for a fee (no access through the status). zone: S Schengen, N non-Schengen, empty = both or not stated. no_ftl: not for Frequent Travellers. not_airlines: no access when flying with these airlines. source: only if the facts do not come from url. Not a complete list, opening hours change.",
+  "access": "https://www.lufthansa.com/de/de/admission-rules",
+  "access_swiss": "https://www.swiss.com/ch/en/fly/airport/lounges/admission-rules",
+  "fallback": {
+   "url": "https://www.lufthansa.com/gb/en/Lounges",
+   "de": {
+    "url": "https://www.lufthansa.com/de/de/lounges"
+   }
+  },
+  "star_alliance": "https://www.staralliance.com/en/lounge-finder"
+ },
+ "airports": {
+  "HAM": {
+   "city": "Hamburg",
+   "de": {
+    "city": "Hamburg"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "near gate A19, level 2",
+     "hours": "05:00–20:45",
+     "services": "food, work area, quiet room, Business and Senator area",
+     "url": "https://www.hamburg-airport.de/en/shop-dine/lounges/lufthansa-lounge",
+     "de": {
+      "location": "nahe Gate A19, Ebene 2",
+      "services": "Essen, Arbeitsplätze, Ruheraum, Business- und Senator-Bereich"
+     }
+    }
+   ]
+  },
+  "BER": {
+   "city": "Berlin",
+   "de": {
+    "city": "Berlin"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, near gate B20, level E2",
+     "services": "buffet, TV room, Business and Senator area",
+     "url": "https://ber.berlin-airport.de/en/cafes-shops-service/sgs-poi/903-lufthansa-lounge-berlin-t1.html",
+     "de": {
+      "location": "Terminal 1, nahe Gate B20, Ebene E2",
+      "services": "Buffet, TV-Raum, Business- und Senator-Bereich",
+      "url": "https://ber.berlin-airport.de/de/cafes-shops-service/sgs-poi/903-lufthansa-lounge-berlin-t1.html"
+     }
+    }
+   ]
+  },
+  "DUS": {
+   "city": "Düsseldorf",
+   "de": {
+    "city": "Düsseldorf"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "pier A, gallery level",
+     "hours": "05:15–20:45, Sat until 20:00",
+     "services": "drinks, snacks, Wi-Fi",
+     "url": "https://www.dus.com/en/inform/lounges/lufthansa-lounges",
+     "de": {
+      "location": "Flugsteig A, Galerieebene",
+      "services": "Getränke, Snacks, WLAN",
+      "hours": "05:15–20:45, Sa. bis 20:00",
+      "url": "https://www.dus.com/de-de/informieren/lounges/lufthansa-lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "pier A, gallery level",
+     "hours": "05:15–20:45, Sat until 20:00",
+     "services": "drinks, snacks, Wi-Fi, showers",
+     "url": "https://www.dus.com/en/inform/lounges/lufthansa-lounges",
+     "de": {
+      "location": "Flugsteig A, Galerieebene",
+      "services": "Getränke, Snacks, WLAN, Duschen",
+      "hours": "05:15–20:45, Sa. bis 20:00",
+      "url": "https://www.dus.com/de-de/informieren/lounges/lufthansa-lounges"
+     }
+    }
+   ]
+  },
+  "HAJ": {
+   "city": "Hanover",
+   "de": {
+    "city": "Hannover"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal A, gate A06",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal A, Gate A06",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "STR": {
+   "city": "Stuttgart",
+   "de": {
+    "city": "Stuttgart"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, gallery, near gate 173",
+     "services": "food and drinks, work and quiet zones",
+     "url": "https://www.stuttgart-airport.com/en/travellers-visitors/services-support/services/lounges",
+     "source": "https://newsroom.lufthansagroup.com/wiedereroeffnung-der-lufthansa-lounge-am-flughafen-stuttgart/",
+     "de": {
+      "location": "Terminal 1, Galerie, nahe Gate 173",
+      "services": "Essen und Getränke, Arbeits- und Ruhezonen"
+     }
+    }
+   ]
+  },
+  "FRA": {
+   "city": "Frankfurt",
+   "de": {
+    "city": "Frankfurt"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "Terminal 1, gates A13 and A26",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, Gates A13 und A26",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "Terminal 1, gates B24, B44, C14 and Z50",
+     "hours": "06:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, Gates B24, B44, C14 und Z50",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 1, gate A50",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, Gate A50",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 1, gates B43 and Z50",
+     "hours": "06:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, Gates B43 und Z50",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa First Class Lounge",
+     "types": [
+      "F"
+     ],
+     "zone": "S",
+     "location": "First Class Terminal or gate A13",
+     "hours": "05:30–21:30",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "First Class Terminal oder Gate A13",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa First Class Lounge",
+     "types": [
+      "F"
+     ],
+     "zone": "N",
+     "location": "First Class Terminal or gate B22",
+     "hours": "06:00–21:30",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "First Class Terminal oder Gate B22",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "MUC": {
+   "city": "Munich",
+   "de": {
+    "city": "München"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "Terminal 2, gates G28 and K11 (satellite)",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2, Gates G28 und K11 (Satellit)",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "Terminal 2, gates H24 and L11 (satellite)",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2, Gates H24 und L11 (Satellit)",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 2, gates G24, G28 and K11 (satellite)",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2, Gates G24, G28 und K11 (Satellit)",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 2, gates H24 and L11 (satellite)",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2, Gates H24 und L11 (Satellit)",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "Lufthansa First Class Lounge",
+     "types": [
+      "F"
+     ],
+     "zone": "",
+     "location": "Terminal 2, gates G21/H21 or K11/L11 (satellite)",
+     "hours": "05:00–22:00",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2, Gates G21/H21 oder K11/L11 (Satellit)",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "ZRH": {
+   "city": "Zurich",
+   "de": {
+    "city": "Zürich"
+   },
+   "lounges": [
+    {
+     "name": "SWISS Business Lounge A",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "Terminal A, Airside Center",
+     "hours": "05:30–22:00",
+     "services": "buffet with show cooking, showers, work stations",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal A, Airside Center",
+      "services": "Buffet mit Live-Cooking, Duschen, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS Senator Lounge A",
+     "types": [
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal A, Airside Center",
+     "hours": "05:30–22:00",
+     "services": "buffet with show cooking, showers, work stations",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal A, Airside Center",
+      "services": "Buffet mit Live-Cooking, Duschen, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS First Lounge A",
+     "types": [
+      "F"
+     ],
+     "zone": "S",
+     "location": "Terminal A",
+     "hours": "05:30–22:00",
+     "services": "restaurant, bar, showers",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal A",
+      "services": "Restaurant, Bar, Duschen"
+     }
+    },
+    {
+     "name": "SWISS Business Lounge E",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "Terminal E",
+     "hours": "06:00–22:00",
+     "services": "live cooking buffet, showers, work stations",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal E",
+      "services": "Buffet mit Live-Cooking, Duschen, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS Business Lounge D",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "Terminal D",
+     "hours": "05:30–22:00",
+     "services": "buffet, work stations",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal D",
+      "services": "Buffet, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS Senator Lounge E",
+     "types": [
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal E",
+     "hours": "06:00–22:00",
+     "services": "live cooking buffet, whisky bar, showers",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal E",
+      "services": "Buffet mit Live-Cooking, Whisky-Bar, Duschen"
+     }
+    },
+    {
+     "name": "SWISS Senator Lounge D",
+     "types": [
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal D",
+     "hours": "05:30–22:00",
+     "services": "buffet, showers, work stations",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal D",
+      "services": "Buffet, Duschen, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS First Lounge E",
+     "types": [
+      "F"
+     ],
+     "zone": "N",
+     "location": "Terminal E",
+     "hours": "06:00–22:30",
+     "services": "restaurant, champagne bar, showers",
+     "url": "https://www.swiss.com/us/en/fly/airport/lounges/lounges-zurich",
+     "de": {
+      "location": "Terminal E",
+      "services": "Restaurant, Champagner-Bar, Duschen"
+     }
+    }
+   ]
+  },
+  "GVA": {
+   "city": "Geneva",
+   "de": {
+    "city": "Genf"
+   },
+   "lounges": [
+    {
+     "name": "SWISS Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "mezzanine level",
+     "hours": "05:30–20:30",
+     "services": "buffet, 2 work stations",
+     "url": "https://www.swiss.com/ch/en/fly/airport/lounges/lounges-geneva",
+     "de": {
+      "location": "Zwischengeschoss",
+      "services": "Buffet, 2 Arbeitsplätze"
+     }
+    },
+    {
+     "name": "SWISS Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "mezzanine level",
+     "hours": "05:30–20:30",
+     "services": "buffet",
+     "url": "https://www.swiss.com/ch/en/fly/airport/lounges/lounges-geneva",
+     "de": {
+      "location": "Zwischengeschoss",
+      "services": "Buffet"
+     }
+    },
+    {
+     "name": "SWISS First Lounge",
+     "types": [
+      "F"
+     ],
+     "zone": "",
+     "location": "mezzanine level",
+     "hours": "05:30–20:30",
+     "services": "à la carte service, buffet",
+     "url": "https://www.swiss.com/ch/en/fly/airport/lounges/lounges-geneva",
+     "de": {
+      "location": "Zwischengeschoss",
+      "services": "À-la-carte-Service, Buffet"
+     }
+    }
+   ]
+  },
+  "VIE": {
+   "city": "Vienna",
+   "de": {
+    "city": "Wien"
+   },
+   "lounges": [
+    {
+     "name": "Austrian Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "F gates, level 2",
+     "hours": "05:00–22:30",
+     "services": "buffet, work booths, Wi-Fi",
+     "url": "https://www.austrian.com/at/en/lounges-vienna-airport",
+     "de": {
+      "location": "F-Gates, Ebene 2",
+      "services": "Buffet, Arbeitskabinen, WLAN"
+     }
+    },
+    {
+     "name": "Austrian Senator Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "S",
+     "location": "F gates, level 2",
+     "hours": "05:00–22:30",
+     "services": "coffeehouse service, Austrian food",
+     "url": "https://www.austrian.com/at/en/lounges-vienna-airport",
+     "de": {
+      "location": "F-Gates, Ebene 2",
+      "services": "Kaffeehaus-Service, österreichische Küche"
+     }
+    },
+    {
+     "name": "Austrian HON Circle Lounge",
+     "types": [
+      "F"
+     ],
+     "zone": "S",
+     "location": "F gates, level 2",
+     "hours": "05:00–22:30",
+     "services": "food, work areas",
+     "url": "https://www.austrian.com/at/en/lounges-vienna-airport",
+     "de": {
+      "location": "F-Gates, Ebene 2",
+      "services": "Essen, Arbeitsplätze"
+     }
+    },
+    {
+     "name": "Austrian Lounges",
+     "types": [
+      "B",
+      "S",
+      "F"
+     ],
+     "zone": "N",
+     "location": "G gates, level 3",
+     "hours": "05:30–23:00",
+     "services": "Austrian food, coffeehouse service, Wi-Fi",
+     "url": "https://www.austrian.com/at/en/lounges-vienna-airport",
+     "de": {
+      "location": "G-Gates, Ebene 3",
+      "services": "österreichische Küche, Kaffeehaus-Service, WLAN"
+     }
+    }
+   ]
+  },
+  "BRU": {
+   "city": "Brussels",
+   "de": {
+    "city": "Brüssel"
+   },
+   "lounges": [
+    {
+     "name": "Pop-Up Loft",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "pier A, near gate A27",
+     "hours": "05:00–21:00",
+     "services": "food and drinks, few seats. The Loft is closed for renovation",
+     "url": "https://www.brusselsairlines.com/us/en/extra-services/lounges/brussels-airport-lounges",
+     "de": {
+      "location": "Pier A, nahe Gate A27",
+      "services": "Essen und Getränke, wenige Plätze. The Loft ist wegen Umbau zu"
+     }
+    },
+    {
+     "name": "Sunrise Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "pier A, location and hours vary by time of day",
+     "services": "showers, work area, mainly for flights to Africa",
+     "url": "https://www.brusselsairlines.com/us/en/extra-services/lounges/brussels-airport-lounges",
+     "de": {
+      "location": "Pier A, Ort und Zeiten je nach Tageszeit",
+      "services": "Duschen, Arbeitsplätze, vor allem für Flüge nach Afrika"
+     }
+    }
+   ]
+  },
+  "LHR": {
+   "city": "London Heathrow",
+   "de": {
+    "city": "London Heathrow"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 2",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 2",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "CDG": {
+   "city": "Paris CDG",
+   "de": {
+    "city": "Paris CDG"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "ATH": {
+   "city": "Athens",
+   "de": {
+    "city": "Athen"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "near gate B12",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "nahe Gate B12",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "MXP": {
+   "city": "Milan Malpensa",
+   "de": {
+    "city": "Mailand Malpensa"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "S",
+     "location": "Terminal 1, Schengen area A",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, Schengen-Bereich A",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "FCO": {
+   "city": "Rome Fiumicino",
+   "de": {
+    "city": "Rom Fiumicino"
+   },
+   "lounges": [
+    {
+     "name": "ITA Hangar Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
+     "not_airlines": [
+      "WK"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "LIN": {
+   "city": "Milan Linate",
+   "de": {
+    "city": "Mailand Linate"
+   },
+   "lounges": [
+    {
+     "name": "ITA Runway Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
+     "not_airlines": [
+      "WK"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "CTA": {
+   "city": "Catania",
+   "de": {
+    "city": "Catania"
+   },
+   "lounges": [
+    {
+     "name": "ITA Piazza Bellini Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
+     "not_airlines": [
+      "WK"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "JFK": {
+   "city": "New York JFK",
+   "de": {
+    "city": "New York JFK"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, moves to Terminal 6 in 2027",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal 1, zieht 2027 in Terminal 6",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "EWR": {
+   "city": "Newark",
+   "de": {
+    "city": "Newark"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "Terminal B",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal B",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "BOS": {
+   "city": "Boston",
+   "de": {
+    "city": "Boston"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "Terminal E, near gate E11",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Terminal E, nahe Gate E11",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "DTW": {
+   "city": "Detroit",
+   "de": {
+    "city": "Detroit"
+   },
+   "lounges": [
+    {
+     "name": "Lufthansa Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "Evans Terminal",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "de": {
+      "location": "Evans Terminal",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "IAD": {
+   "city": "Washington Dulles",
+   "de": {
+    "city": "Washington Dulles"
+   },
+   "lounges": [
+    {
+     "name": "Turkish Airlines Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "concourse B, opposite gate B42",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "no_ftl": true,
+     "de": {
+      "location": "Concourse B, gegenüber Gate B42",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    },
+    {
+     "name": "United Club",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "concourse C, between gates C14 and C18",
+     "url": "https://www.lufthansa.com/gb/en/Lounges",
+     "no_ftl": true,
+     "de": {
+      "location": "Concourse C, zwischen Gate C14 und C18",
+      "url": "https://www.lufthansa.com/de/de/lounges"
+     }
+    }
+   ]
+  },
+  "BCN": {
+   "city": "Barcelona",
+   "de": {
+    "city": "Barcelona"
+   },
+   "lounges": [
+    {
+     "name": "Sala VIP Pau Casals",
+     "types": [
+      "P"
+     ],
+     "zone": "S",
+     "location": "Terminal 1, level 2, near gates A, B and C",
+     "hours": "from 04:30",
+     "services": "food, drinks, showers, Wi-Fi, up to 3 hours before departure",
+     "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/vip-services/vip-lounges/pau-casals-vip-lounge.html",
+     "de": {
+      "location": "Terminal 1, Ebene 2, nahe Gates A, B und C",
+      "services": "Essen, Getränke, Duschen, WLAN, bis 3 Stunden vor Abflug",
+      "hours": "ab 04:30"
+     }
+    },
+    {
+     "name": "Sala VIP Joan Miró",
+     "types": [
+      "P"
+     ],
+     "zone": "N",
+     "location": "Terminal 1, level 2, gates D and E",
+     "hours": "from 05:00",
+     "services": "food, drinks, showers, Wi-Fi, up to 3 hours before departure",
+     "url": "https://www.aena.es/en/josep-tarradellas-barcelona-el-prat/vip-services/vip-lounges/joan-miro-vip-lounge.html",
+     "de": {
+      "location": "Terminal 1, Ebene 2, Gates D und E",
+      "services": "Essen, Getränke, Duschen, WLAN, bis 3 Stunden vor Abflug",
+      "hours": "ab 05:00"
+     }
+    }
+   ]
+  }
+ }
+}
