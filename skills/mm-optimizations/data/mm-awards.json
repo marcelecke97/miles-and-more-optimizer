@@ -1,0 +1,757 @@
+{
+ "_meta": {
+  "last_verified": "2026-12-23",
+  "chart_date": "2026-03-03",
+  "source": "https://www.miles-and-more.com/content/dam/mmg/touchpoint/web/pdf/Flight_Awards_EN.pdf",
+  "trip": "round trip from Europe per person, one way is half",
+  "confidence": "VERIFIED",
+  "note": "Fixed award chart for partner airlines, used as a guide for a trip goal. Lufthansa, Lufthansa City, SWISS, Austrian, Discover and Air Dolomiti use dynamic prices that can be lower or higher. null: not in the chart. Domestic flights cost less (25,000 Economy, 40,000 Business). Taxes and surcharges are extra. Airports in Europe not listed under airports belong to EUR.",
+  "dynamic_source": "https://meilenoptimieren.com/lufthansa-business-class-praemienfluege-miles-and-more-preisanalyse/",
+  "search": {
+   "url": "https://www.miles-and-more.com/de/de/spend/flights/flight-award.html"
+  },
+  "buy_cent_per_mile": 1.18,
+  "buy_max_per_year": 250000,
+  "buy_source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/"
+ },
+ "regions": {
+  "EUR": {
+   "name": "Europe",
+   "de": {
+    "name": "Europa"
+   },
+   "Y": 28000,
+   "W": null,
+   "J": 50000,
+   "F": null
+  },
+  "MEA": {
+   "name": "Middle East, North and Central Africa",
+   "de": {
+    "name": "Nahost, Nord- und Zentralafrika"
+   },
+   "Y": 42000,
+   "W": 55000,
+   "J": 75000,
+   "F": 140000
+  },
+  "NAM": {
+   "name": "North America",
+   "de": {
+    "name": "Nordamerika"
+   },
+   "Y": 50000,
+   "W": 85000,
+   "J": 125000,
+   "F": 215000
+  },
+  "SAF": {
+   "name": "Southern Africa",
+   "de": {
+    "name": "Südliches Afrika"
+   },
+   "Y": 50000,
+   "W": 85000,
+   "J": 125000,
+   "F": 215000
+  },
+  "IND": {
+   "name": "India and neighbours",
+   "de": {
+    "name": "Indien und Nachbarländer"
+   },
+   "Y": 50000,
+   "W": 85000,
+   "J": 125000,
+   "F": 215000
+  },
+  "CAM": {
+   "name": "Central America and Caribbean",
+   "de": {
+    "name": "Mittelamerika und Karibik"
+   },
+   "Y": 70000,
+   "W": 95000,
+   "J": 140000,
+   "F": 225000
+  },
+  "SAM": {
+   "name": "South America",
+   "de": {
+    "name": "Südamerika"
+   },
+   "Y": 75000,
+   "W": 110000,
+   "J": 160000,
+   "F": 245000
+  },
+  "FEA": {
+   "name": "Central Asia and Far East",
+   "de": {
+    "name": "Zentralasien und Fernost"
+   },
+   "Y": 75000,
+   "W": 110000,
+   "J": 170000,
+   "F": 260000
+  },
+  "SEA": {
+   "name": "South East Asia",
+   "de": {
+    "name": "Südostasien"
+   },
+   "Y": 85000,
+   "W": 110000,
+   "J": 200000,
+   "F": 260000
+  },
+  "HAW": {
+   "name": "Hawaii",
+   "de": {
+    "name": "Hawaii"
+   },
+   "Y": 95000,
+   "W": null,
+   "J": 215000,
+   "F": 330000
+  },
+  "AUS": {
+   "name": "Australia and New Zealand",
+   "de": {
+    "name": "Australien und Neuseeland"
+   },
+   "Y": 95000,
+   "W": null,
+   "J": 215000,
+   "F": 330000
+  }
+ },
+ "airports": {
+  "TFN": "MEA",
+  "TFS": "MEA",
+  "LPA": "MEA",
+  "ACE": "MEA",
+  "FUE": "MEA",
+  "FNC": "MEA",
+  "DXB": "MEA",
+  "DWC": "MEA",
+  "AUH": "MEA",
+  "DOH": "MEA",
+  "BAH": "MEA",
+  "KWI": "MEA",
+  "MCT": "MEA",
+  "RUH": "MEA",
+  "JED": "MEA",
+  "DMM": "MEA",
+  "TLV": "MEA",
+  "AMM": "MEA",
+  "BEY": "MEA",
+  "CAI": "MEA",
+  "HRG": "MEA",
+  "SSH": "MEA",
+  "RAK": "MEA",
+  "CMN": "MEA",
+  "TUN": "MEA",
+  "ALG": "MEA",
+  "NBO": "MEA",
+  "ADD": "MEA",
+  "LOS": "MEA",
+  "ABV": "MEA",
+  "ACC": "MEA",
+  "DKR": "MEA",
+  "DAR": "MEA",
+  "ZNZ": "MEA",
+  "JNB": "SAF",
+  "CPT": "SAF",
+  "DUR": "SAF",
+  "MRU": "SAF",
+  "SEZ": "SAF",
+  "WDH": "SAF",
+  "LAD": "SAF",
+  "DEL": "IND",
+  "BOM": "IND",
+  "BLR": "IND",
+  "MAA": "IND",
+  "HYD": "IND",
+  "CCU": "IND",
+  "COK": "IND",
+  "AMD": "IND",
+  "CMB": "IND",
+  "MLE": "IND",
+  "KTM": "IND",
+  "DAC": "IND",
+  "SIN": "SEA",
+  "BKK": "SEA",
+  "DMK": "SEA",
+  "HKT": "SEA",
+  "KUL": "SEA",
+  "PEN": "SEA",
+  "CGK": "SEA",
+  "DPS": "SEA",
+  "MNL": "SEA",
+  "CEB": "SEA",
+  "HAN": "SEA",
+  "SGN": "SEA",
+  "DAD": "SEA",
+  "PNH": "SEA",
+  "REP": "SEA",
+  "RGN": "SEA",
+  "PEK": "FEA",
+  "PKX": "FEA",
+  "PVG": "FEA",
+  "SHA": "FEA",
+  "XMN": "FEA",
+  "CAN": "FEA",
+  "SZX": "FEA",
+  "CTU": "FEA",
+  "TFU": "FEA",
+  "CKG": "FEA",
+  "XIY": "FEA",
+  "HGH": "FEA",
+  "NKG": "FEA",
+  "WUH": "FEA",
+  "TSN": "FEA",
+  "KMG": "FEA",
+  "HKG": "FEA",
+  "MFM": "FEA",
+  "TPE": "FEA",
+  "KHH": "FEA",
+  "NRT": "FEA",
+  "HND": "FEA",
+  "KIX": "FEA",
+  "NGO": "FEA",
+  "FUK": "FEA",
+  "CTS": "FEA",
+  "ICN": "FEA",
+  "GMP": "FEA",
+  "PUS": "FEA",
+  "ALA": "FEA",
+  "NQZ": "FEA",
+  "TAS": "FEA",
+  "HNL": "HAW",
+  "JFK": "NAM",
+  "EWR": "NAM",
+  "LGA": "NAM",
+  "BOS": "NAM",
+  "ORD": "NAM",
+  "IAD": "NAM",
+  "DCA": "NAM",
+  "BWI": "NAM",
+  "PHL": "NAM",
+  "CLT": "NAM",
+  "ATL": "NAM",
+  "MIA": "NAM",
+  "FLL": "NAM",
+  "MCO": "NAM",
+  "TPA": "NAM",
+  "DFW": "NAM",
+  "IAH": "NAM",
+  "AUS": "NAM",
+  "DEN": "NAM",
+  "PHX": "NAM",
+  "LAS": "NAM",
+  "LAX": "NAM",
+  "SFO": "NAM",
+  "SJC": "NAM",
+  "SAN": "NAM",
+  "SEA": "NAM",
+  "PDX": "NAM",
+  "MSP": "NAM",
+  "DTW": "NAM",
+  "SLC": "NAM",
+  "YYZ": "NAM",
+  "YUL": "NAM",
+  "YVR": "NAM",
+  "YYC": "NAM",
+  "YOW": "NAM",
+  "YHZ": "NAM",
+  "MEX": "CAM",
+  "CUN": "CAM",
+  "PTY": "CAM",
+  "SJO": "CAM",
+  "HAV": "CAM",
+  "PUJ": "CAM",
+  "SDQ": "CAM",
+  "BOG": "SAM",
+  "MDE": "SAM",
+  "UIO": "SAM",
+  "LIM": "SAM",
+  "GRU": "SAM",
+  "GIG": "SAM",
+  "EZE": "SAM",
+  "SCL": "SAM",
+  "MVD": "SAM",
+  "CCS": "SAM",
+  "SYD": "AUS",
+  "MEL": "AUS",
+  "BNE": "AUS",
+  "PER": "AUS",
+  "ADL": "AUS",
+  "AKL": "AUS",
+  "CHC": "AUS"
+ },
+ "names": {
+  "JFK": {
+   "name": "New York"
+  },
+  "EWR": {
+   "name": "New York Newark"
+  },
+  "BOS": {
+   "name": "Boston"
+  },
+  "ORD": {
+   "name": "Chicago"
+  },
+  "IAD": {
+   "name": "Washington"
+  },
+  "MIA": {
+   "name": "Miami"
+  },
+  "MCO": {
+   "name": "Orlando"
+  },
+  "ATL": {
+   "name": "Atlanta"
+  },
+  "DFW": {
+   "name": "Dallas"
+  },
+  "IAH": {
+   "name": "Houston"
+  },
+  "AUS": {
+   "name": "Austin"
+  },
+  "DEN": {
+   "name": "Denver"
+  },
+  "LAS": {
+   "name": "Las Vegas"
+  },
+  "LAX": {
+   "name": "Los Angeles"
+  },
+  "SFO": {
+   "name": "San Francisco"
+  },
+  "SAN": {
+   "name": "San Diego"
+  },
+  "SEA": {
+   "name": "Seattle"
+  },
+  "YYZ": {
+   "name": "Toronto"
+  },
+  "YUL": {
+   "name": "Montreal"
+  },
+  "YVR": {
+   "name": "Vancouver"
+  },
+  "YYC": {
+   "name": "Calgary"
+  },
+  "HNL": {
+   "name": "Honolulu"
+  },
+  "MEX": {
+   "name": "Mexico City",
+   "de": {
+    "name": "Mexiko-Stadt"
+   }
+  },
+  "CUN": {
+   "name": "Cancun"
+  },
+  "HAV": {
+   "name": "Havana",
+   "de": {
+    "name": "Havanna"
+   }
+  },
+  "PUJ": {
+   "name": "Punta Cana"
+  },
+  "PTY": {
+   "name": "Panama City",
+   "de": {
+    "name": "Panama-Stadt"
+   }
+  },
+  "SJO": {
+   "name": "San José"
+  },
+  "BOG": {
+   "name": "Bogotá"
+  },
+  "LIM": {
+   "name": "Lima"
+  },
+  "GRU": {
+   "name": "São Paulo"
+  },
+  "GIG": {
+   "name": "Rio de Janeiro"
+  },
+  "EZE": {
+   "name": "Buenos Aires"
+  },
+  "SCL": {
+   "name": "Santiago de Chile"
+  },
+  "NRT": {
+   "name": "Tokyo Narita",
+   "de": {
+    "name": "Tokio Narita"
+   }
+  },
+  "HND": {
+   "name": "Tokyo Haneda",
+   "de": {
+    "name": "Tokio Haneda"
+   }
+  },
+  "KIX": {
+   "name": "Osaka"
+  },
+  "ICN": {
+   "name": "Seoul"
+  },
+  "PEK": {
+   "name": "Beijing",
+   "de": {
+    "name": "Peking"
+   }
+  },
+  "PVG": {
+   "name": "Shanghai"
+  },
+  "HKG": {
+   "name": "Hong Kong",
+   "de": {
+    "name": "Hongkong"
+   }
+  },
+  "TPE": {
+   "name": "Taipei"
+  },
+  "SIN": {
+   "name": "Singapore",
+   "de": {
+    "name": "Singapur"
+   }
+  },
+  "BKK": {
+   "name": "Bangkok"
+  },
+  "HKT": {
+   "name": "Phuket"
+  },
+  "KUL": {
+   "name": "Kuala Lumpur"
+  },
+  "DPS": {
+   "name": "Bali Denpasar"
+  },
+  "CGK": {
+   "name": "Jakarta"
+  },
+  "MNL": {
+   "name": "Manila"
+  },
+  "SGN": {
+   "name": "Ho Chi Minh City",
+   "de": {
+    "name": "Ho-Chi-Minh-Stadt"
+   }
+  },
+  "HAN": {
+   "name": "Hanoi"
+  },
+  "DEL": {
+   "name": "Delhi"
+  },
+  "BOM": {
+   "name": "Mumbai"
+  },
+  "BLR": {
+   "name": "Bengaluru"
+  },
+  "CMB": {
+   "name": "Colombo"
+  },
+  "MLE": {
+   "name": "Malé Maldives",
+   "de": {
+    "name": "Malé Malediven"
+   }
+  },
+  "KTM": {
+   "name": "Kathmandu"
+  },
+  "DXB": {
+   "name": "Dubai"
+  },
+  "AUH": {
+   "name": "Abu Dhabi"
+  },
+  "DOH": {
+   "name": "Doha"
+  },
+  "MCT": {
+   "name": "Muscat",
+   "de": {
+    "name": "Maskat"
+   }
+  },
+  "TLV": {
+   "name": "Tel Aviv"
+  },
+  "AMM": {
+   "name": "Amman"
+  },
+  "RUH": {
+   "name": "Riyadh",
+   "de": {
+    "name": "Riad"
+   }
+  },
+  "CAI": {
+   "name": "Cairo",
+   "de": {
+    "name": "Kairo"
+   }
+  },
+  "HRG": {
+   "name": "Hurghada"
+  },
+  "RAK": {
+   "name": "Marrakesh",
+   "de": {
+    "name": "Marrakesch"
+   }
+  },
+  "NBO": {
+   "name": "Nairobi"
+  },
+  "ZNZ": {
+   "name": "Zanzibar",
+   "de": {
+    "name": "Sansibar"
+   }
+  },
+  "ADD": {
+   "name": "Addis Ababa",
+   "de": {
+    "name": "Addis Abeba"
+   }
+  },
+  "LOS": {
+   "name": "Lagos"
+  },
+  "JNB": {
+   "name": "Johannesburg"
+  },
+  "CPT": {
+   "name": "Cape Town",
+   "de": {
+    "name": "Kapstadt"
+   }
+  },
+  "WDH": {
+   "name": "Windhoek",
+   "de": {
+    "name": "Windhuk"
+   }
+  },
+  "MRU": {
+   "name": "Mauritius"
+  },
+  "SEZ": {
+   "name": "Seychelles",
+   "de": {
+    "name": "Seychellen"
+   }
+  },
+  "SYD": {
+   "name": "Sydney"
+  },
+  "MEL": {
+   "name": "Melbourne"
+  },
+  "PER": {
+   "name": "Perth"
+  },
+  "AKL": {
+   "name": "Auckland"
+  },
+  "TFS": {
+   "name": "Tenerife",
+   "de": {
+    "name": "Teneriffa"
+   }
+  },
+  "LPA": {
+   "name": "Gran Canaria"
+  },
+  "FUE": {
+   "name": "Fuerteventura"
+  },
+  "ACE": {
+   "name": "Lanzarote"
+  },
+  "FNC": {
+   "name": "Madeira Funchal"
+  },
+  "BCN": {
+   "name": "Barcelona"
+  },
+  "MAD": {
+   "name": "Madrid"
+  },
+  "PMI": {
+   "name": "Palma de Mallorca"
+  },
+  "AGP": {
+   "name": "Malaga"
+  },
+  "LIS": {
+   "name": "Lisbon",
+   "de": {
+    "name": "Lissabon"
+   }
+  },
+  "OPO": {
+   "name": "Porto"
+  },
+  "FAO": {
+   "name": "Faro"
+  },
+  "FCO": {
+   "name": "Rome",
+   "de": {
+    "name": "Rom"
+   }
+  },
+  "MXP": {
+   "name": "Milan",
+   "de": {
+    "name": "Mailand"
+   }
+  },
+  "VCE": {
+   "name": "Venice",
+   "de": {
+    "name": "Venedig"
+   }
+  },
+  "NAP": {
+   "name": "Naples",
+   "de": {
+    "name": "Neapel"
+   }
+  },
+  "CTA": {
+   "name": "Catania"
+  },
+  "ATH": {
+   "name": "Athens",
+   "de": {
+    "name": "Athen"
+   }
+  },
+  "HER": {
+   "name": "Crete Heraklion",
+   "de": {
+    "name": "Kreta Heraklion"
+   }
+  },
+  "RHO": {
+   "name": "Rhodes",
+   "de": {
+    "name": "Rhodos"
+   }
+  },
+  "LHR": {
+   "name": "London"
+  },
+  "DUB": {
+   "name": "Dublin"
+  },
+  "EDI": {
+   "name": "Edinburgh"
+  },
+  "CDG": {
+   "name": "Paris"
+  },
+  "NCE": {
+   "name": "Nice",
+   "de": {
+    "name": "Nizza"
+   }
+  },
+  "AMS": {
+   "name": "Amsterdam"
+  },
+  "CPH": {
+   "name": "Copenhagen",
+   "de": {
+    "name": "Kopenhagen"
+   }
+  },
+  "ARN": {
+   "name": "Stockholm"
+  },
+  "OSL": {
+   "name": "Oslo"
+  },
+  "HEL": {
+   "name": "Helsinki"
+  },
+  "KEF": {
+   "name": "Reykjavik"
+  },
+  "IST": {
+   "name": "Istanbul"
+  },
+  "AYT": {
+   "name": "Antalya"
+  },
+  "VIE": {
+   "name": "Vienna",
+   "de": {
+    "name": "Wien"
+   }
+  },
+  "ZRH": {
+   "name": "Zurich",
+   "de": {
+    "name": "Zürich"
+   }
+  },
+  "PRG": {
+   "name": "Prague",
+   "de": {
+    "name": "Prag"
+   }
+  },
+  "BUD": {
+   "name": "Budapest"
+  },
+  "DBV": {
+   "name": "Dubrovnik"
+  },
+  "SPU": {
+   "name": "Split"
+  },
+  "WAW": {
+   "name": "Warsaw",
+   "de": {
+    "name": "Warschau"
+   }
+  }
+ }
+}

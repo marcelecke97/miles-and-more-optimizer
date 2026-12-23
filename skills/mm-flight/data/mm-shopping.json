@@ -1,0 +1,470 @@
+{
+ "_meta": {
+  "last_verified": "2026-12-23",
+  "note": "Purchase check: which way earns the most miles. ways.lever is the id in mm-levers.json and tells whether the user has set the way up (levers.done), benefit the id in mm-benefits.json. miles_per_eur is the regular rate (up_to: depends on category or brand), promo_max only applies in promotions, flat are miles per purchase. card_rate: miles per € when paying with the Miles & More card, on top. Daily promotions have to be checked with the partner."
+ },
+ "card_rate": {
+  "myflex": 0.5,
+  "blue": 0.5,
+  "gold": 0.5,
+  "gold_business": 1,
+  "status": 0.5
+ },
+ "ways": [
+  {
+   "id": "amazon",
+   "lever": "amazon",
+   "text": "Start at the Miles & More shopping portal and go to Amazon from there. 3 miles per € in selected categories, 2 per € above €500.",
+   "de": {
+    "text": "Starte im Shopping-Portal von Miles & More und geh von dort zu Amazon. 3 Meilen je € in ausgewählten Kategorien, über 500 € noch 2 je €."
+   },
+   "url": "https://onlineshopping.miles-and-more.com/amazon",
+   "miles_per_eur": 3,
+   "promo_max": 12,
+   "up_to": true
+  },
+  {
+   "id": "shopping",
+   "lever": "shopping",
+   "text": "Open the shop through the Miles & More shopping portal. At least 1 mile per €.",
+   "de": {
+    "text": "Öffne den Shop über das Shopping-Portal von Miles & More. Mindestens 1 Meile je €."
+   },
+   "url": "https://www.miles-and-more.com/de/de/earn/shopping.html",
+   "miles_per_eur": 1,
+   "promo_max": 40
+  },
+  {
+   "id": "payback",
+   "lever": "payback",
+   "text": "Collect Payback points at the partner and convert them 1:1 into miles.",
+   "de": {
+    "text": "Sammle Payback-Punkte beim Partner und wandle sie 1:1 in Meilen um."
+   },
+   "url": "https://meilenoptimieren.com/payback-punkte-in-miles-more-meilen-umwandeln-praxisanleitung/"
+  },
+  {
+   "id": "payback_voucher",
+   "lever": "payback_voucher",
+   "text": "Buy a gift voucher for the shop via Payback first, but only during a promotion.",
+   "de": {
+    "text": "Kauf vorher über Payback einen Gutschein für den Shop, aber nur in einer Aktion."
+   },
+   "url": "https://meilenoptimieren.com/payback-wunschgutschein/",
+   "promo_max": 5
+  },
+  {
+   "id": "cadooz",
+   "lever": "cadooz",
+   "text": "Buy a voucher for the shop from cadooz first, but only during a promotion.",
+   "de": {
+    "text": "Kauf vorher bei cadooz einen Gutschein für den Shop, aber nur in einer Aktion."
+   },
+   "url": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/",
+   "promo_max": 10
+  },
+  {
+   "id": "marriott",
+   "lever": "marriott_miles",
+   "text": "Stay with Marriott and choose Miles & More as the programme. Up to 2 miles per USD, depending on the brand. A stay can also bring 40 Points, max. 120 per year.",
+   "de": {
+    "text": "Übernachte bei Marriott und wähle Miles & More als Programm. Bis 2 Meilen je USD, je nach Marke. Ein Aufenthalt kann auch 40 Points bringen, max. 120 im Jahr."
+   },
+   "url": "https://meilenoptimieren.com/miles-and-more-marriott-bonvoy/",
+   "miles_per_eur": 2,
+   "promo_max": 10,
+   "up_to": true
+  },
+  {
+   "id": "booking",
+   "lever": "booking",
+   "text": "Book through the Miles & More page of Booking.com, not in the app. 1 mile per €, credited within 60 days of the stay.",
+   "de": {
+    "text": "Buche über die Miles & More Seite von Booking.com, nicht in der App. 1 Meile je €, Gutschrift bis 60 Tage nach dem Aufenthalt."
+   },
+   "url": "https://www.miles-and-more.com/row/en/program/partners/booking.html",
+   "miles_per_eur": 1,
+   "promo_max": 4
+  },
+  {
+   "id": "hrs",
+   "lever": "hrs",
+   "text": "Store your Miles & More number in myHRS. 1 mile per €.",
+   "de": {
+    "text": "Hinterlege deine Miles & More Nummer bei myHRS. 1 Meile je €."
+   },
+   "url": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "miles_per_eur": 1
+  },
+  {
+   "id": "europcar",
+   "lever": "rental",
+   "text": "Europcar: 3 miles per € in Germany, 500 per rental abroad. State your service card number when booking.",
+   "de": {
+    "text": "Europcar: 3 Meilen je € in Deutschland, im Ausland 500 je Anmietung. Gib bei der Buchung deine Servicekartennummer an."
+   },
+   "url": "https://www.miles-and-more.com/de/de/earn/europcar/partner/mobility/europcar/earn/basic-offer/europcar_earn_basic_3m.html",
+   "miles_per_eur": 3
+  },
+  {
+   "id": "hertz",
+   "lever": "rental",
+   "text": "Hertz: at least 500 miles per rental, 1,000 for an electric car.",
+   "de": {
+    "text": "Hertz: mindestens 500 Meilen je Anmietung, 1.000 für ein E-Auto."
+   },
+   "url": "https://www.miles-and-more.com/de/de/program/partners/hertz.html",
+   "flat": 500
+  },
+  {
+   "id": "avis",
+   "lever": "rental",
+   "text": "Avis: 500 miles per rental, more depending on the offer. With a Gold or status card also up to 30% off after registering once.",
+   "de": {
+    "text": "Avis: 500 Meilen je Anmietung, je nach Angebot mehr. Mit Gold- oder Statuskarte nach einmaliger Anmeldung auch bis 30 % Rabatt."
+   },
+   "url": "https://www.miles-and-more.com/de/de/program/partners/avis.html",
+   "flat": 500,
+   "benefit": "avis"
+  },
+  {
+   "id": "getyourguide",
+   "lever": "getyourguide",
+   "text": "Book through the Miles & More link. 4 miles per €.",
+   "de": {
+    "text": "Buche über den Link von Miles & More. 4 Meilen je €."
+   },
+   "url": "https://www.miles-and-more.com/row/en/program/partners/getyourguide/us.html",
+   "miles_per_eur": 4
+  },
+  {
+   "id": "fuel",
+   "lever": "fuel",
+   "text": "Aral: Payback card, 1 point per 2 litres. Shell: ClubSmart, 2 points become 1 mile. Shell Recharge: 5 points per kWh.",
+   "de": {
+    "text": "Aral: Payback-Karte, 1 Punkt je 2 Liter. Shell: ClubSmart, 2 Punkte werden 1 Meile. Shell Recharge: 5 Punkte je kWh."
+   },
+   "url": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/"
+  },
+  {
+   "id": "airport",
+   "lever": "airport",
+   "text": "Show your Miles & More card at taking part shops, restaurants and car parks in Frankfurt and Munich. 1 mile per €.",
+   "de": {
+    "text": "Zeig deine Miles & More Karte in teilnehmenden Shops, Restaurants und Parkhäusern in Frankfurt und München. 1 Meile je €."
+   },
+   "url": "https://meilenoptimieren.com/miles-and-more-meilen-sammeln-alle-moeglichkeiten/",
+   "miles_per_eur": 1
+  },
+  {
+   "id": "magazines",
+   "lever": "magazines",
+   "text": "Take the subscription through Miles & More. Often about 1 cent per mile, so compare the price.",
+   "de": {
+    "text": "Schließ das Abo über Miles & More ab. Oft rund 1 Cent je Meile, also vergleiche den Preis."
+   },
+   "url": "https://meilenoptimieren.com/zeitschriften-miles-more-meilen-sammeln/"
+  },
+  {
+   "id": "flight",
+   "lever": "lh_channels",
+   "text": "Book Lufthansa Group tickets directly. {0} miles per € of the fare without taxes.",
+   "de": {
+    "text": "Buche Tickets der Lufthansa Group direkt. {0} Meilen je € Flugpreis ohne Steuern."
+   },
+   "url": "https://meilenoptimieren.com/miles-and-more-executive-bonus/",
+   "factor": true
+  },
+  {
+   "id": "wolt",
+   "lever": "",
+   "text": "Wolt+ is free with your card. Pay with the card for double miles.",
+   "de": {
+    "text": "Wolt+ ist mit deiner Karte gratis. Zahl mit der Karte, dann gibt es doppelte Meilen."
+   },
+   "url": "",
+   "benefit": "wolt",
+   "benefit_only": true
+  }
+ ],
+ "categories": [
+  {
+   "id": "amazon",
+   "title": "Amazon",
+   "de": {
+    "title": "Amazon"
+   },
+   "words": [
+    "amazon",
+    "prime",
+    "kindle",
+    "audible"
+   ],
+   "ways": [
+    "amazon"
+   ]
+  },
+  {
+   "id": "hotel",
+   "title": "Hotel",
+   "de": {
+    "title": "Hotel"
+   },
+   "words": [
+    "hotel",
+    "booking",
+    "marriott",
+    "hostel",
+    "unterkunft",
+    "übernachtung",
+    "accommodation",
+    "resort",
+    "ferienwohnung",
+    "airbnb",
+    "hrs",
+    "moxy",
+    "sheraton",
+    "westin"
+   ],
+   "ways": [
+    "marriott",
+    "booking",
+    "hrs"
+   ]
+  },
+  {
+   "id": "car",
+   "title": "Rental car",
+   "de": {
+    "title": "Mietwagen"
+   },
+   "words": [
+    "mietwagen",
+    "leihwagen",
+    "rental",
+    "car",
+    "hire",
+    "hertz",
+    "sixt",
+    "avis",
+    "europcar",
+    "autovermietung"
+   ],
+   "ways": [
+    "europcar",
+    "hertz",
+    "avis"
+   ]
+  },
+  {
+   "id": "shop",
+   "title": "Online shop",
+   "de": {
+    "title": "Online-Shop"
+   },
+   "words": [
+    "online",
+    "shop",
+    "shopping",
+    "zalando",
+    "otto",
+    "mediamarkt",
+    "saturn",
+    "mode",
+    "fashion",
+    "kleidung",
+    "clothes",
+    "schuhe",
+    "shoes",
+    "elektronik",
+    "electronics",
+    "laptop",
+    "handy",
+    "phone",
+    "möbel",
+    "furniture",
+    "ikea",
+    "apple",
+    "ebay",
+    "douglas",
+    "about",
+    "you",
+    "nike",
+    "adidas"
+   ],
+   "ways": [
+    "shopping",
+    "payback",
+    "payback_voucher",
+    "cadooz"
+   ]
+  },
+  {
+   "id": "grocery",
+   "title": "Groceries and drugstore",
+   "de": {
+    "title": "Supermarkt und Drogerie"
+   },
+   "words": [
+    "supermarkt",
+    "supermarket",
+    "lebensmittel",
+    "grocery",
+    "groceries",
+    "einkauf",
+    "edeka",
+    "rewe",
+    "dm",
+    "rossmann",
+    "penny",
+    "netto",
+    "aldi",
+    "lidl",
+    "drogerie",
+    "drugstore",
+    "baumarkt"
+   ],
+   "ways": [
+    "payback",
+    "payback_voucher",
+    "cadooz"
+   ]
+  },
+  {
+   "id": "fuel",
+   "title": "Fuel and charging",
+   "de": {
+    "title": "Tanken und Laden"
+   },
+   "words": [
+    "tanken",
+    "tankstelle",
+    "benzin",
+    "diesel",
+    "fuel",
+    "petrol",
+    "gas",
+    "aral",
+    "shell",
+    "laden",
+    "charging",
+    "strom",
+    "ladesäule"
+   ],
+   "ways": [
+    "fuel"
+   ]
+  },
+  {
+   "id": "tour",
+   "title": "Tours and tickets",
+   "de": {
+    "title": "Touren und Tickets"
+   },
+   "words": [
+    "tour",
+    "ausflug",
+    "excursion",
+    "ticket",
+    "museum",
+    "aktivität",
+    "activity",
+    "getyourguide",
+    "sightseeing",
+    "eintritt",
+    "führung"
+   ],
+   "ways": [
+    "getyourguide"
+   ]
+  },
+  {
+   "id": "food",
+   "title": "Restaurant and delivery",
+   "de": {
+    "title": "Restaurant und Lieferdienst"
+   },
+   "words": [
+    "restaurant",
+    "essen",
+    "food",
+    "lieferdienst",
+    "delivery",
+    "wolt",
+    "lieferando",
+    "café",
+    "bar",
+    "pizza"
+   ],
+   "ways": [
+    "wolt"
+   ]
+  },
+  {
+   "id": "airport",
+   "title": "At the airport",
+   "de": {
+    "title": "Am Flughafen"
+   },
+   "words": [
+    "flughafen",
+    "airport",
+    "duty",
+    "free",
+    "parken",
+    "parking",
+    "parkhaus"
+   ],
+   "ways": [
+    "airport"
+   ]
+  },
+  {
+   "id": "flight",
+   "title": "Flight",
+   "de": {
+    "title": "Flug"
+   },
+   "words": [
+    "flug",
+    "flight",
+    "flugticket",
+    "lufthansa",
+    "swiss",
+    "austrian",
+    "eurowings"
+   ],
+   "ways": [
+    "flight"
+   ]
+  },
+  {
+   "id": "magazine",
+   "title": "Magazine",
+   "de": {
+    "title": "Zeitschrift"
+   },
+   "words": [
+    "zeitschrift",
+    "magazin",
+    "magazine",
+    "abo",
+    "subscription",
+    "zeitung",
+    "newspaper"
+   ],
+   "ways": [
+    "magazines"
+   ]
+  },
+  {
+   "id": "other",
+   "title": "Everything else",
+   "de": {
+    "title": "Alles andere"
+   },
+   "words": [],
+   "ways": []
+  }
+ ]
+}
