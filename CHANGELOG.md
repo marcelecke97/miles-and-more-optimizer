@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.6.0 (23/12/2026)
+- "Paste booking" under "My flights": paste the text of a booking confirmation, choose a screenshot or paste one from the clipboard. Claude reads route, date, operating airline, cabin and fare. You check and correct, then the flights are in the forecast. Outbound and return become two entries, a change of cabin becomes separate entries.
+- Flights already in the cockpit, past flights that are probably in your balance and airlines without Points are recognised and not ticked.
+- Where the cockpit cannot ask Claude (e.g. in the smartphone app), it gives you a sentence to copy. `mm-setup` can now add a booking directly from the chat.
+- Date of the figures: miles, Points and QP show when they were last compared with your account. After 30 days, or 3 days after a flight, "Check your balance" appears with a direct way to the screenshot import or "Still correct".
+- Fixed: flown flights counted twice when a newly read balance already contained them. The import now asks and moves them to the archive. Under "Profile & balance" the button "Included" does the same.
+- Fixed: "Undo" is now also usable while "Profile & balance" is open.
+- Stored data stays valid. New optional field `asOf`, taken from the previous source text where possible.
+
 ## 3.5.0 (23/12/2026)
 - New "Your next step" on "My status": exactly one concrete action from your own data, with gain, deadline and the buttons "Done", "Later" and "Why?". On phones it sits at the very top.
 - "Do now" is one list instead of four sections. Every step appears once. General rules stay in the help and in the catalogue ("Look up all actions"). The credit card section is folded in.
