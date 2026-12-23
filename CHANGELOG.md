@@ -1,5 +1,16 @@
 # Changelog
 
+## 3.5.0 (23/12/2026)
+- New "Your next step" on "My status": exactly one concrete action from your own data, with gain, deadline and the buttons "Done", "Later" and "Why?". On phones it sits at the very top.
+- "Do now" is one list instead of four sections. Every step appears once. General rules stay in the help and in the catalogue ("Look up all actions"). The credit card section is folded in.
+- "Done" updates the figures: a CO₂ package is set on the flight, miles exchange, Uptrip and Marriott become entries that wait for the credit. Every tap can be undone.
+- "Later" hides a step for 14 days, but brings it back at least 3 days before its deadline.
+- New steps: confirm past flights, claim missing credits (up to 6 months back), create a buffer if the status is only reached in December, compare the balance in the last two weeks of the year, look for an award from 30,000 miles, switch to the new year.
+- If the target is no longer realistic this year, the cockpit says so and advises against paid boosters.
+- Fixed: the miles exchange is possible once per calendar year. The cockpit no longer suggests a second one. Crediting an exchange now updates "exchange used" and card miles.
+- Fixed: the CO₂ package is no longer suggested for Eurowings flights (PlanetBlu instead) or for flights that already have a package.
+- Stored data stays valid. New optional field `steps`.
+
 ## 3.4.0 (21/12/2026)
 - English everywhere: repo, README, skills, references, rules, lever catalogue and cockpit are now written in British English.
 - Language toggle EN | DE in the cockpit header. English is the default. The choice is stored in `profile.lang` (and in the browser) and survives a reset and a backup restore.
