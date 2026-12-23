@@ -99,6 +99,7 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
   "cardMiles": 0,
   "entries": [],
   "levers": { "done": {} },
+  "steps": { "later": {}, "done": {} },
   "history": [],
   "started": true,
   "source": "Screenshot DD/MM/YYYY"
@@ -114,9 +115,10 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
 - `profile.lang`: `en` or `de`, the language of the cockpit. Keep an existing value unless the user asks to change it.
 - `baseline`: only values already credited in the current year.
 - `history`: reviews of completed years, the cockpit writes them itself at the year change. Do not change.
+- `steps`: postponed and acknowledged next steps, the cockpit writes them itself. Do not change.
 - `levers.done`: completed optimisations `{ "<id>": "<date>" }`, ids from `data/mm-levers.json`. Only tick what the user confirms.
 
-**claude.ai:** First `db_get` (path `tracker/state`). If a state already exists: update balance and profile, keep entries, ticks and `history`. If `year` is older than the current year, ask the user to open the cockpit once and confirm the year change. Only then enter the new balance, otherwise the new values land in the old year. Then `db_write` (merge, with `ifVersion`) plus `"updatedAt"`.
+**claude.ai:** First `db_get` (path `tracker/state`). If a state already exists: update balance and profile, keep entries, ticks, `steps` and `history`. If `year` is older than the current year, ask the user to open the cockpit once and confirm the year change. Only then enter the new balance, otherwise the new values land in the old year. Then `db_write` (merge, with `ifVersion`) plus `"updatedAt"`.
 
 **Otherwise:** Output the complete state as JSON in a code block: open the cockpit → “Profile & balance” → “Backup and transfer” → paste the text → “Restore”.
 

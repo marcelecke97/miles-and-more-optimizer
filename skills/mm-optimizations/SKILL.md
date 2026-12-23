@@ -38,7 +38,7 @@ Catalogue: `${CLAUDE_SKILL_DIR}/data/mm-levers.json` (57 actions, date in `_meta
 If the user says they already do something or have done it:
 1. Name the matching `id` from the catalogue and let them confirm.
 2. claude.ai: `db_get` on `tracker/state`, then `db_write` with `levers.done.<id> = "<today's date>"`, everything else unchanged. Mind the version.
-3. Without artifact tools: point out that the tick can be set in the cockpit under “Do now” → “Show all actions”.
+3. Without artifact tools: point out that the tick can be set in the cockpit under “Do now” → “Look up all actions”.
 
 Tick nothing the user has not confirmed.
 
