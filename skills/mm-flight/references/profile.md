@@ -7,6 +7,7 @@ The plugin does not know the user by itself. Every skill that needs status, home
    - `profile.name`, `profile.home` (home airport), `profile.card`, `profile.cardPlan`, `profile.lang` (`en` or `de`, language of the cockpit)
    - `baseline` (Points, QP, HCP in the account), `miles`, `cardMiles`
    - `entries`: flights and credits with `state` `planned`, `flown` (flown, not credited) or `credited` (in the archive, values already in `baseline`)
+   - `asOf`: day of the last comparison with the account (`points`, `miles`). If it is missing or older than 30 days, name the date and recommend a new comparison
    - `levers.done` (completed optimisations), `flightStats` (flown segments by airline group)
    - `history`: one review per completed year (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). If `year` in the state is older than the current year, the year change is still pending: treat the values as last year's and point to the year change in the cockpit.
 2. **From a pasted tracker export** (JSON with `state` and `summary`).
