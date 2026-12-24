@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "year": 2027,
+  "status": "FTL",
+  "statusValidUntil": "2028-02-29",
+  "target": "SEN",
+  "profile": { "name": "Alex", "home": "FRA", "card": "gold", "cardNew": false, "cardExchangeUsed": 0, "cardPlan": "status", "lang": "en" },
+  "baseline": { "p": 640, "q": 420, "h": 200 },
+  "miles": 84500,
+  "cardMiles": 16200,
+  "entries": [
+    { "id": "sample01", "kind": "flight", "date": "2027-05-20", "route": "FRA-VIE", "cabin": "Y", "segments": [{ "from": "FRA", "to": "VIE", "airline": "OS", "region": "cont" }], "ticketAirline": "OS", "fare": 160, "co2": 0, "green": false, "mm": true, "milesOverride": null, "state": "planned" },
+    { "id": "sample02", "kind": "flight", "date": "2027-06-14", "route": "FRA-JFK", "cabin": "J", "segments": [{ "from": "FRA", "to": "JFK", "airline": "LH", "region": "inter" }], "ticketAirline": "LH", "fare": 1450, "co2": 0, "green": false, "mm": true, "milesOverride": null, "state": "planned" },
+    { "id": "sample03", "kind": "flight", "date": "2027-06-21", "route": "JFK-FRA", "cabin": "J", "segments": [{ "from": "JFK", "to": "FRA", "airline": "LH", "region": "inter" }], "ticketAirline": "LH", "fare": 1450, "co2": 0, "green": false, "mm": true, "milesOverride": null, "state": "planned" }
+  ],
+  "levers": { "done": { "app": "2027-01-12", "shopping": "2027-01-12" } },
+  "steps": { "later": {}, "done": {} },
+  "benefits": { "done": {} },
+  "vouchers": [{ "id": "sample04", "type": "lounge", "name": "", "qty": 2, "left": 2, "expires": "2027-12-31" }],
+  "wish": { "id": "sample05", "to": "HND", "cabin": "J", "trip": "return", "persons": 1, "start": "2027-10-01", "end": "2027-10-20", "miles": null },
+  "history": [],
+  "started": true,
+  "source": "Sample data",
+  "asOf": { "points": "2027-04-28", "miles": "2027-04-28" }
+}

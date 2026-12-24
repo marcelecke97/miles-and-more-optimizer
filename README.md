@@ -1,75 +1,79 @@
-# Miles & More Optimizer
+# Miles & More Optimizer (unofficial)
 
-A plugin for Claude that helps you get more out of your Lufthansa Miles & More flights: plan your status, find award flights, use miles well. It includes a personal cockpit that shows only your real data. The cockpit and the skills work in English and German.
+A plugin for Claude that helps you get more out of Miles & More: plan your status, use your benefits, find award flights and spend miles well. You get a personal cockpit with your own figures, in English or German.
 
-**Quick start:** install the plugin, then type `/mmsetup`. Claude creates your cockpit, reads your balance from a screenshot or the browser and asks the rest in one round. After a few minutes your personal status is in place.
+![Cockpit overview with status, next step, miles and credit card](docs/images/overview.png)
 
-Unofficial. Not an offer from Lufthansa or Miles & More. All rules with date and source are in [`data/mm-rules.json`](data/mm-rules.json).
+*Sample data. Your own cockpit starts empty and only shows figures you confirm.*
 
-## What you can do with it
+> This is a private, non-commercial project. It is not affiliated with, endorsed by or supported by Deutsche Lufthansa AG or Miles & More GmbH.
 
-| Ask Claude, for example | What happens |
+## Get started
+
+You need a paid Claude plan (Pro is enough).
+
+1. In Claude open [**Customize › Plugins**](https://claude.ai/customize/plugins), choose **Add › Add marketplace** and enter `marcelecke97/miles-and-more-optimizer`.
+2. Add the plugin "miles-and-more-optimizer".
+3. Optional, for the award search: open the plugin, go to the **Connectors** tab and connect **Seats.aero**.
+4. Open a new chat and type **`/mmsetup`**.
+
+Claude creates your cockpit, reads your balance from a screenshot and asks the rest in one round.
+
+## What it looks like
+
+**Optimise** turns your figures into a list of concrete steps, sorted by benefit and deadline.
+
+![List of next steps with gain, deadline and the buttons Done, Later and Why](docs/images/optimise.png)
+
+It works on the phone too.
+
+| Overview | Book | Trips |
+|---|---|---|
+| ![Overview on a phone](docs/images/phone-overview.png) | ![Trip goal and award search on a phone](docs/images/phone-book.png) | ![Planned flights on a phone](docs/images/phone-trips.png) |
+
+- **Overview:** status, Points, Qualifying Points (QP), miles, credit card, benefits, vouchers and your most important next step.
+- **Optimise:** all steps, a purchase check that shows the best way to earn miles, a monthly check and 57 rated actions to look up.
+- **Book:** trip goal, award search, miles or cash, and a comparison of connections by Points.
+- **Trips:** your flights with benefits and lounges. Paste a booking confirmation and Claude fills in the flights. The lounge search covers 55 airports.
+
+In the Claude smartphone app the cockpit cannot ask Claude or search awards by itself. It gives you a sentence to copy into the chat instead.
+
+## Ask Claude
+
+| You write | You get |
 |---|---|
-| `/mmsetup` | Claude creates your personal cockpit and takes your balance from a screenshot or a login in which Claude only reads |
-| "Is this enough for Frequent Traveller this year?" | Forecast for Points and Qualifying Points with the cheapest ways to close the gap |
-| "Find business award seats from FRA to Tokyo in the next 4 weeks." | Live search for free award seats via Seats.aero |
-| "70,000 miles + €450 or €2,900 in cash?" | Value per mile in cents, including the miles you forgo when paying cash |
-| "I have to go to Milan, the company pays. What should I book?" | Comparison of connections by Points, QP and miles, with cost per status point |
-| "Do my monthly check" | What changed, the next deadline, your next step and which current offers are good. Can run by itself on the 1st of every month |
-| "Year-end check" | Dated to-do list up to 31 December so nothing expires |
-| "What else can I optimise?" | All 57 levers rated and filtered by your profile, completed ones ticked off |
+| `/mmsetup` | Your personal cockpit, or a new balance in the existing one |
+| `/mmupdate` | Your cockpit in the version of the installed plugin |
+| "Is this enough for Frequent Traveller this year?" | A forecast and the cheapest ways to close the gap |
+| "Find business award seats from Frankfurt to Tokyo in the next 4 weeks." | Free award seats via Seats.aero |
+| "70,000 miles + €450 or €2,900 in cash?" | The value per mile in cents and a recommendation |
+| "I have to go to Milan, the company pays. What should I book?" | Connections compared by Points, QP and miles |
+| "Do my monthly check" | What changed, the next deadline and which offers are good |
 
-## Language
+You can write in English or German. The cockpit has an **EN | DE** toggle.
 
-English is the default. The cockpit has an **EN | DE** toggle in the header. The choice is stored in your profile (`profile.lang`) and in the browser, and survives a reset and a backup restore. Numbers, dates and currency follow the language. The skills answer in the language you write in, and `/mmsetup` asks for your language first.
+## Update
 
-## What is included
+The plugin and your cockpit are separate, so an update has two steps:
 
-| Skill | Purpose |
-|---|---|
-| `mm-setup` (command `/mmsetup`) | First step: create the cockpit, balance, profile, credit card, optional flights |
-| `mm-status` | Status forecast, gap to Frequent Traveller or Senator, cheapest Points and QP, monthly check, year-end check from October |
-| `mm-flight` | Everything about one flight: check the booking, miles per flight, miles or cash, award rules |
-| `mm-award-search` | Award seats via the Seats.aero MCP server (free up to 60 days ahead) |
-| `mm-optimizations` | Catalogue of all levers (status, earning miles, redeeming, credit card) with rating, filter and tick-off |
+1. Get the new plugin version: select **Check for updates** on the marketplace in **Customize › Plugins**, or turn on **Sync automatically**.
+2. Open a new chat and type **`/mmupdate`**. Your data stays.
 
-Also:
-- **Cockpit** (`tracker/index.html`): starts empty with instructions and no sample data. Four areas:
-  - **Overview:** status, Points and QP with target, miles, credit card, the forecast to 31 December and your single most important next step. Your figures show when they were last compared with your account. "My benefits" lists what your status and card include and keeps track of vouchers and their expiry dates.
-  - **Optimise:** one list of concrete next steps from your own figures, sorted by benefit and deadline, each with "Done", "Later" and "Why?". Your credit card and all 57 levers ("Look up all actions") are folded in below. The purchase check shows the best way to earn miles before you buy. The monthly check shows its last result and rates current offers against earlier ones.
-  - **Book:** set a trip goal and see how many miles are missing. Award search, miles or cash and the connection comparison for Points open on tap.
-  - **Trips:** "My flights" with planned and flown flights, their benefits and lounges. Paste a booking confirmation or a screenshot and Claude fills in the flights. The lounge search shows for 55 airports which lounges your status opens, where they are and when they are open.
-  - Top right: "?" for help and basics, "Profile & balance" with screenshot import, backup and review, and the EN | DE toggle.
-- **MCP server:** only `seats-aero` (https://seats.aero/mcp), usable anonymously.
-- **Output rules** (`references/output.md`): amounts in euros, one small chart per answer.
+The cockpit shows its version under "?" at the bottom.
 
-## Installation
+<details>
+<summary>Install from a ZIP file</summary>
 
-You need a paid Claude plan (Pro is enough). The cockpit is an artifact and runs in the Claude app: in the browser on claude.ai, in the desktop app and in Cowork.
+1. Save the ZIP file. Do not unzip it.
+2. In **Customize › Plugins** choose **Add › Upload plugin** and select the file.
+3. Continue with step 3 under "Get started".
 
-### With a ZIP (for colleagues)
+To update, open the plugin, choose **Remove** in its menu, upload the new ZIP and type `/mmupdate` in a new chat. Removing the plugin does not delete your cockpit.
 
-1. Save the ZIP file you received. Do not unzip it.
-2. In Claude open **Customize › Plugins** (https://claude.ai/customize/plugins).
-3. Choose **Add › Upload plugin** and select the ZIP.
-4. In the plugin open the **Connectors** tab, add **Seats.aero** and connect it. Without this step everything works except the award search.
-5. Open a new chat and type **`/mmsetup`** (or "Set up my Miles & More cockpit"). You can send screenshots of your Miles & More account right away.
+</details>
 
-Claude creates its own artifact "Miles & More Cockpit" in your account. Only you see it, and your data is stored only there. On first opening, Claude asks whether the cockpit may use Claude and the Seats.aero connector.
-
-### Update to a new version
-
-1. **Customize › Plugins**, open "Miles & More Optimizer", choose **Remove** in the menu.
-2. Upload the new ZIP as above.
-3. New chat, `/mmsetup`. Claude finds your cockpit, installs the new version and keeps your data.
-
-Removing the plugin does not delete your cockpit. The cockpit is a separate artifact in your account.
-
-### Via GitHub (with access to the repo)
-
-The repo is private. With access you can use **Add › Add marketplace** with `marcelecke97/miles-and-more-optimizer` instead of the ZIP. Claude then asks for your GitHub account. Updates come through **Check for updates**, without a new ZIP.
-
-### Claude Code
+<details>
+<summary>Use it in Claude Code</summary>
 
 ```bash
 claude
@@ -77,56 +81,67 @@ claude
 /plugin install miles-and-more-optimizer@marcelecke
 ```
 
-Claude Code has no artifacts. Setup creates the cockpit there as an HTML file that you open in the browser. The data then stays in that browser only.
+Without artifacts, setup creates the cockpit as an HTML file that you open in the browser. The data then stays in that browser only.
 
-### Maintaining the plugin
+</details>
 
-The source for shared files is the main folder: `data/`, `references/`, `tracker/index.html`. In the Claude chat a skill only gets its own folder, so every skill folder holds a copy. After every change in the main folder:
+## Your data
+
+- The cockpit is an artifact in your own Claude account. It is private unless you share it.
+- It stores what you confirm: first name, home airport, status, Points, miles, type of credit card, flights and vouchers. No card numbers and no service card numbers.
+- Screenshots and figures you send are processed by Claude under the terms of your Claude account. The author of this plugin receives nothing.
+- An award search sends route, dates and cabin to Seats.aero. The cockpit loads its fonts from Google Fonts.
+- **Never give Claude your password, PIN or a 2FA code.** The plugin does not ask for them. The screenshot is the recommended way to take over your balance. If you use the browser instead, you log in yourself and Claude only reads.
+- The plugin books nothing, exchanges no miles and changes nothing in your Miles & More account.
+
+## How reliable are the rules?
+
+Miles & More changes its rules several times a year. The rulebook [`data/mm-rules.json`](data/mm-rules.json) rates its entries as `VERIFIED`, `LIKELY` or `CHECK`. Main rules as of 15 November 2026, lounges and offers as of 24 December 2026. Offers and award prices change often, so check them before you act. Your Miles & More account and the official terms always decide.
+
+Found something outdated? Open an issue with a link to the source. Please do not post screenshots of your account.
+
+## For developers
+
+<details>
+<summary>Structure and maintenance</summary>
+
+| Skill | Purpose |
+|---|---|
+| `mm-setup` | Create and update the cockpit, balance, profile, flights |
+| `mm-status` | Status forecast, monthly check, year-end check |
+| `mm-flight` | Booking check, miles per flight, miles or cash, award rules |
+| `mm-award-search` | Award seats via the Seats.aero MCP server |
+| `mm-optimizations` | Catalogue of all actions |
+
+The source is in `data/`, `references/` and `tracker/index.html`. Every skill folder holds a copy, because a skill in the Claude chat only gets its own folder. After a change:
 
 ```bash
-python3 tools/sync_skills.py
+python3 tools/levers_src.py      # only after changes to the action catalogue
+python3 tools/build_tracker.py   # writes the data into the cockpit
+python3 tools/sync_skills.py     # copies the files into the skills
+node tools/screenshots.js        # new pictures for this page, needs Playwright
 ```
 
-The lever catalogue is generated. English texts live in `tools/levers_en.py`, German texts and the other fields in `tools/levers_src.py`. After editing them:
-
-```bash
-python3 tools/levers_src.py && python3 tools/build_tracker.py && python3 tools/sync_skills.py
-```
-
-Build a ZIP for distribution:
+Build the ZIP:
 
 ```bash
 python3 tools/sync_skills.py --check && git archive --format=zip -o miles-and-more-optimizer.zip HEAD
 ```
 
-The ZIP contains only plugin files and the empty cockpit template, no personal data.
+The pictures use the invented data in [`docs/sample-state.json`](docs/sample-state.json).
 
-## Privacy and security
-
-- Claude **never** asks for a password, PIN, service card number or 2FA code. With the browser route you log in yourself and Claude only reads.
-- Claude books nothing, exchanges no miles and changes nothing in your Miles & More account.
-- The tracker stores only what you confirm: first name, home airport, status, points, miles, credit card type, planned flights. No card or service card numbers.
-- Seats.aero is used anonymously. A Pro subscription is optional and only needed for searches more than 60 days ahead.
-
-## Currency of the rules
-
-Miles & More changes its rules several times a year. Every rule in `data/mm-rules.json` has a verification date and a confidence level (`VERIFIED`, `LIKELY`, `CHECK`). The skills name uncertain rules as such. Your Miles & More account is always authoritative.
-
-Rules as of 15 November 2026.
+</details>
 
 ## Legal
 
-- **Unofficial:** This project is not connected to Deutsche Lufthansa AG, Miles & More GmbH or Deutsche Bank. "Lufthansa", "Miles & More" and all airline and card names are trademarks of their owners and are named only to describe what the plugin is for. No logos are used.
-- **No advice:** All information on miles, status points, credit cards and costs is without guarantee. The terms of Miles & More and the respective providers are binding. Always check important decisions there.
-- **Sources:** Rules are summarised as facts in our own words and linked to their source. No text from third-party sites is reproduced.
-- **Seats.aero:** The award search uses the public MCP server of Seats.aero. According to its terms, the Seats.aero Pro API is only permitted for non-commercial use. Anyone who wants to use the plugin commercially must clear this with Seats.aero first.
-- **Open source:** Parts of the structure and of the Seats.aero guide come from [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit), Copyright (c) 2026 Michael Borohovski, released under the MIT licence. The licence and copyright notice is in [LICENSE](LICENSE).
-- **Liability:** The software is provided without warranty, see the MIT licence.
+- **Trademarks:** "Miles & More", "Lufthansa" and all other airline, card and partner names belong to their owners. They are used only to say what this plugin works with. No official logos are used. The card in the cockpit is a simplified drawing, not a real card design.
+- **No guarantee:** Miles, Points, prices and card details are given without guarantee and are not financial advice. The software comes without warranty, see [LICENSE](LICENSE).
+- **Sources:** Rules and offers are summarised in our own words, with links to the sources.
+- **Seats.aero:** Award data comes from [Seats.aero](https://seats.aero), an independent service with its own [terms](https://seats.aero/terms). Using its API or the data from it for a commercial purpose needs written permission from Seats.aero.
+- **Personal use:** Miles & More does not allow trading miles, Points or awards. This plugin is not made for that.
 
-## Credits
+## Licence and credits
 
-Derived from [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit) (MIT), reduced to Miles & More and rewritten. Rules and sources include miles-and-more.com, meilenoptimieren.com, reisetopia.de, pointsmag.com, travel-dealz.de.
+[MIT](LICENSE), copyright (c) 2026 Marcel Ecke. The licence covers the code and texts of this project, not the trademarks or the content of linked sites.
 
-## Licence
-
-MIT, see [LICENSE](LICENSE).
+Derived from [borski/travel-hacking-toolkit](https://github.com/borski/travel-hacking-toolkit), copyright (c) 2026 Michael Borohovski, MIT. Reduced to Miles & More and rewritten.
