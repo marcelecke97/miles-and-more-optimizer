@@ -1,22 +1,30 @@
-# Writes data/mm-levers.json, data/mm-benefits.json and data/mm-lounges.json into tracker/index.html (between the LEVERS, BENEFITS and LOUNGES markers).
+# Writes the data files into tracker/index.html, each between its own markers (LEVERS, BENEFITS, LOUNGES, AWARDS, SHOPPING).
 import json, os, re
+
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-data = json.load(open(os.path.join(root, "data", "mm-levers.json")))
-blob = json.dumps({"levers": data["levers"]}, ensure_ascii=False).replace("</", "<\\/")
-p = os.path.join(root, "tracker", "index.html")
-html = open(p).read()
-new = '<!--LEVERS-START--><script id="levers-data" type="application/json">' + blob + '</script><!--LEVERS-END-->'
-html, k = re.subn(r"<!--LEVERS-START-->.*?<!--LEVERS-END-->", lambda m: new, html, flags=re.S)
-assert k == 1, "Marker missing"
-ben = json.load(open(os.path.join(root, "data", "mm-benefits.json")))
-blob = json.dumps({"benefits": ben["benefits"], "extra": ben["extra_benefits"]}, ensure_ascii=False).replace("</", "<\\/")
-new = '<!--BENEFITS-START--><script id="benefits-data" type="application/json">' + blob + '</script><!--BENEFITS-END-->'
-html, k = re.subn(r"<!--BENEFITS-START-->.*?<!--BENEFITS-END-->", lambda m: new, html, flags=re.S)
-assert k == 1, "Marker missing"
-lou = json.load(open(os.path.join(root, "data", "mm-lounges.json")))
-blob = json.dumps({"checked": lou["_meta"]["last_verified"], "access": lou["_meta"]["access"], "fallback": lou["_meta"]["fallback"], "star": lou["_meta"]["star_alliance"], "airports": lou["airports"]}, ensure_ascii=False).replace("</", "<\\/")
-new = '<!--LOUNGES-START--><script id="lounges-data" type="application/json">' + blob + '</script><!--LOUNGES-END-->'
-html, k = re.subn(r"<!--LOUNGES-START-->.*?<!--LOUNGES-END-->", lambda m: new, html, flags=re.S)
-assert k == 1, "Marker missing"
-open(p, "w").write(html)
-print("tracker updated,", len(data["levers"]), "levers,", len(ben["benefits"]), "benefits,", len(lou["airports"]), "airports with lounges")
+page = os.path.join(root, "tracker", "index.html")
+html = open(page).read()
+
+
+def load(name):
+    return json.load(open(os.path.join(root, "data", name)))
+
+
+def embed(marker, data):
+    global html
+    blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    new = f'<!--{marker}-START--><script id="{marker.lower()}-data" type="application/json">{blob}</script><!--{marker}-END-->'
+    html, k = re.subn(rf"<!--{marker}-START-->.*?<!--{marker}-END-->", lambda m: new, html, flags=re.S)
+    assert k == 1, f"Marker missing: {marker}"
+
+
+levers, ben, lou, awards, shop = (load(f"mm-{x}.json") for x in ("levers", "benefits", "lounges", "awards", "shopping"))
+embed("LEVERS", {"levers": levers["levers"]})
+embed("BENEFITS", {"benefits": ben["benefits"], "extra": ben["extra_benefits"]})
+m = lou["_meta"]
+embed("LOUNGES", {"checked": m["last_verified"], "access": m["access"], "fallback": m["fallback"], "star": m["star_alliance"], "airports": lou["airports"]})
+m = {k: v for k, v in awards["_meta"].items() if k not in ("note", "trip", "confidence")}
+embed("AWARDS", {"meta": m, "regions": awards["regions"], "airports": awards["airports"], "names": awards["names"]})
+embed("SHOPPING", {"checked": shop["_meta"]["last_verified"], "card_rate": shop["card_rate"], "ways": shop["ways"], "categories": shop["categories"]})
+open(page, "w").write(html)
+print("tracker updated,", len(levers["levers"]), "levers,", len(ben["benefits"]), "benefits,", len(lou["airports"]), "airports with lounges,", len(awards["regions"]), "award regions,", len(shop["categories"]), "purchase categories")

@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.8.0 (23/12/2026)
+- New "Trip goal" under "Book a flight": destination, cabin, one way or return, people and period. The cockpit shows the miles needed, what is missing and the fastest way there. Planned flights and exchanges are counted in. The progress also appears on "My status".
+- Guide prices come from the fixed Miles & More award chart (as of 3 March 2026, from Europe) in the new `data/mm-awards.json`. Lufthansa, SWISS and Austrian have dynamic prices, so you can enter your own price or take one over from the award search.
+- One click starts the award search for the outbound or the return flight. A step reminds you once your miles are enough and the period is within the 60 days of the free search.
+- New "Purchase check" under "Do now": type "hotel", "Amazon" or "rental car" and see the best way to earn miles, the ones you have set up first, plus the miles from your card. With an amount it calculates the miles. Rates in the new `data/mm-shopping.json`.
+- The step "Look for an award flight" now leads to the trip goal.
+- `mm-award-search` starts from the trip goal, `mm-optimizations` answers "how do I earn the most on this purchase?".
+- Not included: daily promotions. The cockpit links to the partner.
+- Stored data stays valid. New optional field `wish`.
+
 ## 3.7.1 (23/12/2026)
 - Planned flights list the lounges for the trip: per departure and transfer airport with location, opening hours, services and a link. Chosen by status, cabin, operating airline and Schengen or non-Schengen.
 - For the destination the cockpit shows what applies to a return flight. Where no lounge is included (e.g. Barcelona) it names a paid one.

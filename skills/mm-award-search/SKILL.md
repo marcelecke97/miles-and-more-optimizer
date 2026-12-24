@@ -21,6 +21,10 @@ Searches award seats that can be booked with Miles & More miles. The basis is th
 
 Always call `get_capabilities` first. It shows whether the user is signed in and which time window applies. Never ask for a password or token. Live searches and alerts use up their quota, so ask first.
 
+## Trip goal
+
+If the user names no route, start from `wish` in the tracker state (fields in `references/profile.md`): destination, cabin, period and people. Guide price: `${CLAUDE_SKILL_DIR}/data/mm-awards.json`, `regions` via `airports`, round trip per person from Europe, one way is half. Call it a guide: Lufthansa, SWISS and Austrian use dynamic prices. Compare hits with `wish.miles` or the guide and with the user's miles. Change `wish` only if the user asks for it.
+
 ## Search strategy for Miles & More
 
 1. **Filter the programme:** `programs: ["lufthansa"]` for the Miles & More source. For partners with a fixed award chart also query `united` and `aeroplan` as a signal. What shows up there as a saver seat on a Star Alliance airline can often also be booked through Miles & More in class X/I/O.

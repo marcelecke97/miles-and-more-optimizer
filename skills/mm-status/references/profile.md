@@ -9,6 +9,7 @@ The plugin does not know the user by itself. Every skill that needs status, home
    - `entries`: flights and credits with `state` `planned`, `flown` (flown, not credited) or `credited` (in the archive, values already in `baseline`)
    - `vouchers`: `type` (`evoucher`, `lounge`, `first_lounge`, `flexiroam`, `worldshop`, `other` with `name`), `left` of `qty`, `expires` (may be empty). Only count vouchers with `left` above 0 that have not expired
    - `benefits.done`: card and status benefits the user has already set up, ids from `data/mm-benefits.json`
+   - `wish`: trip goal or `null`: `to` (airport), `cabin` (`Y`, `W`, `J`, `F`), `trip` (`return`, `oneway`), `persons`, `start` and `end` of the period (may be empty), `miles` (own price per person for the whole trip, `null` = guide price from `data/mm-awards.json`)
    - `asOf`: day of the last comparison with the account (`points`, `miles`). If it is missing or older than 30 days, name the date and recommend a new comparison
    - `levers.done` (completed optimisations), `flightStats` (flown segments by airline group)
    - `history`: one review per completed year (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). If `year` in the state is older than the current year, the year change is still pending: treat the values as last year's and point to the year change in the cockpit.

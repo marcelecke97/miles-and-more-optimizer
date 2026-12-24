@@ -1,6 +1,6 @@
 ---
 name: mm-optimizations
-description: Shows all Miles & More optimisation options as a rated catalogue (status Points and QP, earning miles, redeeming miles, credit card), filtered by the user's profile, with done status from the tracker. Use for "What else can I optimise?", "Show me all options", "Which actions have I not used yet?", "What is worth it for me?" ("Was kann ich noch optimieren?") to tick actions off as done, or for benefits and vouchers: "What does my status give me?", "Which benefits does my card have?", "Which vouchers expire soon?" ("Was bringt mir mein Status?", "Welche Gutscheine laufen ab?").
+description: Shows all Miles & More optimisation options as a rated catalogue (status Points and QP, earning miles, redeeming miles, credit card), filtered by the user's profile, with done status from the tracker. Use for "What else can I optimise?", "Show me all options", "Which actions have I not used yet?", "What is worth it for me?" ("Was kann ich noch optimieren?") to tick actions off as done, or for benefits and vouchers: "What does my status give me?", "Which benefits does my card have?", "Which vouchers expire soon?" ("Was bringt mir mein Status?", "Welche Gutscheine laufen ab?"), or before a purchase: "How do I earn the most miles on this hotel?" ("Wie sammle ich beim Einkauf die meisten Meilen?").
 ---
 
 # All optimisations
@@ -32,6 +32,10 @@ For questions about what a status or card includes, use `${CLAUDE_SKILL_DIR}/dat
    - `until`: expired after this date. Then show the action as “expired, watch for a new promotion”.
 3. **Filter** by what the user asks: category, minimum rating, “only matching”, “only open”. Without input: open and matching actions, sorted by rating, then effort.
 4. **Weight personally:** if QP are missing for the target status, move actions tagged `qp` up. If status is safe, move earning and redeeming actions up.
+
+## Before a purchase
+
+Use `${CLAUDE_SKILL_DIR}/data/mm-shopping.json`: find the category, take its `ways`, put those the user has set up first (`levers.done` or `benefits.done`), then sort by miles. Add the miles from the user's card (`card_rate`). `promo_max` applies only in promotions, so say that and check the current promotion with the partner before naming a rate.
 
 ## Output
 

@@ -104,6 +104,7 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
   "steps": { "later": {}, "done": {} },
   "benefits": { "done": {} },
   "vouchers": [],
+  "wish": null,
   "history": [],
   "started": true,
   "source": "Screenshot DD/MM/YYYY",
@@ -121,12 +122,13 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
 - `baseline`: only values already credited in the current year.
 - `asOf`: day the figures were read from the Miles & More account, separately for Points, QP and HCP (`points`) and for the miles balance (`miles`). Set it to today for every value you just read and confirmed, leave the other one as it is. The cockpit asks for a new comparison after 30 days or after a flight.
 - `history`: reviews of completed years, the cockpit writes them itself at the year change. Do not change.
+- `wish`: trip goal, leave `null` unless the user names one: `{"id":"<random 8 characters>","to":"JFK","cabin":"J","trip":"return","persons":1,"start":"","end":"","miles":null}`
 - `vouchers`: `{"id":"<random 8 characters>","type":"evoucher","name":"","qty":2,"left":2,"expires":"YYYY-MM-DD"}`, types `evoucher`, `lounge`, `first_lounge`, `flexiroam`, `worldshop`, `other` (with `name`). Only enter what the user shows or confirms. Expiry date unknown: `""`, do not estimate it.
 - `benefits.done`: benefits the user has set up, the cockpit writes them itself. Do not change.
 - `steps`: postponed and acknowledged next steps, the cockpit writes them itself. Do not change.
 - `levers.done`: completed optimisations `{ "<id>": "<date>" }`, ids from `data/mm-levers.json`. Only tick what the user confirms.
 
-**claude.ai:** First `db_get` (path `tracker/state`). If a state already exists: update balance and profile, keep entries, ticks, `steps`, `vouchers`, `benefits` and `history`. If there are entries with `state` `flown`, ask whether the new balance already contains them. If so, set them to `credited` with `"credited":{"p":…,"q":…,"h":…,"m":…,"at":"YYYY-MM-DD"}` (their calculated values) and do not add them to `baseline`, otherwise they count twice. If `year` is older than the current year, ask the user to open the cockpit once and confirm the year change. Only then enter the new balance, otherwise the new values land in the old year. Then `db_write` (merge, with `ifVersion`) plus `"updatedAt"`.
+**claude.ai:** First `db_get` (path `tracker/state`). If a state already exists: update balance and profile, keep entries, ticks, `steps`, `vouchers`, `benefits`, `wish` and `history`. If there are entries with `state` `flown`, ask whether the new balance already contains them. If so, set them to `credited` with `"credited":{"p":…,"q":…,"h":…,"m":…,"at":"YYYY-MM-DD"}` (their calculated values) and do not add them to `baseline`, otherwise they count twice. If `year` is older than the current year, ask the user to open the cockpit once and confirm the year change. Only then enter the new balance, otherwise the new values land in the old year. Then `db_write` (merge, with `ifVersion`) plus `"updatedAt"`.
 
 **Otherwise:** Output the complete state as JSON in a code block: open the cockpit → “Profile & balance” → “Backup and transfer” → paste the text → “Restore”.
 
