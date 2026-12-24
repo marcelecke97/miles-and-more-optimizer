@@ -1,0 +1,3 @@
+# Not needed in the ZIP for Claude
+docs/ export-ignore
+tools/screenshots.js export-ignore
