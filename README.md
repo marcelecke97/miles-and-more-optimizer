@@ -25,8 +25,8 @@ A plugin for Claude that helps you get more out of Miles & More: plan your statu
 | Award search | Seats.aero free | [Seats.aero Pro](https://seats.aero/register) (paid, optional) |
 |---|---|---|
 | How far ahead | Next 60 days | Up to a full year |
-| Results | Saved results, checked recently | Also live search |
-| Connecting flights | No, direct flights only | Yes |
+| Results | Saved results, can be a day old or more | Also live search |
+| Connecting flights | Not promised, but found in our test | Yes |
 | Requests per day | 1,000 per internet connection | Depends on your account |
 
 Source: [Seats.aero, Free vs. Pro](https://docs.seats.aero/article/119-free-vs-pro-whats-included) and [AI assistants](https://docs.seats.aero/article/137-how-to-use-seats-aero-with-chatgpt-claude-gemini-and-other-ai-assistants), as of 24 December 2026.
