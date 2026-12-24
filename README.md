@@ -2,15 +2,41 @@
 
 A plugin for Claude that helps you get more out of Miles & More: plan your status, use your benefits, find award flights and spend miles well. You get a personal cockpit with your own figures, in English or German.
 
+**You need Claude Pro or higher.** The free award search covers the next 60 days only. See [requirements and limits](#requirements-and-limits).
+
 ![Cockpit overview with status, next step, miles and credit card](docs/images/overview.png)
 
 *Sample data. Your own cockpit starts empty and only shows figures you confirm.*
 
 > This is a private, non-commercial project. It is not affiliated with, endorsed by or supported by Deutsche Lufthansa AG or Miles & More GmbH.
 
-## Get started
+## Requirements and limits
 
-You need a paid Claude plan (Pro is enough).
+| | You need | Good to know |
+|---|---|---|
+| **Claude** | **Claude Pro or higher** (Pro, Max, Team or Enterprise) | The free plan is not enough |
+| **Miles & More** | Your own free membership | A screenshot of your account is enough. Claude never needs your password |
+| **Award search** | [Seats.aero](https://seats.aero), free and without an account | **Only flights in the next 60 days.** Everything else works without Seats.aero |
+
+**Why Claude Pro?** The cockpit saves your figures inside Claude and connects to the award search. Claude offers [storage and connectors in artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts) from the Pro plan upwards. On Team and Enterprise an owner may have to allow plugins and connectors first. Set up the plugin on the web or in the desktop app.
+
+**Why only 60 days?** Miles & More offers no public interface for award seats, so this plugin asks Seats.aero, an independent search service. Seats.aero limits its free access. This plugin cannot change that:
+
+| Award search | Seats.aero free | [Seats.aero Pro](https://seats.aero/register) (paid, optional) |
+|---|---|---|
+| How far ahead | Next 60 days | Up to a full year |
+| Results | Saved results, checked recently | Also live search |
+| Connecting flights | No, direct flights only | Yes |
+| Requests per day | 1,000 per internet connection | Depends on your account |
+
+Source: [Seats.aero, Free vs. Pro](https://docs.seats.aero/article/119-free-vs-pro-whats-included) and [AI assistants](https://docs.seats.aero/article/137-how-to-use-seats-aero-with-chatgpt-claude-gemini-and-other-ai-assistants), as of 24 December 2026.
+
+- **Trip further away?** Set it as a trip goal. The cockpit tells you from which day the free search covers it. Until then, search on [miles-and-more.com](https://www.miles-and-more.com).
+- **Coverage:** For Miles & More, Seats.aero mainly covers Frankfurt, Munich, Zurich and Vienna. Search from there and plan the feeder flight separately.
+- **Not guaranteed:** Award seats go quickly. Check on miles-and-more.com before you plan around a result. You also book there, not here.
+- **No live balance:** Miles & More offers no public interface for your account. You update your figures with a new screenshot.
+
+## Get started
 
 1. In Claude open [**Customize › Plugins**](https://claude.ai/customize/plugins), choose **Add › Add marketplace** and enter `marcelecke97/miles-and-more-optimizer`.
 2. Add the plugin "miles-and-more-optimizer".
