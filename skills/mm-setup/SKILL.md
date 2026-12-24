@@ -1,6 +1,6 @@
 ---
 name: mm-setup
-description: Sets up the personal Miles & More cockpit and keeps it current - creates the cockpit (Overview, Optimise, Book, Trips), takes over the real balance via screenshot or browser login (Claude only reads), asks for profile and credit card and enters flights from a booking confirmation (text or screenshot). Use for /mmsetup, "Add this booking to my Miles & More cockpit", "Trag diese Buchung in mein Miles & More Cockpit ein", "Set up my Miles & More cockpit", "Richte mein Miles & More Cockpit ein", "Set up my tracker", "Update my balance", "Kontostand übernehmen" or on first use of the plugin.
+description: Sets up the personal Miles & More cockpit and keeps it current - creates the cockpit (Overview, Optimise, Book, Trips), takes over the real balance via screenshot or browser login (Claude only reads), asks for profile and credit card and enters flights from a booking confirmation (text or screenshot). Use for /mmsetup, "Add this booking to my Miles & More cockpit", "Trag diese Buchung in mein Miles & More Cockpit ein", "Set up my Miles & More cockpit", "Richte mein Miles & More Cockpit ein", "Set up my tracker", "Update my balance", "Kontostand übernehmen" or on first use of the plugin. Also brings an existing cockpit to the installed plugin version without setup questions: /mmupdate, "Update my cockpit to the new version", "Bring mein Cockpit auf die neue Version".
 ---
 
 # Setup: personal Miles & More cockpit
@@ -13,6 +13,8 @@ description: Sets up the personal Miles & More cockpit and keeps it current - cr
 
 Goal: a finished cockpit with the user's real figures in a few minutes. **Never enter invented, estimated or sample values.** What was not read or stated with certainty stays empty and is named.
 
+**Only an update to a new version?** With `/mmupdate`, or if the user only wants the new cockpit version, follow the section “Update only” and nothing else. No questions about balance, card, airport or flights.
+
 **Only a booking to add?** If the user sends a booking confirmation for the cockpit, skip the setup and go straight to “Add a booking” in section 6. If the user has no cockpit yet, say so and offer the setup.
 
 Pace rules:
@@ -24,7 +26,7 @@ Pace rules:
 ## 1. Create the cockpit (no questions)
 
 **claude.ai with artifact tools:**
-1. `list_artifacts` with query “Miles & More Cockpit”, then with “Miles & More Status-Tracker” (old name). **Only entries marked `mine` count.** Never use, read or overwrite a cockpit someone else shared (`shared`). It belongs to the other person and holds their data. If there is one of their own, take it and bring it to the current version: `get_artifact` for `version`, then `publish_files` with `slug`, `base_version` and `${CLAUDE_SKILL_DIR}/assets/cockpit.html` as `index.html`. The stored data stays. Continue with step 3.
+1. `list_artifacts` with query “Miles & More Cockpit”, then with “Miles & More Status-Tracker” (old name). **Only entries marked `mine` count.** Never use, read or overwrite a cockpit someone else shared (`shared`). It belongs to the other person and holds their data. If there is one of their own, take it and bring it to the current version with steps 2 to 6 of “Update only”. Then continue with section 2.
 2. Otherwise create a new one: `publish_files` with `${CLAUDE_SKILL_DIR}/assets/cockpit.html` as `index.html`, title “Miles & More Cockpit”, icon “chart”. If `publish_files` rejects the file, read the file content and create it with `publish_version` (same title and icon).
 3. Then `read_declaration` and `declare_capabilities` with:
    ```json
@@ -172,6 +174,28 @@ Before writing, show the flights as a short list and get confirmation. Do not cr
 - Name the four areas briefly: Overview, Optimise, Book, Trips. Help via “?” at the top right. The EN/DE switch sits next to it.
 - Offer the monthly check in one sentence: the text to copy is in the cockpit under “Optimise” › “Monthly check”. Do not set up a scheduled task without a yes.
 - One next step that fits the profile, e.g. miles exchange, welcome bonus or “What else can I optimise?”.
+
+## Update only (`/mmupdate`)
+
+Goal: the existing cockpit runs on the version of the installed plugin. The data stays untouched. Ask nothing, write nothing to the database.
+
+**claude.ai with artifact tools:**
+1. **Find the cockpit** as in section 1, step 1: only entries marked `mine`, only the cockpit itself, not documents or widgets with a similar title. None found: say so, offer `/mmsetup` and stop. Several found: this is the only case for a question. Ask which one, with the date of the last change.
+2. **Compare versions.** New: `grep -o 'mm-cockpit-version" content="[^"]*' ${CLAUDE_SKILL_DIR}/assets/cockpit.html`. Installed: `read_artifact` with `limit` 12, the same tag in the page head. No tag there means older than 3.12.0.
+   - Same version: change nothing. Say that the cockpit matches the installed plugin, and that a newer version needs the new plugin first (Customize › Plugins).
+   - Cockpit newer than the plugin: change nothing. Say that the plugin is older and has to be updated first. Never install an older version.
+3. **Note the state:** `db_get` with path `tracker/state`. Remember `exists`, the document `version` and the number of `entries`. If the page declares no database, skip this and step 6.
+4. **Install:** `get_artifact` for `version` and `read`, then `publish_files` with `slug`, `base_version` and `${CLAUDE_SKILL_DIR}/assets/cockpit.html` as `index.html`. Leave out title and icon. If `read` is not `owner`, pass it as `shared_live` and mention in the answer that the cockpit is shared. On a version conflict read `get_artifact` again and retry once. If it still fails, stop and say that the old cockpit is still in place. Never create a second cockpit and never delete the old one.
+5. **Check permissions:** `read_declaration`. Compare with the declaration in section 1, step 3. If something is missing, call `declare_capabilities` with everything already declared plus the missing part. Keep a connector name that was adjusted. If nothing is missing, do not call it.
+6. **Check the data:** `db_get` again. The state must still exist with the same `entries`. A higher document `version` only means that an open cockpit has saved in between. If data is missing, say so at the top of the answer and do not write anything.
+
+**Claude Code or without artifact tools:** Look for the cockpit file in the working folder (title “Miles & More Cockpit”). Compare versions as in step 2. Keep the old file as a copy with `.bak` at the end, then write the new one to the same path and file name. The browser ties the data to that path. If there is no file, ask for the path.
+
+**Answer**, short and in the user's language:
+- First sentence: old and new version, e.g. “Your cockpit now runs on 3.12.0, your data is still there.” Only claim the data is there if step 6 confirmed it.
+- Link to the cockpit. If it is open somewhere, reload it.
+- Up to three points on what is new for the user, from `${CLAUDE_SKILL_DIR}/references/changelog.md`: all versions after the old one, most useful first. Old version unknown: the latest three entries.
+- No chart, no table, no setup offer.
 
 ## Privacy
 

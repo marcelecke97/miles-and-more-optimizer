@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.12.0 (24/12/2026)
+- New command `/mmupdate`: brings your cockpit to the version of the installed plugin. It asks no setup questions, keeps your data and tells you briefly what is new.
+- The cockpit now shows its version under "?" at the bottom.
+- An older plugin never overwrites a newer cockpit.
+- Stored data stays valid.
+
 ## 3.11.0 (24/12/2026)
 - Clearer names and a fourth area: Overview, Optimise, Book and Trips (German: Übersicht, Optimieren, Buchen, Reisen).
 - "Book" is now only about planning: trip goal, award search, miles or cash and the connection comparison. The three tools open on tap.
