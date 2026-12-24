@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.10.0 (24/12/2026)
+- New "Lounge search" under "Book a flight": choose an airport and see the lounges you may enter with your status, with location, opening hours and a link. Airline, cabin and Schengen or non-Schengen can be changed. It starts with your home airport.
+- Lounges you may not enter are listed separately with the reason. Paid lounges are marked.
+- `data/mm-lounges.json` now covers 55 airports instead of 24, checked on 24/12/2026. New: lounges of Star Alliance partners and contract lounges. Opening hours and locations added for the existing airports.
+- Contract lounges are confirmed for Eurowings flights only. With another airline the cockpit asks you to check first.
+- Rules in the data: partner lounges are for Senator, HON Circle and Business. Frequent Travellers may use the LOT lounges in Warsaw with selected airlines.
+- Planned flights use the same rules and link to the search. Eurowings Business now counts for the lounge.
+- It is a checked list, not a live query. For other airports the cockpit links to the Lufthansa lounge finder.
+- Stored data stays valid.
+
 ## 3.9.0 (24/12/2026)
 - New "Monthly check" under "Do now". Claude writes once a month what changed, which deadline is next, what to do next and which offers are good. From October the year-end check is included. The cockpit has the text to copy for the scheduled task.
 - New traffic light for limited-time offers: good, usual level or weaker than usual, compared with earlier offers, with source and end date. Data in the new `data/mm-offers.json`, checked on 24/12/2026.

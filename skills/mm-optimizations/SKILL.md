@@ -16,7 +16,7 @@ Catalogue: `${CLAUDE_SKILL_DIR}/data/mm-levers.json` (57 actions, date in `_meta
 For questions about what a status or card includes, use `${CLAUDE_SKILL_DIR}/data/mm-benefits.json`: `benefits` (filter by `status` or `card`, status cards are `FTL` and `SEN`) and `extra_benefits` (thresholds per calendar year). Texts in German under `de`. Vouchers are in the tracker state under `vouchers`.
 - Name only the benefits that apply to the user, the condition that matters and the source. Check entries with `confidence: LIKELY` in the official terms before a binding statement.
 - With `activate`, say whether it is already set up (`benefits.done`).
-- Lounges per airport: `${CLAUDE_SKILL_DIR}/data/mm-lounges.json` (`_meta.note` explains the fields). Name location, services and link, and say that opening hours can change. Airports not in the list: check the official lounge finder.
+- Lounges per airport: `${CLAUDE_SKILL_DIR}/data/mm-lounges.json` (`_meta.note` explains the fields). Name location, services and link, and say that opening hours can change. Airports not in the list: check the official lounge finder. Check `partner`, `no_ftl`, `ftl_airlines`, `only_airlines` and `not_airlines` before you say a lounge is included. For a quick look the user can open "Lounge search" under "Book a flight" in the cockpit.
 - Vouchers: sort by expiry date and suggest a concrete use, for example on a planned flight. Do not redeem anything yourself.
 
 ## Procedure

@@ -37,7 +37,7 @@ Also:
 - **Cockpit** (`tracker/index.html`): starts empty with instructions and no sample data. Three areas:
   - **My status:** status, Points and QP with target, miles, credit card, the forecast to 31 December and your single most important next step. Your figures show when they were last compared with your account. "My benefits" lists what your status and card include and keeps track of vouchers and their expiry dates.
   - **Do now:** one list of concrete next steps from your own figures, sorted by benefit and deadline, each with "Done", "Later" and "Why?". Your credit card and all 57 levers ("Look up all actions") are folded in below. The purchase check shows the best way to earn miles before you buy. The monthly check shows its last result and rates current offers against earlier ones.
-  - **Book a flight:** one flow of award search, miles or cash, connection comparison for Points and "My flights" with planned and flown flights. Paste a booking confirmation or a screenshot and Claude fills in the flights. Set a trip goal and see how many miles are missing.
+  - **Book a flight:** one flow of award search, miles or cash, connection comparison for Points and "My flights" with planned and flown flights. Paste a booking confirmation or a screenshot and Claude fills in the flights. Set a trip goal and see how many miles are missing. The lounge search shows for 55 airports which lounges your status opens, where they are and when they are open.
   - Top right: "?" for help and basics, "Profile & balance" with screenshot import, backup and review, and the EN | DE toggle.
 - **MCP server:** only `seats-aero` (https://seats.aero/mcp), usable anonymously.
 - **Output rules** (`references/output.md`): amounts in euros, one small chart per answer.

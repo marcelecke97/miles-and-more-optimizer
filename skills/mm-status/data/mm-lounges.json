@@ -1,7 +1,7 @@
 {
  "_meta": {
-  "last_verified": "2026-12-23",
-  "note": "Lounges per airport for planned flights. types: B Business, S Senator, F First Class or HON Circle, P open to anyone for a fee (no access through the status). zone: S Schengen, N non-Schengen, empty = both or not stated. no_ftl: not for Frequent Travellers. not_airlines: no access when flying with these airlines. source: only if the facts do not come from url. Not a complete list, opening hours change.",
+  "last_verified": "2026-12-24",
+  "note": "Lounges per airport for planned flights. types: B Business, S Senator, F First Class or HON Circle, P open to anyone for a fee (no access through the status). zone: S Schengen, N non-Schengen, empty = both or not stated. no_ftl: not for Frequent Travellers. partner: lounge of another Star Alliance member, needs a flight with a Star Alliance airline. ftl_airlines: Frequent Travellers only with these airlines. only_airlines: contract lounge, access confirmed for flights with these airlines only, ask before the flight with others. not_airlines: no access when flying with these airlines. source: only if the facts do not come from url. Not a complete list, opening hours change.",
   "access": "https://www.lufthansa.com/de/de/admission-rules",
   "access_swiss": "https://www.swiss.com/ch/en/fly/airport/lounges/admission-rules",
   "fallback": {
@@ -56,8 +56,11 @@
      "de": {
       "location": "Terminal 1, nahe Gate B20, Ebene E2",
       "services": "Buffet, TV-Raum, Business- und Senator-Bereich",
-      "url": "https://ber.berlin-airport.de/de/cafes-shops-service/sgs-poi/903-lufthansa-lounge-berlin-t1.html"
-     }
+      "url": "https://ber.berlin-airport.de/de/cafes-shops-service/sgs-poi/903-lufthansa-lounge-berlin-t1.html",
+      "hours": "05:15–21:00, Sa. bis 20:30"
+     },
+     "hours": "05:15–21:00, Sat until 20:30",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html"
     }
    ]
   },
@@ -118,11 +121,12 @@
      "zone": "",
      "location": "Terminal A, gate A06",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
       "location": "Terminal A, Gate A06",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "hours": "05:00–20:00"
     }
    ]
   },
@@ -142,11 +146,13 @@
      "location": "Terminal 1, gallery, near gate 173",
      "services": "food and drinks, work and quiet zones",
      "url": "https://www.stuttgart-airport.com/en/travellers-visitors/services-support/services/lounges",
-     "source": "https://newsroom.lufthansagroup.com/wiedereroeffnung-der-lufthansa-lounge-am-flughafen-stuttgart/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
       "location": "Terminal 1, Galerie, nahe Gate 173",
-      "services": "Essen und Getränke, Arbeits- und Ruhezonen"
-     }
+      "services": "Essen und Getränke, Arbeits- und Ruhezonen",
+      "hours": "Mo.–Mi. 05:15–19:15, Do. und So. bis 20:15, Fr. 08:00–20:15, Sa. 08:00–19:15"
+     },
+     "hours": "Mon–Wed 05:15–19:15, Thu and Sun until 20:15, Fri 08:00–20:15, Sat 08:00–19:15"
     }
    ]
   },
@@ -579,6 +585,20 @@
       "location": "G-Gates, Ebene 3",
       "services": "österreichische Küche, Kaffeehaus-Service, WLAN"
      }
+    },
+    {
+     "name": "Austrian Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "N",
+     "location": "D gates, level 1",
+     "hours": "07:30–19:30",
+     "url": "https://www.austrian.com/at/en/lounges-vienna-airport",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "de": {
+      "location": "D-Gates, Ebene 1"
+     }
     }
    ]
   },
@@ -632,12 +652,30 @@
       "S"
      ],
      "zone": "",
-     "location": "Terminal 2",
+     "location": "Terminal 2, A gates, right after security",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
-      "location": "Terminal 2",
+      "location": "Terminal 2, A-Gates, direkt nach der Sicherheitskontrolle",
       "url": "https://www.lufthansa.com/de/de/lounges"
+     },
+     "hours": "05:00–22:00"
+    },
+    {
+     "name": "SilverKris Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 2, near gate B36",
+     "hours": "05:30–22:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 2, nahe Gate B36"
      }
     }
    ]
@@ -655,12 +693,30 @@
       "S"
      ],
      "zone": "",
-     "location": "Terminal 1",
+     "location": "Terminal 1, departures, satellite 6",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
-      "location": "Terminal 1",
+      "location": "Terminal 1, Abflug, Satellit 6",
       "url": "https://www.lufthansa.com/de/de/lounges"
+     },
+     "hours": "05:00–20:30"
+    },
+    {
+     "name": "Star Alliance Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 1, gates 10 to 38",
+     "hours": "06:00–22:30",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://meilenoptimieren.com/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1, Gates 10 bis 38"
      }
     }
    ]
@@ -679,11 +735,13 @@
      "zone": "S",
      "location": "near gate B12",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
       "location": "nahe Gate B12",
-      "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+      "url": "https://www.lufthansa.com/de/de/lounges",
+      "hours": "04:30–20:00, Sa. bis 20:30"
+     },
+     "hours": "04:30–20:00, Sat until 20:30"
     }
    ]
   },
@@ -701,11 +759,13 @@
      "zone": "S",
      "location": "Terminal 1, Schengen area A",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
      "de": {
       "location": "Terminal 1, Schengen-Bereich A",
-      "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+      "url": "https://www.lufthansa.com/de/de/lounges",
+      "hours": "Mo.–Fr. 04:30–21:30, Sa. 04:45–20:30, So. ab 04:45"
+     },
+     "hours": "Mon–Fri 04:30–21:30, Sat 04:45–20:30, Sun from 04:45"
     }
    ]
   },
@@ -721,14 +781,52 @@
       "B",
       "S"
      ],
-     "zone": "",
-     "location": "see airport signs",
+     "zone": "S",
+     "location": "Terminal 1, A gates",
      "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
      "not_airlines": [
       "WK"
      ],
      "de": {
-      "location": "Beschilderung im Flughafen folgen"
+      "location": "Terminal 1, A-Gates"
+     },
+     "hours": "05:30–23:00",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html"
+    },
+    {
+     "name": "ITA Piazza di Spagna Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 1, E gates",
+     "hours": "06:00–23:00",
+     "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "not_airlines": [
+      "WK"
+     ],
+     "de": {
+      "location": "Terminal 1, E-Gates"
+     }
+    },
+    {
+     "name": "Star Alliance Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 3, area E",
+     "hours": "06:30–21:30",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 3, Bereich E"
      }
     }
    ]
@@ -746,14 +844,16 @@
       "S"
      ],
      "zone": "",
-     "location": "see airport signs",
+     "location": "near gate A17",
      "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
      "not_airlines": [
       "WK"
      ],
      "de": {
-      "location": "Beschilderung im Flughafen folgen"
-     }
+      "location": "nahe Gate A17"
+     },
+     "hours": "06:00–22:00",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html"
     }
    ]
   },
@@ -770,14 +870,16 @@
       "S"
      ],
      "zone": "",
-     "location": "see airport signs",
+     "location": "Terminal A, before security",
      "url": "https://www.ita-airways.com/de/en/book-and-prepare/travel-information/at-the-airport/lounges/lounges-admission",
      "not_airlines": [
       "WK"
      ],
      "de": {
-      "location": "Beschilderung im Flughafen folgen"
-     }
+      "location": "Terminal A, vor der Sicherheitskontrolle"
+     },
+     "hours": "05:00–21:00",
+     "source": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html"
     }
    ]
   },
@@ -796,11 +898,12 @@
      "zone": "",
      "location": "Terminal 1, moves to Terminal 6 in 2027",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
      "de": {
       "location": "Terminal 1, zieht 2027 in Terminal 6",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "hours": "12:00–01:00"
     }
    ]
   },
@@ -816,12 +919,29 @@
       "B"
      ],
      "zone": "",
-     "location": "Terminal B",
+     "location": "Terminal B, B3, gates 60 to 68",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
      "de": {
-      "location": "Terminal B",
+      "location": "Terminal B, B3, Gates 60 bis 68",
       "url": "https://www.lufthansa.com/de/de/lounges"
+     },
+     "hours": "14:15–21:30"
+    },
+    {
+     "name": "United Club",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "gates A27, C74 and C123",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Gates A27, C74 und C123"
      }
     }
    ]
@@ -840,11 +960,12 @@
      "zone": "",
      "location": "Terminal E, near gate E11",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
      "de": {
       "location": "Terminal E, nahe Gate E11",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "hours": "13:30–21:30"
     }
    ]
   },
@@ -862,11 +983,12 @@
      "zone": "",
      "location": "Evans Terminal",
      "url": "https://www.lufthansa.com/gb/en/Lounges",
-     "source": "https://reisetopia.de/lufthansa-lounges/1000/",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
      "de": {
       "location": "Evans Terminal",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "hours": "06:00–20:00"
     }
    ]
   },
@@ -889,7 +1011,8 @@
      "de": {
       "location": "Concourse B, gegenüber Gate B42",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "partner": true
     },
     {
      "name": "United Club",
@@ -904,7 +1027,8 @@
      "de": {
       "location": "Concourse C, zwischen Gate C14 und C18",
       "url": "https://www.lufthansa.com/de/de/lounges"
-     }
+     },
+     "partner": true
     }
    ]
   },
@@ -944,6 +1068,990 @@
       "location": "Terminal 1, Ebene 2, Gates D und E",
       "services": "Essen, Getränke, Duschen, WLAN, bis 3 Stunden vor Abflug",
       "hours": "ab 05:00"
+     }
+    }
+   ]
+  },
+  "CGN": {
+   "city": "Cologne/Bonn",
+   "de": {
+    "city": "Köln/Bonn"
+   },
+   "lounges": [
+    {
+     "name": "The Lounge by GLN",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 1, C gates",
+     "hours": "05:00–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1, C-Gates"
+     }
+    },
+    {
+     "name": "The Lounge by GLN",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 2, D gates",
+     "hours": "Mon–Fri 06:00–21:00, Sat until 12:00, Sun closed",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 2, D-Gates",
+      "hours": "Mo.–Fr. 06:00–21:00, Sa. bis 12:00, So. geschlossen"
+     }
+    }
+   ]
+  },
+  "BRE": {
+   "city": "Bremen",
+   "de": {
+    "city": "Bremen"
+   },
+   "lounges": [
+    {
+     "name": "The Lounge by GLN",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "next to gate A1",
+     "hours": "05:00–21:00, Mon and Sat until 20:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "neben Gate A1",
+      "hours": "05:00–21:00, Mo. und Sa. bis 20:00"
+     }
+    }
+   ]
+  },
+  "DRS": {
+   "city": "Dresden",
+   "de": {
+    "city": "Dresden"
+   },
+   "lounges": [
+    {
+     "name": "The Lounge by GLN",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "hours": "05:00–21:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "LEJ": {
+   "city": "Leipzig/Halle",
+   "de": {
+    "city": "Leipzig/Halle"
+   },
+   "lounges": [
+    {
+     "name": "The Lounge by GLN",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal B",
+     "hours": "05:00–21:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal B"
+     }
+    }
+   ]
+  },
+  "GRZ": {
+   "city": "Graz",
+   "de": {
+    "city": "Graz"
+   },
+   "lounges": [
+    {
+     "name": "VIP Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "hours": "05:00–21:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "LNZ": {
+   "city": "Linz",
+   "de": {
+    "city": "Linz"
+   },
+   "lounges": [
+    {
+     "name": "VIP Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "hours": "05:30–19:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "SZG": {
+   "city": "Salzburg",
+   "de": {
+    "city": "Salzburg"
+   },
+   "lounges": [
+    {
+     "name": "Business Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1"
+     }
+    }
+   ]
+  },
+  "AMS": {
+   "city": "Amsterdam",
+   "de": {
+    "city": "Amsterdam"
+   },
+   "lounges": [
+    {
+     "name": "Aspire Lounge 26",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 1",
+     "hours": "07:00–19:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1"
+     }
+    },
+    {
+     "name": "Star Alliance Lounge (Lounge 27)",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 2, D gates, level 3",
+     "hours": "05:30–21:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://meilenoptimieren.com/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 2, D-Gates, Ebene 3"
+     }
+    }
+   ]
+  },
+  "CPH": {
+   "city": "Copenhagen",
+   "de": {
+    "city": "Kopenhagen"
+   },
+   "lounges": [
+    {
+     "name": "Aspire Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 2, between piers A and B",
+     "hours": "06:00–19:30",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 2, zwischen Pier A und B"
+     }
+    }
+   ]
+  },
+  "ARN": {
+   "city": "Stockholm",
+   "de": {
+    "city": "Stockholm"
+   },
+   "lounges": [
+    {
+     "name": "Pearl Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 5, next to gate C37",
+     "hours": "06:30–20:30",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 5, neben Gate C37"
+     }
+    }
+   ]
+  },
+  "PRG": {
+   "city": "Prague",
+   "de": {
+    "city": "Prag"
+   },
+   "lounges": [
+    {
+     "name": "Erste Premier Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 2",
+     "hours": "05:00–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 2"
+     }
+    },
+    {
+     "name": "Mastercard Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 1",
+     "hours": "05:30–23:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1"
+     }
+    }
+   ]
+  },
+  "NCE": {
+   "city": "Nice",
+   "de": {
+    "city": "Nizza"
+   },
+   "lounges": [
+    {
+     "name": "Library VIP Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, zone A",
+     "hours": "05:15–21:30",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1, Bereich A"
+     }
+    }
+   ]
+  },
+  "LYS": {
+   "city": "Lyon",
+   "de": {
+    "city": "Lyon"
+   },
+   "lounges": [
+    {
+     "name": "Salon Confluence",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 1",
+     "hours": "04:30–20:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1"
+     }
+    }
+   ]
+  },
+  "MAN": {
+   "city": "Manchester",
+   "de": {
+    "city": "Manchester"
+   },
+   "lounges": [
+    {
+     "name": "Aspire Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 2",
+     "hours": "04:00–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 2"
+     }
+    }
+   ]
+  },
+  "BHX": {
+   "city": "Birmingham",
+   "de": {
+    "city": "Birmingham"
+   },
+   "lounges": [
+    {
+     "name": "Aspire Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "see airport signs",
+     "hours": "04:30–20:30",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Beschilderung im Flughafen folgen"
+     }
+    }
+   ]
+  },
+  "PMI": {
+   "city": "Palma de Mallorca",
+   "de": {
+    "city": "Palma de Mallorca"
+   },
+   "lounges": [
+    {
+     "name": "Sala VIP Mediterráneo",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "C gates",
+     "hours": "05:30–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "C-Gates"
+     }
+    },
+    {
+     "name": "Sala VIP Formentor",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "near gate D84",
+     "hours": "05:30–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "nahe Gate D84"
+     }
+    },
+    {
+     "name": "Sala VIP Valldemossa",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "B gates, closed October to April",
+     "hours": "05:30–22:00",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "B-Gates, Oktober bis April geschlossen"
+     }
+    }
+   ]
+  },
+  "DXB": {
+   "city": "Dubai",
+   "de": {
+    "city": "Dubai"
+   },
+   "lounges": [
+    {
+     "name": "Ahlan Business Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, D gates",
+     "hours": "24 hours",
+     "url": "https://www.eurowings.com/de/ihre-vorteile/bonusprogramme/miles-and-more/loungefinder.html",
+     "no_ftl": true,
+     "only_airlines": [
+      "EW"
+     ],
+     "de": {
+      "location": "Terminal 1, D-Gates",
+      "hours": "rund um die Uhr"
+     }
+    }
+   ]
+  },
+  "WAW": {
+   "city": "Warsaw",
+   "de": {
+    "city": "Warschau"
+   },
+   "lounges": [
+    {
+     "name": "LOT Business Lounge Polonez",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "level 1 right after security, near gates 25 and 26",
+     "hours": "05:00–23:00",
+     "url": "https://www.lot.com/be/en/legal-documents/rules-of-entry-to-lot-business-lounges",
+     "source": "https://www.loungedeal.com/airport-lounges/warsaw-chopin",
+     "partner": true,
+     "ftl_airlines": [
+      "LO",
+      "LH",
+      "LH-City",
+      "OS",
+      "SN",
+      "LX",
+      "OU"
+     ],
+     "de": {
+      "location": "Ebene 1 direkt nach der Sicherheitskontrolle, nahe Gate 25 und 26"
+     }
+    },
+    {
+     "name": "LOT Business Lounge Mazurek",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "level 0, near gates 19N and 20N",
+     "hours": "06:00–23:00",
+     "url": "https://www.lot.com/be/en/legal-documents/rules-of-entry-to-lot-business-lounges",
+     "source": "https://www.loungedeal.com/airport-lounges/warsaw-chopin",
+     "partner": true,
+     "ftl_airlines": [
+      "LO",
+      "LH",
+      "LH-City",
+      "OS",
+      "SN",
+      "LX",
+      "OU"
+     ],
+     "de": {
+      "location": "Ebene 0, nahe Gate 19N und 20N"
+     }
+    }
+   ]
+  },
+  "LIS": {
+   "city": "Lisbon",
+   "de": {
+    "city": "Lissabon"
+   },
+   "lounges": [
+    {
+     "name": "TAP Premium Lounge Tejo",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "S",
+     "location": "Terminal 1",
+     "hours": "05:00–00:00",
+     "url": "https://www.flytap.com/en-cz/at-the-airport/lounges",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1"
+     }
+    },
+    {
+     "name": "TAP Premium Lounge Atlântico",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "N",
+     "location": "Terminal 1",
+     "hours": "05:00–00:00",
+     "url": "https://www.flytap.com/en-cz/at-the-airport/lounges",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1"
+     }
+    }
+   ]
+  },
+  "IST": {
+   "city": "Istanbul",
+   "de": {
+    "city": "Istanbul"
+   },
+   "lounges": [
+    {
+     "name": "Turkish Airlines Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "international departures, mezzanine",
+     "hours": "24 hours",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "internationaler Abflug, Zwischengeschoss",
+      "hours": "rund um die Uhr"
+     }
+    },
+    {
+     "name": "Turkish Airlines Miles&Smiles Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "international departures, mezzanine",
+     "hours": "24 hours",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "internationaler Abflug, Zwischengeschoss",
+      "hours": "rund um die Uhr"
+     }
+    }
+   ]
+  },
+  "SFO": {
+   "city": "San Francisco",
+   "de": {
+    "city": "San Francisco"
+   },
+   "lounges": [
+    {
+     "name": "United Club International",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "International Terminal, between gates G6 and G9",
+     "hours": "07:00–01:15",
+     "services": "In Business on long-haul flights also the United Polaris Lounge",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Internationales Terminal, zwischen Gate G6 und G9",
+      "services": "In Business auf der Langstrecke auch die United Polaris Lounge"
+     }
+    },
+    {
+     "name": "United Club",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "gates E4 and F11",
+     "hours": "from 05:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Gates E4 und F11",
+      "hours": "ab 05:00"
+     }
+    }
+   ]
+  },
+  "LAX": {
+   "city": "Los Angeles",
+   "de": {
+    "city": "Los Angeles"
+   },
+   "lounges": [
+    {
+     "name": "Star Alliance Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Tom Bradley Terminal, level 6",
+     "hours": "08:00–01:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://meilenoptimieren.com/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Tom Bradley Terminal, Ebene 6"
+     }
+    }
+   ]
+  },
+  "ORD": {
+   "city": "Chicago",
+   "de": {
+    "city": "Chicago"
+   },
+   "lounges": [
+    {
+     "name": "United Club",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminals 1 and 2, gates B6, B18, C10, E7 and F9",
+     "services": "In Business on long-haul flights also the United Polaris Lounge",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://upgradedpoints.com/travel/airports/us-star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1 und 2, Gates B6, B18, C10, E7 und F9",
+      "services": "In Business auf der Langstrecke auch die United Polaris Lounge"
+     }
+    }
+   ]
+  },
+  "SIN": {
+   "city": "Singapore",
+   "de": {
+    "city": "Singapur"
+   },
+   "lounges": [
+    {
+     "name": "SilverKris Business Lounge",
+     "types": [
+      "B"
+     ],
+     "zone": "",
+     "location": "Terminals 2 and 3",
+     "hours": "24 hours",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 2 und 3",
+      "hours": "rund um die Uhr"
+     }
+    },
+    {
+     "name": "KrisFlyer Gold Lounge",
+     "types": [
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminals 2 and 3",
+     "hours": "24 hours",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 2 und 3",
+      "hours": "rund um die Uhr"
+     }
+    }
+   ]
+  },
+  "BKK": {
+   "city": "Bangkok",
+   "de": {
+    "city": "Bangkok"
+   },
+   "lounges": [
+    {
+     "name": "SilverKris Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "near gate D7",
+     "hours": "06:30–23:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "nahe Gate D7"
+     }
+    }
+   ]
+  },
+  "HKG": {
+   "city": "Hong Kong",
+   "de": {
+    "city": "Hongkong"
+   },
+   "lounges": [
+    {
+     "name": "SilverKris Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, near gate 5",
+     "hours": "06:30–23:30",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1, nahe Gate 5"
+     }
+    }
+   ]
+  },
+  "HND": {
+   "city": "Tokyo Haneda",
+   "de": {
+    "city": "Tokio Haneda"
+   },
+   "lounges": [
+    {
+     "name": "ANA Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 3, near gate 110",
+     "hours": "05:00 until the last departure",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 3, nahe Gate 110",
+      "hours": "05:00 bis zum letzten Abflug"
+     }
+    }
+   ]
+  },
+  "NRT": {
+   "city": "Tokyo Narita",
+   "de": {
+    "city": "Tokio Narita"
+   },
+   "lounges": [
+    {
+     "name": "ANA Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, satellites 2 and 5",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1, Satellit 2 und 5"
+     }
+    }
+   ]
+  },
+  "ICN": {
+   "city": "Seoul",
+   "de": {
+    "city": "Seoul"
+   },
+   "lounges": [
+    {
+     "name": "Star Alliance Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 1, level 4, near gate 42",
+     "hours": "06:00–23:30",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://meilenoptimieren.com/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 1, Ebene 4, nahe Gate 42"
+     }
+    }
+   ]
+  },
+  "CAN": {
+   "city": "Guangzhou",
+   "de": {
+    "city": "Guangzhou"
+   },
+   "lounges": [
+    {
+     "name": "Star Alliance Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "Terminal 3, L35",
+     "hours": "24 hours",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://meilenoptimieren.com/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "Terminal 3, L35",
+      "hours": "rund um die Uhr"
+     }
+    }
+   ]
+  },
+  "SYD": {
+   "city": "Sydney",
+   "de": {
+    "city": "Sydney"
+   },
+   "lounges": [
+    {
+     "name": "SilverKris Lounge",
+     "types": [
+      "B",
+      "S"
+     ],
+     "zone": "",
+     "location": "near gate 50",
+     "hours": "05:30–19:00",
+     "url": "https://www.staralliance.com/en/lounge-finder",
+     "source": "https://princeoftravel.com/lounges/star-alliance-lounges/",
+     "partner": true,
+     "no_ftl": true,
+     "de": {
+      "location": "nahe Gate 50"
      }
     }
    ]
