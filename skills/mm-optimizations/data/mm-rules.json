@@ -194,7 +194,7 @@
     "credit_card": {
       "miles_and_more_gold_private": "1 mile per €2 spend",
       "miles_and_more_business": "1 mile per €1 spend (per meilenoptimieren)",
-      "welcome_bonus_example": "20,000 miles + 4 Business lounge vouchers + 40 Points, apply by 30/11/2026 (afterwards 4,000 miles + 40 Points per sources, CHECK)",
+      "welcome_bonus_example": "4,000 miles + 40 Points, apply by 31/12/2026 (until 30/11/2026: 20,000 miles + 4 Business lounge vouchers + 40 Points)",
       "miles_protection": "Miles do not expire as long as the card exists. With status they are valid without limit anyway.",
       "confidence": "VERIFIED",
       "sources": [
@@ -239,7 +239,7 @@
         "cap_per_year": "once",
         "cost": "card application",
         "confidence": "VERIFIED",
-        "example": "Gold card until 30/11/2026: 20,000 miles + 40 Points (personal), 50,000 miles + 40 Points (business). New customers only."
+        "example": "Gold card personal and business until 31/12/2026: 4,000 miles + 40 Points. Until 30/11/2026 it was 20,000 (personal) and 50,000 (business). New customers only."
       },
       {
         "id": "uptrip",
@@ -470,14 +470,14 @@
         "earn": "1 mile per €2",
         "miles_protection": true,
         "exchange": true,
-        "welcome": "20,000 miles + 4 Business lounge vouchers + 40 Points, apply by 30/11/2026 (afterwards 4,000 miles + 40 Points per sources, CHECK)"
+        "welcome": "4,000 miles + 40 Points, apply by 31/12/2026 (until 30/11/2026: 20,000 miles + 4 Business lounge vouchers + 40 Points)"
       },
       "gold_business": {
         "fee_year_eur": 138,
         "fee_month_eur": 11.5,
         "earn": "1 mile per €1",
         "exchange": true,
-        "welcome": "50,000 miles + 40 Points, apply by 30/11/2026"
+        "welcome": "4,000 miles + 40 Points, apply by 31/12/2026 (until 30/11/2026: 50,000 miles + 40 Points)"
       },
       "status": {
         "note": "Frequent Traveller, Senator, HON Circle cards. FTL card about €65 a year per research (CHECK).",

@@ -1,0 +1,103 @@
+{
+ "_meta": {
+  "description": "Limited-time Miles & More offers compared with earlier ones (traffic light). Texts are English, German under \"de\".",
+  "last_verified": "2026-12-24",
+  "light": "ratio = value / best (better: high) or best / value (better: low). good: ratio >= 0.95. usual: at least as good as `usual`. weak: worse than `usual`. No light without value, usual and best.",
+  "usual": "median of the last 12 months, for rare promotions the typical promotion level",
+  "best": "best offer of the last 24 months",
+  "refresh": "The monthly check in mm-status checks the sources again and saves newer values in the cockpit (tracker/check)."
+ },
+ "offers": [
+  {
+   "id": "card_gold", "lever": "card_welcome", "newCard": true,
+   "title": "Gold card welcome bonus",
+   "now": "4,000 miles + 40 Points", "value": 4000, "usual": 15000, "best": 20000, "better": "high",
+   "compare": "October and November 2026: 20,000 miles + 40 Points + 4 lounge vouchers. Raised bonuses come 2 to 3 times a year, mostly 15,000 or 20,000 miles.",
+   "advice": "Wait for the next raised bonus if you are not in a hurry.",
+   "until": "2026-12-31",
+   "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/",
+   "source_history": "https://reisetopia.de/kolumne/miles-more-kreditkarte-gold-bonus-comeback/",
+   "de": {
+    "title": "Willkommensbonus der Gold-Karte",
+    "now": "4.000 Meilen + 40 Points",
+    "compare": "Oktober und November 2026: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Einen erhöhten Bonus gibt es 2 bis 3 Mal im Jahr, meist 15.000 oder 20.000 Meilen.",
+    "advice": "Warte auf den nächsten erhöhten Bonus, wenn es nicht eilt."
+   }
+  },
+  {
+   "id": "bundle_go", "lever": "bundle_miles",
+   "title": "Buy miles with Bundle&Go",
+   "now": "up to 60% bonus, from 1.10 cents per mile", "value": 1.10, "usual": 1.17, "best": 1.09, "better": "low",
+   "compare": "Usually 50% bonus and about 1.17 cents. Best price so far: 1.09 cents. The 60% may depend on your account.",
+   "advice": "Good price, but only buy if you are short of miles for a specific award.",
+   "until": "2026-12-31",
+   "source": "https://meilenoptimieren.com/miles-and-more-meilen-kaufen/",
+   "de": {
+    "title": "Meilen kaufen mit Bundle&Go",
+    "now": "bis 60 % Bonus, ab 1,10 Cent je Meile",
+    "compare": "Üblich sind 50 % Bonus und rund 1,17 Cent. Bester Preis bisher: 1,09 Cent. Die 60 % können von deinem Konto abhängen.",
+    "advice": "Guter Preis. Kaufe trotzdem nur, wenn dir Meilen für eine bestimmte Prämie fehlen."
+   }
+  },
+  {
+   "id": "cadooz", "lever": "cadooz",
+   "title": "cadooz vouchers",
+   "now": "6 miles per €", "value": 6, "usual": 6, "best": 10, "better": "high",
+   "compare": "10 miles per € every other month until May 2026. Since June 6 has been the maximum.",
+   "advice": "Fine for shops you use anyway. No reason to stock up.",
+   "until": "2026-12-31",
+   "source": "https://meilenoptimieren.com/mit-cadooz-gutscheinen-meilen-sammeln/",
+   "de": {
+    "title": "cadooz-Gutscheine",
+    "now": "6 Meilen je €",
+    "compare": "Bis Mai 2026 gab es jeden zweiten Monat 10 Meilen je €. Seit Juni sind 6 das Maximum.",
+    "advice": "In Ordnung für Händler, die du ohnehin nutzt. Kein Grund für einen Vorrat."
+   }
+  },
+  {
+   "id": "bargains", "lever": "bargains",
+   "title": "Miles bargains",
+   "now": "Business Europe to North America 61,000 instead of 125,000 miles, Economy in Europe 12,000 instead of 28,000 (return)",
+   "compare": "New list every month. Fixed routes and travel periods, mostly January to April 2027.",
+   "advice": "Check whether your route is on the list.",
+   "until": "2026-12-31",
+   "source": "https://meilenoptimieren.com/miles-and-more-meilenschnaeppchen-angebote/",
+   "de": {
+    "title": "Meilenschnäppchen",
+    "now": "Business Europa–Nordamerika 61.000 statt 125.000 Meilen, Economy in Europa 12.000 statt 28.000 (hin und zurück)",
+    "compare": "Jeden Monat eine neue Liste. Feste Strecken und Reisezeiträume, meist Januar bis April 2027.",
+    "advice": "Schau, ob deine Strecke dabei ist."
+   }
+  },
+  {
+   "id": "payback_transfer", "lever": "payback",
+   "title": "Payback transfer bonus",
+   "now": "10% bonus from 4,000 points", "value": 10, "usual": 20, "best": 25, "better": "high",
+   "compare": "January 2025: 20%, May 2025: 25%, January 2026: 25%, July 2026: 10%.",
+   "advice": "January had a bonus in 2025 and 2026. Wait with the transfer if you do not need the miles now.",
+   "until": "2026-07-31",
+   "source": "https://reisetopia.de/deals/transfer-miles-more-payback/",
+   "de": {
+    "title": "Payback-Transferbonus",
+    "now": "10 % Bonus ab 4.000 Punkten",
+    "compare": "Januar 2025: 20 %, Mai 2025: 25 %, Januar 2026: 25 %, Juli 2026: 10 %.",
+    "advice": "Im Januar gab es 2025 und 2026 einen Bonus. Warte mit dem Umwandeln, wenn du die Meilen nicht sofort brauchst."
+   }
+  },
+  {
+   "id": "status_buy", "lever": "status_buy",
+   "title": "Buy Frequent Traveller with a Gold card",
+   "now": "€650 or 80,000 miles",
+   "compare": "Only one round known so far, 29 July to 30 September 2026.",
+   "advice": "The status was valid until 28 February 2027 whenever you bought it. Earlier is better value.",
+   "until": "2026-09-30",
+   "source": "https://meilenoptimieren.com/miles-and-more-kreditkarteninhaber-koennen-den-frequent-traveller-status-kaufen/",
+   "de": {
+    "title": "Frequent Traveller mit Gold-Karte kaufen",
+    "now": "650 € oder 80.000 Meilen",
+    "compare": "Bisher ist nur eine Runde bekannt, 29. Juli bis 30. September 2026.",
+    "advice": "Der Status galt unabhängig vom Kaufdatum bis 28. Februar 2027. Früh kaufen lohnt sich mehr."
+   }
+  }
+ ]
+}

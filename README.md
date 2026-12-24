@@ -15,6 +15,7 @@ Unofficial. Not an offer from Lufthansa or Miles & More. All rules with date and
 | "Find business award seats from FRA to Tokyo in the next 4 weeks." | Live search for free award seats via Seats.aero |
 | "70,000 miles + €450 or €2,900 in cash?" | Value per mile in cents, including the miles you forgo when paying cash |
 | "I have to go to Milan, the company pays. What should I book?" | Comparison of connections by Points, QP and miles, with cost per status point |
+| "Do my monthly check" | What changed, the next deadline, your next step and which current offers are good. Can run by itself on the 1st of every month |
 | "Year-end check" | Dated to-do list up to 31 December so nothing expires |
 | "What else can I optimise?" | All 57 levers rated and filtered by your profile, completed ones ticked off |
 
@@ -27,7 +28,7 @@ English is the default. The cockpit has an **EN | DE** toggle in the header. The
 | Skill | Purpose |
 |---|---|
 | `mm-setup` (command `/mmsetup`) | First step: create the cockpit, balance, profile, credit card, optional flights |
-| `mm-status` | Status forecast, gap to Frequent Traveller or Senator, cheapest Points and QP, year-end check from October |
+| `mm-status` | Status forecast, gap to Frequent Traveller or Senator, cheapest Points and QP, monthly check, year-end check from October |
 | `mm-flight` | Everything about one flight: check the booking, miles per flight, miles or cash, award rules |
 | `mm-award-search` | Award seats via the Seats.aero MCP server (free up to 60 days ahead) |
 | `mm-optimizations` | Catalogue of all levers (status, earning miles, redeeming, credit card) with rating, filter and tick-off |
@@ -35,7 +36,7 @@ English is the default. The cockpit has an **EN | DE** toggle in the header. The
 Also:
 - **Cockpit** (`tracker/index.html`): starts empty with instructions and no sample data. Three areas:
   - **My status:** status, Points and QP with target, miles, credit card, the forecast to 31 December and your single most important next step. Your figures show when they were last compared with your account. "My benefits" lists what your status and card include and keeps track of vouchers and their expiry dates.
-  - **Do now:** one list of concrete next steps from your own figures, sorted by benefit and deadline, each with "Done", "Later" and "Why?". Your credit card and all 57 levers ("Look up all actions") are folded in below. The purchase check shows the best way to earn miles before you buy.
+  - **Do now:** one list of concrete next steps from your own figures, sorted by benefit and deadline, each with "Done", "Later" and "Why?". Your credit card and all 57 levers ("Look up all actions") are folded in below. The purchase check shows the best way to earn miles before you buy. The monthly check shows its last result and rates current offers against earlier ones.
   - **Book a flight:** one flow of award search, miles or cash, connection comparison for Points and "My flights" with planned and flown flights. Paste a booking confirmation or a screenshot and Claude fills in the flights. Set a trip goal and see how many miles are missing.
   - Top right: "?" for help and basics, "Profile & balance" with screenshot import, backup and review, and the EN | DE toggle.
 - **MCP server:** only `seats-aero` (https://seats.aero/mcp), usable anonymously.

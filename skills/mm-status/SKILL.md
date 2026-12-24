@@ -1,6 +1,6 @@
 ---
 name: mm-status
-description: Plan and secure Miles & More status - calculate Points and Qualifying Points, forecast to 31/12, gap to Frequent Traveller or Senator, cheapest ways to earn Points and QP and, from October, the year-end check with a dated to-do list. Use for "Will I make my status?", "How many Points am I missing?", "How do I earn QP efficiently?", "What do I need to do before year end?" ("Reicht das für meinen Status?", "Was muss ich vor Jahresende tun?") or for a scheduled year-end run.
+description: Plan and secure Miles & More status - calculate Points and Qualifying Points, forecast to 31/12, gap to Frequent Traveller or Senator, cheapest ways to earn Points and QP, the monthly check (what changed, next deadline, current offers compared with earlier ones) and, from October, the year-end check with a dated to-do list. Use for "Will I make my status?", "How many Points am I missing?", "How do I earn QP efficiently?", "What do I need to do before year end?" ("Reicht das für meinen Status?", "Was muss ich vor Jahresende tun?") "Do my monthly check", "Is this promotion any good?" ("Mach meinen Monats-Check", "Lohnt sich die Aktion?") or for a scheduled monthly or year-end run.
 ---
 
 # Miles & More status
@@ -11,8 +11,9 @@ description: Plan and secure Miles & More status - calculate Points and Qualifyi
 
 Rules: `${CLAUDE_SKILL_DIR}/data/mm-rules.json` → `status_levels`, `points_per_segment`, `airlines`, `non_flight_status_sources`.
 
-Two modes:
+Three modes:
 - **Status plan** (all year): forecast, gap, cheapest actions. Section “Status plan”.
+- **Monthly check** (scheduled or on request): what changed, next deadline, next step, offers. Section “Monthly check”.
 - **Year-end check** (from October or on request): additionally the section “Year-end check” with deadlines and a dated to-do list.
 
 Status reached in year X is valid until the end of February X+2. The following calendar year counts for the extension.
@@ -97,7 +98,7 @@ Points without QP fill the difference between 325 QP and 650 Points:
 - **Star Alliance partner flights** (United, Turkish, Singapore …): full Points by table, with a retroactive CO₂ package up to +80%.
 - **Marriott Bonvoy:** 40 Points per stay, max. 120 per year, account must be linked to Marriott Bonvoy. Minimum stay is contradictory: 1 night per an article, 2 consecutive nights per the Miles & More page (CHECK). Credited after several weeks, so not a last-minute gap filler.
 - **Bundle&Go mile package:** L = 100, XL = 150 Points, max. 300 per year, one bundle per transaction. Only sensible if the purchased miles have a specific goal.
-- **Credit card welcome bonus:** Gold until 30/11/2026 with 20,000 miles + 40 Points (personal) or 50,000 miles + 40 Points (business). New customers only.
+- **Credit card welcome bonus:** 40 Points plus miles, new customers only. Until 31/12/2026 Gold brings 4,000 miles (personal and business), in October and November 2026 it was 20,000 (personal) and 50,000 (business). Compare with `data/mm-offers.json` before recommending it.
 
 ### Assumptions that are always named
 
@@ -171,4 +172,74 @@ Do not execute purchases or exchanges yourself. Only deliver the list.
 
 ### Scheduling
 
-This check suits a scheduled task on 1 October and 1 December each year.
+The monthly check includes this check from October to December. A separate scheduled task is not needed.
+
+## Monthly check
+
+Goal: a message the user reads in 30 seconds. Works unattended: ask nothing, name assumptions, finish with a result even if a source is missing.
+
+### 1. Read
+
+1. `list_artifacts` with query “Miles & More Cockpit”, only entries marked `mine`. More than one: take the one with the newest `updatedAt` in its state.
+2. `db_get` with path `tracker/state` (the figures, see `references/profile.md`) and path `tracker/check` (the previous monthly check, may not exist). Note the `version` of `tracker/check`.
+3. If no cockpit can be read: say so in one sentence with the exact error, check the offers anyway and end.
+
+If the task is scheduled weekly because no monthly schedule was available: when the date is after the 7th of the month, end with one sentence and write nothing.
+
+### 2. What has changed
+
+Compare the state with `snapshot` in `tracker/check`: Points, QP, miles, status, new or flown flights. Points and QP lower than before with a new `year` means the year change, not a loss. Without a previous check use entries credited in the last 31 days (`credited.at`). Nothing changed: say exactly that.
+
+If `asOf` is older than 30 days, or a flight has been flown since, the figures are out of date. Then the first recommendation is to compare the balance with the account.
+
+### 3. Next deadline and next step
+
+- **Deadline:** the nearest of: voucher `expires` with `left` above 0, `statusValidUntil`, missing credit of a flown flight (6 months after the flight), start of `wish`, 31 December for everything that counts in the calendar year. Leave out what is more than 6 months away.
+- **Next step:** exactly one. Leave out anything in `steps.done`, `levers.done` and `benefits.done`, and anything in `steps.later` with a date in the future.
+- **October to December:** run the section “Year-end check” and add its to-do list. Target already reached: one sentence is enough.
+- **January, `year` in the state older than the current year:** the next step is the year change in the cockpit.
+- Nothing to do: say “Nothing to do this month”. Do not invent a task.
+
+### 4. Offers with traffic light
+
+Base: `data/mm-offers.json`, or `offers` from `tracker/check` if `offersChecked` is newer.
+
+1. Open the `source` of each offer and read the current terms and the end date. Also check the overview https://meilenoptimieren.com/miles-and-more-aktionen/ for new offers that fit the user.
+2. Update `now`, `value`, `until` and, where a new record or a new usual level shows, `usual`, `best` and `compare`. Best = last 24 months, usual = median of the last 12 months. If `now` changes, write a new `advice` too.
+3. Light by the rule in `_meta.light`: good, usual, weak. Without earlier values there is no light. Never estimate a missing earlier value.
+4. A source cannot be read: keep the old entry with its old end date and say that it was not checked. Never extend an end date without a source.
+5. In the message name only offers that fit the user (card, status, trip goal) and that are good, plus a warning if a weak offer is tempting. Buying miles is only worth it for a specific award.
+
+### 5. Message
+
+At most 120 words, in the user's language, no chart. From October to December the to-do list comes on top.
+
+```
+Monthly check [month]
+Changed: ...
+Next deadline: [date] ...
+Next step: ...
+Offers: [good or weak offers with reason and end date, or “nothing worth it”]
+```
+
+### 6. Save the result
+
+Only if the user asked for it (the text from the cockpit does) or agrees now. Write only `tracker/check` with `db_write`, `op` `set`, with `ifVersion` if the document exists. Never write to `tracker/state` in this check. If writing is refused, deliver the message and say that the cockpit does not show the result.
+
+```json
+{
+  "date": "YYYY-MM-DD",
+  "summary": [{ "en": "...", "de": "..." }],
+  "snapshot": { "year": 2026, "status": "FTL", "p": 0, "q": 0, "h": 0, "miles": 0, "cardMiles": 0, "asOf": "YYYY-MM-DD", "entries": ["<id>:<state>"] },
+  "offersChecked": "YYYY-MM-DD",
+  "offers": []
+}
+```
+
+- `summary`: 2 to 4 short sentences, always in both languages: changed, deadline, next step, offer.
+- `snapshot`: `p`, `q`, `h` from `baseline`.
+- `offers`: all offers in the format of `data/mm-offers.json`, texts in English plus German under `de`. Set `offersChecked` to today only if at least half of the sources could be read.
+
+### Set up the schedule
+
+The cockpit has the text to copy under “Do now” › “Monthly check”. Suggest the 1st of each month in the morning. If the scheduler has no monthly option, choose weekly on Monday, the check then works only in the first week. The user confirms the schedule themselves.

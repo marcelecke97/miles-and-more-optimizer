@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.9.0 (24/12/2026)
+- New "Monthly check" under "Do now". Claude writes once a month what changed, which deadline is next, what to do next and which offers are good. From October the year-end check is included. The cockpit has the text to copy for the scheduled task.
+- New traffic light for limited-time offers: good, usual level or weaker than usual, compared with earlier offers, with source and end date. Data in the new `data/mm-offers.json`, checked on 24/12/2026.
+- The monthly check updates the offers in the cockpit. An offer that has ended is shown as ended, never as current.
+- The result is stored in a separate document `tracker/check`. Your figures in `tracker/state` are not touched.
+- Corrected: Gold card welcome bonus (4,000 miles + 40 Points until 31/12/2026, not 20,000), prices for Bundle&Go and Multiply&Go. The welcome bonus only becomes a step when it is a good one.
+- Offers can be personalised in your Miles & More account. The terms there decide.
+- Stored data stays valid.
+
 ## 3.8.0 (23/12/2026)
 - New "Trip goal" under "Book a flight": destination, cabin, one way or return, people and period. The cockpit shows the miles needed, what is missing and the fastest way there. Planned flights and exchanges are counted in. The progress also appears on "My status".
 - Guide prices come from the fixed Miles & More award chart (as of 3 March 2026, from Europe) in the new `data/mm-awards.json`. Lufthansa, SWISS and Austrian have dynamic prices, so you can enter your own price or take one over from the award search.

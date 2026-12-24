@@ -13,6 +13,7 @@ The plugin does not know the user by itself. Every skill that needs status, home
    - `asOf`: day of the last comparison with the account (`points`, `miles`). If it is missing or older than 30 days, name the date and recommend a new comparison
    - `levers.done` (completed optimisations), `flightStats` (flown segments by airline group)
    - `history`: one review per completed year (`year`, `p`, `q`, `h`, `reached`, `statusAfter`, `validUntil`). If `year` in the state is older than the current year, the year change is still pending: treat the values as last year's and point to the year change in the cockpit.
+   - The result of the last monthly check is a separate document, path `tracker/check`: `date`, `summary`, `snapshot`, `offers`, `offersChecked`. Only the monthly check in `mm-status` writes it.
 2. **From a pasted tracker export** (JSON with `state` and `summary`).
 3. **From the conversation:** what the user said in this chat.
 4. **Ask**, but only what the answer really needs. At most two questions.
