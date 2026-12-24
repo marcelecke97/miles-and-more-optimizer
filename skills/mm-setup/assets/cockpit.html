@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miles &amp; More Cockpit</title>
-<meta name="claude:search" content="Personal cockpit for the Miles &amp; More frequent flyer programme. Shows status, Points, Qualifying Points and miles, suggests next steps and helps with flight booking. Three areas: My status, Do now, Book a flight.">
+<meta name="claude:search" content="Personal cockpit for the Miles &amp; More frequent flyer programme. Shows status, Points, Qualifying Points and miles, suggests next steps and helps with flight booking. Four areas: Overview, Optimise, Book, Trips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: dark cockpit. Sidebar with three views (Mein Stand, Jetzt tun, Flug buchen) plus help, bottom tab bar on phone. */
+/* Layout: dark cockpit. Sidebar with four views (Overview, Optimise, Book, Trips) plus help, bottom tab bar on phone. */
 :root {
   --bg: #f4f4f4; --side: #ffffff; --surface: #ffffff; --surface-2: #f6f7fa; --ink: #071d49; --muted: #5b6785; --line: #e1e5ee;
   --brand: #071d49; --brand-ink: #fff; --navy: #071d49; --accent: #071d49; --accent-2: #4f86d8; --accent-soft: #e3ecfb;
@@ -306,10 +306,8 @@ button.link { color: var(--navy); text-decoration: underline; text-underline-off
 details#addPanel > summary::after { content: none; }
 details.panel > summary h2 { font: 700 16px var(--display); color: var(--navy); }
 .onboard { border: 0; box-shadow: inset 4px 0 0 var(--navy), var(--shadow); }
-.main[data-active="guide"] #onboarding, .main[data-active="fly"] #onboarding { display: none; }
+.main[data-active="guide"] #onboarding, .main[data-active="fly"] #onboarding, .main[data-active="trav"] #onboarding { display: none; }
 .is-empty #view-dash, .is-empty #view-do, .is-empty #flBook { display: none !important; }
-.flow-h { display: flex; align-items: center; gap: 10px; margin: 6px 0 -6px; font: 700 13px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.flow-h i { font-style: normal; width: 24px; height: 24px; border-radius: 6px; background: var(--navy); color: #fff; font: 800 12px/24px var(--display); text-align: center; letter-spacing: 0; }
 details.more > summary { cursor: pointer; font: 700 15px var(--display); color: var(--navy); }
 details.more[open] > summary { margin-bottom: 14px; }
 .helpbtn { padding: 8px 14px; }
@@ -472,15 +470,32 @@ button.mini:hover { border-color: var(--navy); }
 .sh p { flex-basis: 100%; margin: 2px 0; font-size: 14px; }
 .sh-card { margin: 12px 0; font-size: 14px; }
 .sh a, .wish a { display: inline-block; padding: 3px 0; }
-.fl .fl-b { margin-top: 4px; font-size: 12.5px; color: var(--good); }
+.fl .fl-b { grid-column: 1 / -1; font-size: 13px; border-top: 1px solid var(--line); padding-top: 6px; }
+.fl-b ul { margin: 2px 0 4px; padding-left: 18px; }
+.fl .fl-b + .fl-l { margin-top: -4px; }
 .fl .fl-l { grid-column: 1 / -1; font-size: 13px; border-top: 1px solid var(--line); padding-top: 6px; }
+.acc > summary { cursor: pointer; list-style: none; position: relative; padding-right: 32px; display: grid; gap: 3px; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary::after { content: "+"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font: 600 22px/1 var(--display); color: var(--muted); }
+.acc[open] > summary::after { content: "−"; }
+.acc[open] > summary { margin-bottom: 14px; }
+.acc h2 { font: 700 16px var(--display); color: var(--navy); }
+details.more.sub { margin-top: 10px; }
+details.more.sub > summary { font: 600 13.5px var(--body); padding: 5px 0; }
+details.more.sub[open] > summary { margin-bottom: 8px; }
+.lg-i > summary { cursor: pointer; list-style: none; position: relative; padding: 9px 26px 9px 0; }
+.lg-i > summary::-webkit-details-marker { display: none; }
+.lg-i > summary::after { content: ""; position: absolute; right: 6px; top: 17px; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); }
+.lg-i[open] > summary::after { transform: rotate(225deg); top: 21px; }
+.lg-i > summary b { display: block; color: var(--navy); font-size: 14px; }
+.lg-i > summary small { display: block; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+.lg-i > div { padding: 0 0 10px; font-size: 13px; }
 .lg-r h3 { margin: 12px 0 2px; font-size: 16px; }
 .lg-r ul { list-style: none; margin: 4px 0; padding: 0; }
-.lg-r li { padding: 9px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
+.lg-r li { padding: 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
 .lg-r li p { margin: 2px 0 0; }
-.lg-r li em { font-size: 12px; font-style: normal; font-weight: 600; color: var(--navy); }
 .lg-r a { display: inline-block; padding: 3px 0; }
-.fl-l summary { cursor: pointer; font-weight: 600; color: var(--navy); padding: 4px 0; }
+.fl-l > summary, .fl-b > summary { cursor: pointer; font-weight: 600; color: var(--navy); padding: 4px 0; }
 .fl-l ul { list-style: none; margin: 2px 0 0; padding: 0; }
 .fl-l li { padding: 7px 0; border-bottom: 1px dashed var(--line); overflow-wrap: anywhere; }
 .fl-l li p { margin: 3px 0 0; }
@@ -547,7 +562,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   .undo { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .side { position: fixed; z-index: 30; top: auto; bottom: 0; left: 0; right: 0; height: auto; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); flex-direction: row; border-right: 0; border-top: 1px solid var(--line); background: rgba(255,255,255,.97); box-shadow: 0 -4px 18px rgba(7,29,73,.08); }
   .logo, .side-foot { display: none; }
-  .nav { grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .nav { grid-template-columns: repeat(4, 1fr); width: 100%; }
   .nav-b span { white-space: normal; line-height: 1.15; font-size: 10.5px; }
   .nav-b { position: relative; flex-direction: column; gap: 3px; padding: 7px 4px; font-size: 11.5px; text-align: center; justify-content: center; }
   .nav-n { position: absolute; margin: 0; top: 3px; left: calc(50% + 6px); padding: 1px 6px; font-size: 10px; }
@@ -570,9 +585,10 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   <aside class="side" aria-label="Navigation">
     <div class="logo"><span class="logo-m">M</span><div><b>M&amp;M Cockpit</b><small id="sideName">Miles &amp; More</small></div></div>
     <nav class="nav" role="tablist" aria-label="Sections">
-      <button type="button" class="nav-b" role="tab" data-nav="dash" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>My status</span></button>
-      <button type="button" class="nav-b" role="tab" data-nav="do" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Do now</span><em class="nav-n" id="navCount" hidden></em></button>
-      <button type="button" class="nav-b" role="tab" data-nav="fly" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-7-5.5 13-3.5-5.5z"/><path d="M12.5 14l9-7.5"/></svg><span>Book a flight</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="dash" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Overview</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="do" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><span>Optimise</span><em class="nav-n" id="navCount" hidden></em></button>
+      <button type="button" class="nav-b" role="tab" data-nav="fly" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.2 16.2L21 21"/></svg><span>Book</span></button>
+      <button type="button" class="nav-b" role="tab" data-nav="trav" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 13.5l19-7-5.5 13-3.5-5.5z"/><path d="M12.5 14l9-7.5"/></svg><span>Trips</span></button>
     </nav>
     <div class="side-foot">
       <b>Data as of</b>
@@ -749,9 +765,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
           </form>
           <div class="tool-out" id="wishOut"></div>
         </section>
-        <div class="flow-h"><i>1</i>Find an award</div>
-        <section class="card tool" id="t-award">
-          <div class="card-h"><h2>Search award flights</h2><span class="card-sub">Seats.aero, up to 60 days ahead</span></div>
+        <details class="card tool acc" id="t-award">
+          <summary><h2>Search award flights</h2><span class="card-sub">Find free seats for miles, up to 60 days ahead</span></summary>
           <div class="fields">
             <label for="taFrom">From<input id="taFrom" value="FRA" maxlength="40" autocapitalize="characters"></label>
             <label for="taTo">To<input id="taTo" placeholder="JFK, NRT" maxlength="40" autocapitalize="characters"></label>
@@ -762,10 +777,9 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
           </div>
           <div class="row-actions" style="margin-top:10px"><button type="button" id="taGo">Search</button><span class="note">Separate several airports with commas. Miles &amp; More awards only.</span></div>
           <div class="tool-out" id="taOut"></div>
-        </section>
-        <div class="flow-h"><i>2</i>Is the award worth it?</div>
-        <section class="card tool" id="t-cash">
-          <div class="card-h"><h2>Miles or cash?</h2><span class="card-sub">Cents per mile</span></div>
+        </details>
+        <details class="card tool acc" id="t-cash">
+          <summary><h2>Miles or cash?</h2><span class="card-sub">Check whether an award is worth it</span></summary>
           <div class="fields">
             <label for="tcCash">Cash price (€)<input type="number" id="tcCash" min="0" inputmode="decimal" placeholder="2900"></label>
             <label for="tcMiles">Miles price<input type="number" id="tcMiles" min="0" inputmode="numeric" placeholder="70000"></label>
@@ -773,19 +787,18 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
             <label for="tcFare"><span>Fare excl. taxes (€) <button type="button" class="tip" data-tip="For the miles you miss out on when paying cash. Leave empty and I use 70% of the cash price.">i</button></span><input type="number" id="tcFare" min="0" inputmode="decimal" placeholder="optional"></label>
           </div>
           <div class="tool-out" id="tcOut"></div>
-        </section>
-        <div class="flow-h"><i>3</i>Or pay cash and earn Points</div>
-        <section class="card tool" id="t-book">
-          <div class="card-h"><h2>Paying cash: which connection?</h2><span class="card-sub">Points, QP and miles per option</span></div>
+        </details>
+        <details class="card tool acc" id="t-book">
+          <summary><h2>Paying cash: which connection?</h2><span class="card-sub">Compare Points, QP and miles</span></summary>
           <p class="note">Compare up to three connections. Enter the route with all stops, e.g. HAM-MUC-JFK. Airline means the operating carrier.</p>
           <div class="bopts" id="tbOpts"></div>
           <div class="row-actions"><label for="tbCabin" class="inline"><span>Cabin</span><select id="tbCabin"><option value="Y">Economy</option><option value="W">Premium Economy</option><option value="J">Business</option><option value="F">First</option></select></label><label for="tbCo2" class="inline"><span>CO₂ package</span><select id="tbCo2"><option value="0">without</option><option value="40">+40 %</option><option value="80">+80 %</option></select></label></div>
           <div class="tool-out" id="tbOut"></div>
-        </section>
-        <div class="flow-h"><i>4</i>Log a booked flight</div>
+        </details>
+      </section>
+      <section class="view" data-view="trav" id="view-trav" hidden>
         <section class="card" aria-labelledby="h-fl" id="flBook">
-      <div class="card-h"><h2 id="h-fl">My flights</h2><span class="card-sub" id="flSub"></span></div>
-      <p class="note">Planned and flown flights. They count in “My status” straight away. Once a flight shows up in your Miles &amp; More account, tap “Credited”. It then moves into your balance.</p>
+      <div class="card-h"><h2 id="h-fl">My flights <button type="button" class="tip" data-tip="Planned and flown flights. They count in “Overview” straight away. Once a flight shows up in your Miles &amp; More account, tap “Credited”. It then moves into your balance.">i</button></h2><span class="card-sub" id="flSub"></span></div>
       <div class="flights" id="log"></div>
       <details class="panel" id="addPanel" style="margin-top:14px">
         <summary><span class="addbtn">+ Add a flight or credit</span></summary>
@@ -856,17 +869,18 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       </details>
       <details class="panel arch" id="flArchive"><summary><h2 id="flArchTitle">Archive</h2></summary><p class="note">Credited entries. “Restore” takes the values back out of your balance.</p><div class="flights" id="logArch"></div></details>
     </section>
-        <section class="card tool" id="t-lounge" aria-labelledby="h-lounge" style="margin-top:16px">
+        <section class="card tool" id="t-lounge" aria-labelledby="h-lounge">
           <div class="card-h"><h2 id="h-lounge">Lounge search</h2><span class="card-sub">Where may you go in, and where is it?</span></div>
           <form id="lgForm">
             <div class="fields">
               <label for="lgAt">Airport<input id="lgAt" list="lgPlaces" placeholder="Hamburg or HAM" maxlength="60" autocomplete="off"></label>
+            </div>
+            <datalist id="lgPlaces"></datalist>
+            <details class="more sub" id="lgMore"><summary id="lgMoreT"></summary><div class="fields">
               <label for="lgAir">Airline<select id="lgAir"></select></label>
               <label for="lgCabin">Cabin<select id="lgCabin"><option value="Y">Economy</option><option value="W">Premium Economy</option><option value="J">Business</option><option value="F">First</option></select></label>
               <label for="lgZone">Next flight goes<select id="lgZone"><option value="">anywhere</option><option value="S">within Schengen</option><option value="N">outside Schengen</option></select></label>
-            </div>
-            <datalist id="lgPlaces"></datalist>
-            <p class="note" style="margin-top:8px">Your status comes from your profile. Airline means the operating carrier.</p>
+            </div><p class="note" style="margin-top:8px">Your status comes from your profile. Airline means the operating carrier.</p></details>
           </form>
           <div class="tool-out" id="lgOut" aria-live="polite"></div>
         </section>
@@ -971,9 +985,10 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         <section class="card">
           <div class="card-h"><h2>What this cockpit does</h2><span class="card-sub">and what you can ask Claude</span></div>
           <div class="feat">
-            <div><span class="f-ic c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>My status</b><span>Status, Points and QP against your target, miles and credit card. Forecast to 31/12 with planned flights.</span><code>“Will I make my status this year?”</code></div>
-            <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Do now</b><span>One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.</span><code>“What else can I optimise?”</code></div>
-            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Book a flight</b><span>Set a trip goal, search awards, compare miles and cash, find the best connection for Points, log the flight and look up your lounges.</span><code>“I need to go to Milan. What should I book?”</code></div>
+            <div><span class="f-ic c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Overview</b><span>Status, Points and QP against your target, miles and credit card. Forecast to 31/12 with planned flights.</span><code>“Will I make my status this year?”</code></div>
+            <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Optimise</b><span>One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.</span><code>“What else can I optimise?”</code></div>
+            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Book</b><span>Set a trip goal, search awards, compare miles and cash and find the best connection for Points.</span><code>“I need to go to Milan. What should I book?”</code></div>
+            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Trips</b><span>Your flights with benefits and lounges, plus the lounge search for any airport on the list.</span><code>“Which lounge can I use in Zurich?”</code></div>
             <div><span class="f-ic c6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.5z"/></svg></span><b>Update your balance</b><span>Under “Profile &amp; balance” via screenshot, by hand or with Claude.</span><code>/mmsetup</code></div>
           </div>
         </section>
@@ -1146,9 +1161,13 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "Per person for the whole trip. Leave empty and the cockpit uses the guide price from the award chart.": "Je Person für die ganze Reise. Leer lassen, dann nimmt das Cockpit den Richtwert aus der Prämientabelle.",
 "Save trip goal": "Wunschreise speichern",
 "Cancel": "Abbrechen",
-"My status": "Mein Stand",
-"Do now": "Jetzt tun",
-"Book a flight": "Flug buchen",
+"Overview": "Übersicht",
+"Optimise": "Optimieren",
+"Book": "Buchen",
+"Trips": "Reisen",
+"Find free seats for miles, up to 60 days ahead": "Freie Plätze für Meilen finden, bis 60 Tage im Voraus",
+"Check whether an award is worth it": "Prüfen, ob sich die Prämie lohnt",
+"Compare Points, QP and miles": "Points, QP und Meilen vergleichen",
 "Data as of": "Datenstand",
 "No data yet": "Noch keine Daten",
 "Storage:": "Speicher:",
@@ -1216,7 +1235,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "without": "ohne",
 "Log a booked flight": "Gebuchten Flug eintragen",
 "My flights": "Meine Flüge",
-"Planned and flown flights. They count in “My status” straight away. Once a flight shows up in your Miles & More account, tap “Credited”. It then moves into your balance.": "Geplante und geflogene Flüge. Sie zählen sofort in „Mein Stand“. Ist ein Flug im Miles & More Konto angekommen, tippe auf „Gutgeschrieben“. Dann wandert er in den Kontostand.",
+"Planned and flown flights. They count in “Overview” straight away. Once a flight shows up in your Miles & More account, tap “Credited”. It then moves into your balance.": "Geplante und geflogene Flüge. Sie zählen sofort in der „Übersicht“. Ist ein Flug im Miles & More Konto angekommen, tippe auf „Gutgeschrieben“. Dann wandert er in den Kontostand.",
 "+ Add a flight or credit": "+ Flug oder Gutschrift hinzufügen",
 "Paste booking": "Buchung einfügen",
 "My benefits": "Meine Vorteile",
@@ -1337,7 +1356,9 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "“Will I make my status this year?”": "„Reicht es dieses Jahr für meinen Status?“",
 "One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.": "Eine Liste mit konkreten nächsten Schritten aus deinen Zahlen, sortiert nach Nutzen und Frist. Alle 57 Hebel hinter „Alle Hebel nachschlagen“.",
 "“What else can I optimise?”": "„Was kann ich noch optimieren?“",
-"Set a trip goal, search awards, compare miles and cash, find the best connection for Points, log the flight and look up your lounges.": "Wunschreise festlegen, Prämie suchen, Meilen oder bar vergleichen, beste Verbindung für Points finden, den Flug eintragen und deine Lounges nachschlagen.",
+"Set a trip goal, search awards, compare miles and cash and find the best connection for Points.": "Wunschreise festlegen, Prämie suchen, Meilen oder bar vergleichen und die beste Verbindung für Points finden.",
+"Your flights with benefits and lounges, plus the lounge search for any airport on the list.": "Deine Flüge mit Vorteilen und Lounges, dazu die Lounge-Suche für alle Flughäfen der Liste.",
+"“Which lounge can I use in Zurich?”": "„In welche Lounge darf ich in Zürich?“",
 "“I need to go to Milan. What should I book?”": "„Ich muss nach Mailand. Was soll ich buchen?“",
 "Update your balance": "Kontostand aktualisieren",
 "Under “Profile & balance” via screenshot, by hand or with Claude.": "Unter „Profil & Kontostand“ per Screenshot, selbst eintragen oder mit Claude.",
@@ -1989,7 +2010,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     return L.filter(function (x) { return !s.steps.done[x.id]; }).sort(function (a, b) { return a.rank - b.rank || (a.due || "9").localeCompare(b.due || "9"); });
   }
   function markDone(id) { return function (s) { s.steps.done[id] = today(); }; }
-  function openFlights() { go("fly"); el("flBook").scrollIntoView(); }
+  function openFlights() { go("trav"); el("flBook").scrollIntoView(); }
   var STEPS = {}, whyOpen = {};
   function stepBody(x, where) {
     var over = x.due && dayDiff(today(), x.due) <= 14, wid = "why-" + where + "-" + x.id;
@@ -2107,7 +2128,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var v = usable(s).filter(function (x) { return !x.expires || x.expires >= e.date; }), hasV = function (t) { return v.some(function (x) { return x.type === t; }); };
     if (hasV("evoucher") && e.cabin !== "F" && !ew) out.push(T("eVoucher: check for an upgrade", "eVoucher: Upgrade prüfen"));
     if (hasV("lounge") && eco && !statusOn(s, e.date) && any(["LH", "LH-City", "LX", "OS"])) out.push(T("lounge voucher usable", "Lounge-Gutschein einsetzbar"));
-    return out.length ? '<div class="fl-b">' + T("Your benefits: ", "Deine Vorteile: ") + esc(out.join(" · ")) + "</div>" : "";
+    return out.length ? '<details class="fl-b"><summary>' + T("Your benefits ({0})", "Deine Vorteile ({0})", out.length) + "</summary><ul>" + out.map(function (x) { return "<li>" + esc(x.charAt(0).toUpperCase() + x.slice(1)) + "</li>"; }).join("") + "</ul></details>" : "";
   }
   // Lounges per departure and transfer airport, from a checked list (data/mm-lounges.json)
   var LOU = { airports: {} }; try { LOU = JSON.parse(document.getElementById("lounges-data").textContent); } catch (e) {}
@@ -2124,9 +2145,10 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   }
   function loungeVoucher(e, s, al) { return ["LH", "LH-City", "LX", "OS"].indexOf(al) >= 0 && usable(s).some(function (v) { return v.type === "lounge" && (!v.expires || v.expires >= e.date); }); }
   function extLink(url, text) { return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + text + "</a>"; }
-  function loungeHtml(x) {
-    var sv = lt(x, "services");
-    return "<p><b>" + esc(x.name) + "</b> · " + esc(lt(x, "location")) + (x.hours ? " · " + esc(lt(x, "hours")) : "") + (sv ? "<br>" + esc(sv.charAt(0).toUpperCase() + sv.slice(1)) + "." : "") + " " + extLink(lt(x, "url"), T("Lounge and services", "Lounge und Services")) + "</p>";
+  // One lounge as a row: name, place and hours at a glance, the rest on tap
+  function loungeHtml(x, zone, why) {
+    var sv = lt(x, "services"), z = zone && x.zone ? (x.zone === "S" ? "Schengen" : T("non-Schengen", "Non-Schengen")) + " · " : "";
+    return '<details class="lg-i"><summary><b>' + esc(x.name) + "</b><small>" + z + esc(lt(x, "location")) + (x.hours ? " · " + esc(lt(x, "hours")) : "") + "</small></summary><div>" + (why ? why + "<br>" : "") + (sv ? esc(sv.charAt(0).toUpperCase() + sv.slice(1)) + ".<br>" : "") + extLink(lt(x, "url"), T("Lounge and services", "Lounge und Services")) + "</div></details>";
   }
   var NOT_STAR = ["EW", "WK", "4Y", "LG"];
   // Why a lounge is not included: "" = included, otherwise paid, airline, confirm (contract lounge confirmed for other airlines only), status, cabin (partner lounge for Business only), ftl
@@ -2154,12 +2176,12 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var segs = raw.map(function (g, i) { return g.from && g.to ? g : rt.length === raw.length + 1 ? { from: rt[i], to: rt[i + 1], airline: g.airline } : null; }).filter(Boolean), names = [], byVoucher = false, any = false, ew = false;
     if (!segs.length) return "";
     var body = function (r, level) {
-      if (r.hit.length) return r.hit.map(loungeHtml).join("");
-      if (r.ask.length) return "<p>" + loungeAsk(r.ask) + "</p>" + r.ask.map(loungeHtml).join("");
+      if (r.hit.length) return r.hit.map(function (x) { return loungeHtml(x); }).join("");
+      if (r.ask.length) return "<p>" + loungeAsk(r.ask) + "</p>" + r.ask.map(function (x) { return loungeHtml(x); }).join("");
       return "<p>" + (r.known ? T("No lounge included.", "Keine Lounge inklusive.") : T("Not in the checked list.", "Nicht in der geprüften Liste.")) +
         (level > 1 || e.cabin === "J" || e.cabin === "F" ? " " + T("A partner or contract lounge is possible.", "Eine Partner- oder Vertragslounge ist möglich.") + " " + extLink(LOU.star, T("Star Alliance lounge finder", "Star Alliance Lounge-Suche"))
           : r.known ? "" : " " + extLink(lt(LOU.fallback, "url"), T("Lufthansa lounge finder", "Lufthansa Lounge-Suche"))) + "</p>" +
-        (r.paid.length ? "<p>" + T("Open to everyone for a fee:", "Gegen Bezahlung für alle offen:") + "</p>" + r.paid.map(loungeHtml).join("") : "");
+        (r.paid.length ? "<p>" + T("Open to everyone for a fee:", "Gegen Bezahlung für alle offen:") + "</p>" + r.paid.map(function (x) { return loungeHtml(x); }).join("") : "");
     };
     var items = segs.map(function (g) {
       var level = loungeLevel(e, s, g.airline), vo = !level && loungeVoucher(e, s, g.airline);
@@ -2175,8 +2197,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var last = segs[segs.length - 1], dest = last.to, lv = loungeLevel(e, s, last.airline);
     var back = s.entries.some(function (x) { return x !== e && x.kind === "flight" && x.state === "planned" && x.date >= e.date && (x.segments || []).some(function (g) { return g.from === dest; }); });
     if (lv && !back && LOU.airports[dest] && dest !== segs[0].from && dest !== s.profile.home) items.push("<li><b>" + esc(cityOf(dest)) + "</b> · " + T("only for a return flight", "erst für einen Rückflug") + body(loungesAt(dest, last.from, last.airline, lv, e), lv) + "</li>");
-    var next = s.entries.filter(function (x) { return x.kind === "flight" && x.state === "planned" && x.date >= today(); }).sort(function (a, b) { return a.date.localeCompare(b.date); })[0];
-    var open = e.id in LOUNGE_OPEN ? LOUNGE_OPEN[e.id] : !!next && next.id === e.id;
+    var open = !!LOUNGE_OPEN[e.id];
     return '<details class="fl-l" data-lounge="' + esc(e.id) + '"' + (open ? " open" : "") + "><summary>" + (names.length ? T("Your lounges: {0}", "Deine Lounges: {0}", esc(names.map(function (c) { return LOU.airports[c] ? lt(LOU.airports[c], "city") : c; }).join(", "))) : T("Lounges: none included", "Lounges: keine inklusive")) + "</summary><ul>" + items.join("") + '</ul><p class="note">' +
       loungeRules(s, e, byVoucher, ew) +
       T("Checked on {0}. Opening hours can change.", "Geprüft am {0}. Öffnungszeiten können sich ändern.", d(LOU.checked)) + " " + extLink(LOU.access, T("Access rules", "Zugangsregeln")) + ' <button type="button" class="link" data-lsearch="' + esc(segs[0].from) + '">' + T("Search another airport", "Anderen Flughafen suchen") + "</button></p></details>";
@@ -2200,14 +2221,16 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   }
   function toolLounge() {
     var out = el("lgOut"), s = state, t = el("lgAt").value.trim(), c = loungePlace(t), al = el("lgAir").value, z = el("lgZone").value, e = { cabin: el("lgCabin").value, date: today() }; if (!s) return;
+    var cab = el("lgCabin"), zo = el("lgZone");
+    el("lgMoreT").textContent = T("Your flight: {0}", "Dein Flug: {0}", (AL[al] ? AL[al].name : al) + " · " + cab.options[cab.selectedIndex].text + " · " + zo.options[zo.selectedIndex].text);
     var finder = extLink(lt(LOU.fallback, "url"), T("Lufthansa lounge finder", "Lufthansa Lounge-Suche")), note = function (x) { return '<p class="note">' + x + "</p>"; };
     if (!t) { out.innerHTML = ""; return; }
     if (!c) { out.innerHTML = note(T("Airport not found. Choose one from the list or enter the airport code.", "Flughafen nicht gefunden. Wähle einen aus der Liste oder gib den Flughafencode ein.") + " " + finder); return; }
     if (!LOU.airports[c]) { out.innerHTML = note(T("{0} is not in the checked list yet. That does not mean there is no lounge.", "{0} ist noch nicht in der geprüften Liste. Das heißt nicht, dass es dort keine Lounge gibt.", esc(placeLabel(c))) + " " + finder); return; }
     var level = loungeLevel(e, s, al), vo = !level && loungeVoucher(e, s, al); if (vo) level = 1;
     var r = loungesAt(c, "", al, level, e, vo, z), on = statusOn(s, e.date);
-    var li = function (x, why) { return "<li>" + (x.zone && !z ? "<em>" + (x.zone === "S" ? "Schengen" : T("non-Schengen", "Non-Schengen")) + "</em>" : "") + loungeHtml(x) + (why ? '<p class="note">' + why + "</p>" : "") + "</li>"; };
-    var list = function (l) { return "<ul>" + l.map(function (x) { return li(x); }).join("") + "</ul>"; }, more = function (title, body) { return '<details class="more"><summary>' + title + "</summary>" + body + "</details>"; };
+    var li = function (x, why) { return "<li>" + loungeHtml(x, !z, why) + "</li>"; };
+    var list = function (l) { return "<ul>" + l.map(function (x) { return li(x); }).join("") + "</ul>"; }, more = function (title, body) { return '<details class="more sub"><summary>' + title + "</summary>" + body + "</details>"; };
     var why = function (x, bar) {
       var b = x.types.indexOf("B") >= 0;
       if (bar === "airline") return T("Not on flights with this airline.", "Nicht bei Flügen mit dieser Airline.");
@@ -2217,11 +2240,12 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     };
     var got = r.hit.length + r.also.length;
     out.innerHTML = '<div class="lg-r"><h3>' + (got ? T(got === 1 ? "You have access to 1 lounge" : "You have access to {0} lounges", got === 1 ? "Du darfst in 1 Lounge" : "Du darfst in {0} Lounges", got) : r.ask.length ? T("Access possible, please ask", "Zugang möglich, bitte nachfragen") : T("No lounge included", "Keine Lounge inklusive")) + "</h3>" +
-      note(esc(cityOf(c)) + " · " + (on ? esc(STATUS_NAMES[s.status]) : T("without status", "ohne Status")) + " · " + esc(AL[al] ? AL[al].name : al)) +
+      note(esc(cityOf(c)) + " · " + (on ? esc(STATUS_NAMES[s.status]) : T("without status", "ohne Status"))) +
       (got ? list(r.hit.concat(r.also)) : "") + (r.ask.length ? note(loungeAsk(r.ask)) + list(r.ask) : "") +
       (r.paid.length ? note(T("Open to everyone for a fee:", "Gegen Bezahlung für alle offen:")) + list(r.paid) : "") +
       (r.not.length ? more(T("Not included ({0})", "Nicht inklusive ({0})", r.not.length), "<ul>" + r.not.map(function (y) { return li(y.x, why(y.x, y.bar) + (y.x.only_airlines && y.x.only_airlines.indexOf(al) < 0 ? " " + loungeAsk([y.x]) : "")); }).join("") + "</ul>") : "") +
-      note((got ? loungeRules(s, e, vo, al === "EW") : "") + T("You need a boarding pass for a flight on the same day. ", "Du brauchst eine Bordkarte für einen Flug am selben Tag. ") + T("Checked on {0}. The list may be incomplete and opening hours can change.", "Geprüft am {0}. Die Liste kann unvollständig sein, Öffnungszeiten können sich ändern.", d(LOU.checked)) + " " + extLink(LOU.access, T("Access rules", "Zugangsregeln")) + " · " + finder) + "</div>";
+      more(T("Good to know", "Gut zu wissen"), note((got ? loungeRules(s, e, vo, al === "EW") : "") + T("You need a boarding pass for a flight on the same day. ", "Du brauchst eine Bordkarte für einen Flug am selben Tag. ") + T("The list may be incomplete and opening hours can change.", "Die Liste kann unvollständig sein, Öffnungszeiten können sich ändern.") + " " + extLink(LOU.access, T("Access rules", "Zugangsregeln")) + " · " + finder)) +
+      note(T("Checked on {0}.", "Geprüft am {0}.", d(LOU.checked))) + "</div>";
   }
   function bindLounge() {
     ["lgAt", "lgAir", "lgCabin", "lgZone"].forEach(function (id) { el(id).addEventListener("change", function () { LG_TOUCHED = true; toolLounge(); }); });
@@ -2230,7 +2254,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     el("lgForm").addEventListener("submit", function (ev) { ev.preventDefault(); toolLounge(); });
     document.addEventListener("click", function (ev) {
       var b = ev.target.closest && ev.target.closest("[data-lsearch]"); if (!b) return;
-      LG_TOUCHED = true; el("lgAt").value = cityOf(b.getAttribute("data-lsearch")); go("fly"); toolLounge(); el("t-lounge").scrollIntoView(); el("lgAt").focus({ preventScroll: true });
+      LG_TOUCHED = true; el("lgAt").value = cityOf(b.getAttribute("data-lsearch")); go("trav"); toolLounge(); el("t-lounge").scrollIntoView(); el("lgAt").focus({ preventScroll: true });
     });
   }
   function openBenefits(id) { go("dash"); if (id) el(id).open = true; el(id || "benCard").scrollIntoView(); }
@@ -2347,12 +2371,13 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var b = function (a, t, k) { return '<button type="button" data-wish="' + a + '"' + (k ? ' class="' + k + '"' : "") + ">" + t + "</button>"; };
     out.innerHTML = '<div class="wish"><b class="w-t">' + esc(wishTitle(c.w)) + "</b>" + (c.w.start || c.w.end ? '<div class="note">' + T("{0} to {1}", "{0} bis {1}", d(c.w.start || c.start), d(c.end)) + "</div>" : "") + wishBar(c) +
       '<p><b>' + wishStatus(c) + "</b>" + (c.need ? "<br>" + T("Needed: {0}. You have: {1}.", "Nötig: {0}. Du hast: {1}.", n(c.need), n(c.have)) + (c.planned ? " " + (c.planned > 0 ? T("Planned flights and credits add {0}.", "Geplante Flüge und Gutschriften bringen {0}.", n(c.planned)) : T("Planned exchanges take {0}.", "Geplante Tauschaktionen kosten {0}.", n(-c.planned))) : "") : "") + "</p>" +
-      (c.need ? '<p class="note">' + (c.w.miles ? T("Calculated with your own price of {0} miles per person.", "Gerechnet mit deinem eigenen Preis von {0} Meilen je Person.", n(c.w.miles)) + (c.guide ? T(" Guide price: {0}.", " Richtwert: {0}.", n(c.guide)) : "")
-        : T("Guide price from the fixed award chart for partner airlines ({0}). Lufthansa, SWISS and Austrian can be cheaper or more expensive, depending on the day.", "Richtwert aus der festen Prämientabelle für Partner-Airlines ({0}). Lufthansa, SWISS und Austrian können je nach Tag günstiger oder teurer sein.", esc(lt(AW.regions[awardRegion(c.w.to)], "name")))) + " " + extLink(AW.meta.source, T("Award chart", "Prämientabelle")) + " " + T("Taxes and surcharges come on top.", "Steuern und Zuschläge kommen dazu.") + "</p>" : "") +
-      (c.need && (c.w.cabin === "Y" || awardRegion(c.w.to) === "EUR") ? '<p class="note">' + T("Economy and flights within Europe often bring less than 1 cent per mile. Compare with the cash price before you book.", "Economy und Flüge in Europa bringen oft weniger als 1 Cent je Meile. Vergleiche vor dem Buchen mit dem Barpreis.") + "</p>" : "") +
-      (c.gap && !c.past ? wishWays(c, s) : "") +
       (c.past ? "" : '<div class="row-actions">' + b("search", c.w.trip === "return" ? T("Search outbound award", "Prämie Hinflug suchen") : T("Search award", "Prämie suchen")) + (c.w.trip === "return" ? b("back", T("Return flight", "Rückflug"), "sec") : "") + '</div><p class="note">' +
         (c.open ? "" : T("Without Seats.aero Pro the search only covers the next 60 days. For your period it works from {0}. ", "Ohne Seats.aero Pro reicht die Suche nur 60 Tage voraus. Für deinen Zeitraum klappt sie ab dem {0}. ", d(c.opens)) + (c.need && !c.gap ? T("The cockpit reminds you then. ", "Dann erinnert dich das Cockpit. ") : "")) + extLink(AW.meta.search.url, T("Search at Miles & More", "Bei Miles & More suchen")) + "</p>") +
+      (c.gap && !c.past ? '<details class="more sub"><summary>' + T("Ways to close the gap", "So schließt du die Lücke") + "</summary>" + wishWays(c, s) + "</details>" : "") +
+      (c.need ? '<details class="more sub"><summary>' + T("How this is calculated", "So ist gerechnet") + "</summary>" +
+      (c.need ? '<p class="note">' + (c.w.miles ? T("Calculated with your own price of {0} miles per person.", "Gerechnet mit deinem eigenen Preis von {0} Meilen je Person.", n(c.w.miles)) + (c.guide ? T(" Guide price: {0}.", " Richtwert: {0}.", n(c.guide)) : "")
+        : T("Guide price from the fixed award chart for partner airlines ({0}). Lufthansa, SWISS and Austrian can be cheaper or more expensive, depending on the day.", "Richtwert aus der festen Prämientabelle für Partner-Airlines ({0}). Lufthansa, SWISS und Austrian können je nach Tag günstiger oder teurer sein.", esc(lt(AW.regions[awardRegion(c.w.to)], "name")))) + " " + extLink(AW.meta.source, T("Award chart", "Prämientabelle")) + " " + T("Taxes and surcharges come on top.", "Steuern und Zuschläge kommen dazu.") + "</p>" : "") +
+        (c.need && (c.w.cabin === "Y" || awardRegion(c.w.to) === "EUR") ? '<p class="note">' + T("Economy and flights within Europe often bring less than 1 cent per mile. Compare with the cash price before you book.", "Economy und Flüge in Europa bringen oft weniger als 1 Cent je Meile. Vergleiche vor dem Buchen mit dem Barpreis.") + "</p>" : "") + "</details>" : "") +
       '<div class="row-actions">' + b("edit", T("Change", "Ändern"), "mini") + b("booked", T("Booked", "Gebucht"), "mini") + b("del", T("Delete", "Löschen"), "mini ghost") + "</div></div>";
   }
   function openWish() { go("fly"); el("t-wish").scrollIntoView(); }
@@ -2366,7 +2391,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     var h = homeCode(state), from = !h || h === "FRA" ? "FRA" : h + ", FRA";
     el("taFrom").value = back ? c.w.to : from; el("taTo").value = back ? from : c.w.to; el("taStart").value = c.start; el("taEnd").value = c.end < c.start ? c.start : c.end;
     el("taCabin").value = WISH_CABIN[c.w.cabin];
-    go("fly"); el("t-award").scrollIntoView(); toolAward();
+    go("fly"); el("t-award").open = true; el("t-award").scrollIntoView(); toolAward();
   }
   function wishSteps(s) {
     var c = wishCalc(s); if (!c || c.past || !c.need || c.have + c.planned < c.need || !c.open) return [];
@@ -2478,8 +2503,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       '<button class="mini' + (e.state === "flown" ? " strong" : "") + '" type="button" data-act="credit" data-id="' + e.id + '" title="' + T("Move the values into your balance and archive the entry", "Werte in den Kontostand übernehmen und ins Archiv legen") + '">' + T("Credited", "Gutgeschrieben") + '</button>' +
       '<button class="mini ghost" type="button" data-act="del" data-id="' + e.id + '">' + T("Delete", "Löschen") + '</button>';
     return '<div class="fl ' + e.state + '"><div class="date">' + esc(dShort(e.date)) + "<small>" + (e.date ? e.date.slice(0, 4) : "") + (other ? T(" · other year", " · anderes Jahr") : "") + "</small></div>" +
-      '<div><div class="route">' + esc(title) + ' <span class="stp ' + pill[1] + '">' + pr(pill[0]) + '</span></div><div class="meta">' + esc(meta) + "</div>" + (e.state === "planned" && e.kind === "flight" ? flightBenefits(e, s) : "") + "</div>" +
-      '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + T(" miles", " Meilen") + "</div>" + (e.state === "planned" && e.kind === "flight" ? flightLounges(e, s) : "") +
+      '<div><div class="route">' + esc(title) + ' <span class="stp ' + pill[1] + '">' + pr(pill[0]) + '</span></div><div class="meta">' + esc(meta) + "</div></div>" +
+      '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + T(" miles", " Meilen") + "</div>" + (e.state === "planned" && e.kind === "flight" ? flightBenefits(e, s) + flightLounges(e, s) : "") +
       '<div class="acts">' + acts + "</div></div>";
   }
   function renderLog(s, fc) {
@@ -2880,7 +2905,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
           if (v.statusValidUntil) s.statusValidUntil = v.statusValidUntil; if (v.name && !s.profile.name) s.profile.name = v.name;
           s.started = true; s.source = T("Screenshot {0}", "Screenshot {0}", d(today()));
         });
-        out.innerHTML = '<div class="tool-ok">' + T("Applied. Enter planned flights under “Book a flight” → “My flights”.", "Übernommen. Geplante Flüge trägst du unter „Flug buchen“ → „Meine Flüge“ ein.") + '</div>';
+        out.innerHTML = '<div class="tool-ok">' + T("Applied. Enter planned flights under “Trips” → “My flights”.", "Übernommen. Geplante Flüge trägst du unter „Reisen“ → „Meine Flüge“ ein.") + '</div>';
       };
     }).catch(function (e) { errBox(out, e, T("Alternatively: enter it yourself.", "Alternativ: „Selbst eintragen“.")); });
   }
@@ -3042,7 +3067,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         mutate(function (s) { s.wish.miles = k; }); el("t-wish").scrollIntoView({ behavior: "smooth" });
         showUndo(T("Trip goal now calculated with {0} miles per person", "Wunschreise rechnet jetzt mit {0} Meilen je Person", n(k)), before);
       }; });
-      out.querySelectorAll("[data-award]").forEach(function (bt) { bt.onclick = function () { var f = fl[+bt.getAttribute("data-award")], usd = parseFloat(String(f.taxes || "0").replace(/[^0-9.]/g, "")) || 0; el("tcMiles").value = f.miles_price; el("tcFee").value = Math.round(usd / rate); el("tcCash").value = ""; el("t-cash").scrollIntoView({ behavior: "smooth" }); el("tcCash").focus(); toolCash(); }; });
+      out.querySelectorAll("[data-award]").forEach(function (bt) { bt.onclick = function () { var f = fl[+bt.getAttribute("data-award")], usd = parseFloat(String(f.taxes || "0").replace(/[^0-9.]/g, "")) || 0; el("tcMiles").value = f.miles_price; el("tcFee").value = Math.round(usd / rate); el("tcCash").value = ""; el("t-cash").open = true; el("t-cash").scrollIntoView({ behavior: "smooth" }); el("tcCash").focus(); toolCash(); }; });
     }).catch(function (e) { errBox(out, e, T("Or ask Claude:", "Alternativ in Claude fragen:") + " <code>" + esc(prompt) + "</code>"); });
   }
   function eurFmt(x) { return eur(x); }
@@ -3110,8 +3135,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     connectTools(); toolCash();
   }
   function go(v, noScroll) {
-    v = { data: "fly", tools: "fly", opt: "do", cards: "do" }[v] || v;
-    if (["dash", "do", "fly", "guide"].indexOf(v) < 0) v = "dash";
+    v = { data: "trav", tools: "fly", opt: "do", cards: "do" }[v] || v;
+    if (["dash", "do", "fly", "trav", "guide"].indexOf(v) < 0) v = "dash";
     el("main").setAttribute("data-active", v);
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-nav") === v)); });
     Array.prototype.forEach.call(document.querySelectorAll(".view"), function (x) { x.hidden = x.getAttribute("data-view") !== v; });

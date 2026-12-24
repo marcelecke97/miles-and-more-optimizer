@@ -1,6 +1,6 @@
 ---
 name: mm-setup
-description: Sets up the personal Miles & More cockpit and keeps it current - creates the cockpit (My status, Do now, Book a flight), takes over the real balance via screenshot or browser login (Claude only reads), asks for profile and credit card and enters flights from a booking confirmation (text or screenshot). Use for /mmsetup, "Add this booking to my Miles & More cockpit", "Trag diese Buchung in mein Miles & More Cockpit ein", "Set up my Miles & More cockpit", "Richte mein Miles & More Cockpit ein", "Set up my tracker", "Update my balance", "Kontostand übernehmen" or on first use of the plugin.
+description: Sets up the personal Miles & More cockpit and keeps it current - creates the cockpit (Overview, Optimise, Book, Trips), takes over the real balance via screenshot or browser login (Claude only reads), asks for profile and credit card and enters flights from a booking confirmation (text or screenshot). Use for /mmsetup, "Add this booking to my Miles & More cockpit", "Trag diese Buchung in mein Miles & More Cockpit ein", "Set up my Miles & More cockpit", "Richte mein Miles & More Cockpit ein", "Set up my tracker", "Update my balance", "Kontostand übernehmen" or on first use of the plugin.
 ---
 
 # Setup: personal Miles & More cockpit
@@ -169,8 +169,8 @@ Before writing, show the flights as a short list and get confirmation. Do not cr
 
 - One sentence on the result, e.g. “With your flights you reach Frequent Traveller on 12/12.”
 - Small chart as per `references/output.md`: Points and QP against the target threshold.
-- Name the three areas briefly: My status, Do now, Book a flight. Help via “?” at the top right. The EN/DE switch sits next to it.
-- Offer the monthly check in one sentence: the text to copy is in the cockpit under “Do now” › “Monthly check”. Do not set up a scheduled task without a yes.
+- Name the four areas briefly: Overview, Optimise, Book, Trips. Help via “?” at the top right. The EN/DE switch sits next to it.
+- Offer the monthly check in one sentence: the text to copy is in the cockpit under “Optimise” › “Monthly check”. Do not set up a scheduled task without a yes.
 - One next step that fits the profile, e.g. miles exchange, welcome bonus or “What else can I optimise?”.
 
 ## Privacy

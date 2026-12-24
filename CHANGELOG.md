@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.11.0 (24/12/2026)
+- Clearer names and a fourth area: Overview, Optimise, Book and Trips (German: Übersicht, Optimieren, Buchen, Reisen).
+- "Book" is now only about planning: trip goal, award search, miles or cash and the connection comparison. The three tools open on tap.
+- "Trips" holds your flights and the lounge search.
+- Details are folded in: benefits and lounges per flight, each lounge, the ways to close the miles gap and how the trip goal is calculated.
+- Stored data stays valid.
+
 ## 3.10.0 (24/12/2026)
 - New "Lounge search" under "Book a flight": choose an airport and see the lounges you may enter with your status, with location, opening hours and a link. Airline, cabin and Schengen or non-Schengen can be changed. It starts with your home airport.
 - Lounges you may not enter are listed separately with the reason. Paid lounges are marked.

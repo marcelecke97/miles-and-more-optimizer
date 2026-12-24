@@ -1,8 +1,8 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "miles-and-more-optimizer",
-  "version": "3.10.0",
-  "description": "Miles & More Optimizer for everyone: start with /mmsetup, personal cockpit with three areas (My status, Do now, Book a flight) and an EN/DE language toggle, status planning with year-end check, flight check with miles or cash, award search via Seats.aero and rated optimisations. Unofficial, rules with sources.",
+  "version": "3.11.0",
+  "description": "Miles & More Optimizer for everyone: start with /mmsetup, personal cockpit with four areas (Overview, Optimise, Book, Trips) and an EN/DE language toggle, status planning with year-end check, flight check with miles or cash, award search via Seats.aero and rated optimisations. Unofficial, rules with sources.",
   "author": {
     "name": "Marcel Ecke",
     "url": "https://marcelecke.de"
