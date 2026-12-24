@@ -50,6 +50,7 @@ QP      ████████████████████  428 / 325 
 |---|---|
 | mm-award-search | Bars: miles price per date or flight, cheapest day highlighted |
 | mm-status, status plan | Two progress bars Points and QP with lines at FTL and Senator, forecast lighter |
+| mm-status, monthly check | No chart |
 | mm-status, year-end check | Progress bars as above plus a timeline of to-dos until 31/12 |
 | mm-flight, booking check | Bars: QP per option, base and with bonus side by side |
 | mm-flight, earning miles | Bars: miles and Points per option or action |

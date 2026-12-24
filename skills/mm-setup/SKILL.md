@@ -170,6 +170,7 @@ Before writing, show the flights as a short list and get confirmation. Do not cr
 - One sentence on the result, e.g. “With your flights you reach Frequent Traveller on 12/12.”
 - Small chart as per `references/output.md`: Points and QP against the target threshold.
 - Name the three areas briefly: My status, Do now, Book a flight. Help via “?” at the top right. The EN/DE switch sits next to it.
+- Offer the monthly check in one sentence: the text to copy is in the cockpit under “Do now” › “Monthly check”. Do not set up a scheduled task without a yes.
 - One next step that fits the profile, e.g. miles exchange, welcome bonus or “What else can I optimise?”.
 
 ## Privacy

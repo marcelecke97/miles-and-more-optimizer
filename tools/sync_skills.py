@@ -8,7 +8,7 @@ import filecmp, os, shutil, sys
 
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 COMMON = ["references/output.md", "references/profile.md", "data/mm-rules.json", "data/mm-levers.json", "data/mm-benefits.json", "data/mm-lounges.json",
-          "data/mm-awards.json", "data/mm-shopping.json"]
+          "data/mm-awards.json", "data/mm-shopping.json", "data/mm-offers.json"]
 EXTRA = {"mm-setup": [("tracker/index.html", "assets/cockpit.html")]}
 
 check = "--check" in sys.argv

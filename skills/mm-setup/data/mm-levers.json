@@ -551,8 +551,8 @@
    "id": "card_welcome",
    "cat": "earn",
    "title": "Credit card welcome bonus",
-   "what": "Gold: 20,000 miles + 40 Points + 4 lounge vouchers. New customers only, no DB card in 12 months.",
-   "gain": "20,000 miles + 40 Points",
+   "what": "Gold: normally 4,000 miles + 40 Points, in promotions 2 to 3 times a year mostly 15,000 or 20,000 miles. New customers only, no DB card in 12 months.",
+   "gain": "4,000 to 20,000 miles + 40 Points",
    "cost": "€138 per year",
    "rating": 4,
    "effort": "low",
@@ -560,14 +560,13 @@
    "requires": {
     "cardNone": true
    },
-   "until": "2026-11-30",
    "source": "https://meilenoptimieren.com/miles-and-more-kreditkarte-gold/",
    "confidence": "VERIFIED",
    "tags": [],
    "de": {
     "title": "Willkommensbonus Kreditkarte",
-    "what": "Gold: 20.000 Meilen + 40 Points + 4 Lounge-Gutscheine. Nur Neukunden ohne DB-Karte in 12 Monaten.",
-    "gain": "20.000 Meilen + 40 Points",
+    "what": "Gold: sonst 4.000 Meilen + 40 Points, in Aktionen 2 bis 3 Mal im Jahr meist 15.000 oder 20.000 Meilen. Nur Neukunden ohne DB-Karte in 12 Monaten.",
+    "gain": "4.000 bis 20.000 Meilen + 40 Points",
     "cost": "138 € pro Jahr"
    }
   },
@@ -911,9 +910,9 @@
    "id": "bundle_miles",
    "cat": "earn",
    "title": "Buy miles with Bundle&Go",
-   "what": "Up to 250,000 miles a year, with bonus from about 1.18 cents per mile. Only with a specific redemption in mind.",
+   "what": "Up to 250,000 miles a year, with bonus usually about 1.17 cents per mile, 1.09 at best. Only with a specific redemption in mind.",
    "gain": "up to 250,000 miles",
-   "cost": "from about 1.18 cents per mile",
+   "cost": "from about 1.10 cents per mile",
    "rating": 2,
    "effort": "low",
    "freq": "promotion",
@@ -923,18 +922,18 @@
    "tags": [],
    "de": {
     "title": "Meilen kaufen mit Bundle&Go",
-    "what": "Bis 250.000 Meilen pro Jahr, mit Bonus ab ca. 1,18 Cent je Meile. Nur mit konkretem Einlöseziel.",
+    "what": "Bis 250.000 Meilen pro Jahr, mit Bonus meist rund 1,17 Cent je Meile, im besten Fall 1,09. Nur mit konkretem Einlöseziel.",
     "gain": "bis 250.000 Meilen",
-    "cost": "ab ca. 1,18 Cent je Meile"
+    "cost": "ab ca. 1,10 Cent je Meile"
    }
   },
   {
    "id": "multiply",
    "cat": "earn",
    "title": "Multiply&Go",
-   "what": "Multiply existing miles for a fee, with discount from about 1.12 cents per mile.",
+   "what": "Multiply existing miles for a fee, from 1.40 cents per mile without a discount. Bundle&Go with a bonus is cheaper then.",
    "gain": "depends on the package",
-   "cost": "from about 1.12 cents per mile",
+   "cost": "from about 1.40 cents per mile",
    "rating": 2,
    "effort": "low",
    "freq": "promotion",
@@ -944,9 +943,9 @@
    "tags": [],
    "de": {
     "title": "Multiply&Go",
-    "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, mit Rabatt ab ca. 1,12 Cent je Meile.",
+    "what": "Vorhandene Meilen gegen Aufpreis vervielfachen, ohne Rabatt ab 1,40 Cent je Meile. Bundle&Go mit Bonus ist dann günstiger.",
     "gain": "je nach Paket",
-    "cost": "ab ca. 1,12 Cent je Meile"
+    "cost": "ab ca. 1,40 Cent je Meile"
    }
   },
   {
