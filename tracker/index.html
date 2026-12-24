@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miles &amp; More Cockpit</title>
+<meta name="mm-cockpit-version" content="3.12.0">
 <meta name="claude:search" content="Personal cockpit for the Miles &amp; More frequent flyer programme. Shows status, Points, Qualifying Points and miles, suggests next steps and helps with flight booking. Four areas: Overview, Optimise, Book, Trips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -994,6 +995,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         </section>
 
         <p class="note foot">Sources: <a href="https://www.miles-and-more.com/de/de/program/status-benefits/points-system.html" target="_blank" rel="noopener">miles-and-more.com</a>, <a href="https://meilenoptimieren.com/" target="_blank" rel="noopener">meilenoptimieren.com</a>, <a href="https://reisetopia.de/guides/wert-einer-miles-and-more-meile/" target="_blank" rel="noopener">reisetopia</a>. Forecasts are estimates, your Miles &amp; More account is binding. Unofficial tool, not affiliated with Lufthansa or Miles &amp; More.</p>
+        <p class="note"><span>Cockpit version</span> <b id="appVersion"></b>. <span>New plugin version installed? Type this in Claude:</span> <code>/mmupdate</code></p>
       </section>
   </main>
 </div>
@@ -1361,6 +1363,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "“Which lounge can I use in Zurich?”": "„In welche Lounge darf ich in Zürich?“",
 "“I need to go to Milan. What should I book?”": "„Ich muss nach Mailand. Was soll ich buchen?“",
 "Update your balance": "Kontostand aktualisieren",
+"Cockpit version": "Cockpit-Version",
+"New plugin version installed? Type this in Claude:": "Neue Plugin-Version installiert? Gib in Claude ein:",
 "Under “Profile & balance” via screenshot, by hand or with Claude.": "Unter „Profil & Kontostand“ per Screenshot, selbst eintragen oder mit Claude.",
 "Sources:": "Quellen:",
 ". Forecasts are estimates, your Miles & More account is binding. Unofficial tool, not affiliated with Lufthansa or Miles & More.": ". Prognosen sind Schätzungen, das Miles & More Konto ist verbindlich. Inoffizielles Werkzeug, keine Verbindung zu Lufthansa oder Miles & More.",
@@ -3060,7 +3064,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       out.innerHTML = '<table class="tbl awards"><thead><tr><th>' + T("Departure", "Abflug") + '</th><th>' + T("Flight", "Flug") + '</th><th>' + T("Miles", "Meilen") + '</th><th>' + T("Taxes", "Steuern") + '</th><th></th></tr></thead><tbody>' + fl.map(function (f, i) {
         var usd = parseFloat(String(f.taxes || "0").replace(/[^0-9.]/g, "")) || 0, taxEur = usd / rate;
         return "<tr><td>" + esc(d(f.departs_at.slice(0, 10))) + " " + esc(f.departs_at.slice(11, 16)) + "</td><td>" + esc(f.origin + "–" + f.destination) + " <em>" + esc(f.flights || "") + "</em>" + (f.stops ? " · " + f.stops + T(f.stops === 1 ? " stop" : " stops", " Stopp") : "") + "</td><td><b>" + n(f.miles_price) + "</b></td><td>" + eurFmt(taxEur) + "</td><td><button type=\"button\" class=\"mini\" data-award=\"" + i + "\">" + T("Check value", "Wert prüfen") + "</button>" + (wishMatch(f) ? ' <button type="button" class="mini" data-wprice="' + i + '">' + T("Use for trip goal", "Für Wunschreise nehmen") + "</button>" : "") + "</td></tr>";
-      }).join("") + '</tbody></table><p class="note">' + T("Taxes converted to euros at {0} USD per EUR. Data from Seats.aero, no guarantee, check on miles-and-more.com before booking.", "Steuern in Euro umgerechnet mit {0} USD je EUR. Daten von Seats.aero, ohne Gewähr, vor dem Buchen auf miles-and-more.com prüfen.", dec(rate, 2)) + "</p>";
+      }).join("") + '</tbody></table><p class="note">' + T("Taxes converted to euros at {0} USD per EUR. Data from <a href=\"https://seats.aero\" target=\"_blank\" rel=\"noopener\">Seats.aero</a>, no guarantee, check on miles-and-more.com before booking.", "Steuern in Euro umgerechnet mit {0} USD je EUR. Daten von <a href=\"https://seats.aero\" target=\"_blank\" rel=\"noopener\">Seats.aero</a>, ohne Gewähr, vor dem Buchen auf miles-and-more.com prüfen.", dec(rate, 2)) + "</p>";
       out.querySelectorAll("[data-wprice]").forEach(function (bt) { bt.onclick = function () {
         // The search shows one direction, a return trip is counted twice
         var before = JSON.stringify(state), k = +fl[+bt.getAttribute("data-wprice")].miles_price * (state.wish.trip === "return" ? 2 : 1);
@@ -3163,6 +3167,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     state = loadLocal() || blank();
     if (state.profile.lang) LANG = state.profile.lang;
     collectStatic(); applyStatic();
+    el("appVersion").textContent = document.querySelector('meta[name="mm-cockpit-version"]').content;
     document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-lang]"); if (b) setLang(b.getAttribute("data-lang"), true); });
     fillSelects(); fillVoucherTypes(); bind(); bindTools(); bindYear(); render(); previewFlight(); previewGround();
     var v0 = "dash"; try { v0 = localStorage.getItem("mm-view") || "dash"; } catch (e) {}
