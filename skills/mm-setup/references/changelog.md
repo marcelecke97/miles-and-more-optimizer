@@ -4,6 +4,7 @@
 - New command `/mmupdate`: brings your cockpit to the version of the installed plugin. It asks no setup questions, keeps your data and tells you briefly what is new.
 - The cockpit now shows its version under "?" at the bottom.
 - An older plugin never overwrites a newer cockpit.
+- Award search results link to Seats.aero as the source.
 - Stored data stays valid.
 
 ## 3.11.0 (24/12/2026)
