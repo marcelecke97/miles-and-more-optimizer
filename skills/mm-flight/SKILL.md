@@ -62,7 +62,7 @@ A short table, then a recommendation in one or two sentences:
 Then:
 - **Recommendation:** which option, which bonus.
 - **Assumptions:** prices, taxes, package prices.
-- **After booking:** buy the CO₂ package straight away or later, check the Miles & More number in the booking, enter the flight in the cockpit under “Book a flight” → “My flights” as “planned” (find the user's own Miles & More cockpit with `list_artifacts`, query “Miles & More Cockpit”, otherwise offer `mm-setup`).
+- **After booking:** buy the CO₂ package straight away or later, check the Miles & More number in the booking, enter the flight in the cockpit under “Trips” → “My flights” as “planned” (find the user's own Miles & More cockpit with `list_artifacts`, query “Miles & More Cockpit”, otherwise offer `mm-setup`).
 
 ### Example
 

@@ -242,4 +242,4 @@ Only if the user asked for it (the text from the cockpit does) or agrees now. Wr
 
 ### Set up the schedule
 
-The cockpit has the text to copy under “Do now” › “Monthly check”. Suggest the 1st of each month in the morning. If the scheduler has no monthly option, choose weekly on Monday, the check then works only in the first week. The user confirms the schedule themselves.
+The cockpit has the text to copy under “Optimise” › “Monthly check”. Suggest the 1st of each month in the morning. If the scheduler has no monthly option, choose weekly on Monday, the check then works only in the first week. The user confirms the schedule themselves.

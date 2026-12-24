@@ -16,7 +16,7 @@ Catalogue: `${CLAUDE_SKILL_DIR}/data/mm-levers.json` (57 actions, date in `_meta
 For questions about what a status or card includes, use `${CLAUDE_SKILL_DIR}/data/mm-benefits.json`: `benefits` (filter by `status` or `card`, status cards are `FTL` and `SEN`) and `extra_benefits` (thresholds per calendar year). Texts in German under `de`. Vouchers are in the tracker state under `vouchers`.
 - Name only the benefits that apply to the user, the condition that matters and the source. Check entries with `confidence: LIKELY` in the official terms before a binding statement.
 - With `activate`, say whether it is already set up (`benefits.done`).
-- Lounges per airport: `${CLAUDE_SKILL_DIR}/data/mm-lounges.json` (`_meta.note` explains the fields). Name location, services and link, and say that opening hours can change. Airports not in the list: check the official lounge finder.
+- Lounges per airport: `${CLAUDE_SKILL_DIR}/data/mm-lounges.json` (`_meta.note` explains the fields). Name location, services and link, and say that opening hours can change. Airports not in the list: check the official lounge finder. Check `partner`, `no_ftl`, `ftl_airlines`, `only_airlines` and `not_airlines` before you say a lounge is included. For a quick look the user can open "Lounge search" under "Trips" in the cockpit.
 - Vouchers: sort by expiry date and suggest a concrete use, for example on a planned flight. Do not redeem anything yourself.
 
 ## Procedure
@@ -50,7 +50,7 @@ Use `${CLAUDE_SKILL_DIR}/data/mm-shopping.json`: find the category, take its `wa
 If the user says they already do something or have done it:
 1. Name the matching `id` from the catalogue and let them confirm.
 2. claude.ai: `db_get` on `tracker/state`, then `db_write` with `levers.done.<id> = "<today's date>"`, everything else unchanged. Mind the version.
-3. Without artifact tools: point out that the tick can be set in the cockpit under “Do now” → “Look up all actions”.
+3. Without artifact tools: point out that the tick can be set in the cockpit under “Optimise” → “Look up all actions”.
 
 Tick nothing the user has not confirmed.
 
