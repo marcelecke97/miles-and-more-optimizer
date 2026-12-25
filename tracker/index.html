@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miles &amp; More Cockpit</title>
-<meta name="mm-cockpit-version" content="3.13.0">
+<meta name="mm-cockpit-version" content="3.14.0">
 <meta name="claude:search" content="Personal cockpit for the Miles &amp; More frequent flyer programme. Shows status, Points, Qualifying Points and miles, suggests next steps and helps with flight booking. Four areas: Overview, Optimise, Book, Trips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -504,6 +504,8 @@ details.more.sub[open] > summary { margin-bottom: 8px; }
 .fl-l .note { margin: 8px 0 4px; }
 .fl-l a { display: inline-block; padding: 3px 0; }
 .fl-s p { margin: 8px 0 0; }
+.st-n { display: flex; gap: 8px; margin: 6px 0; }
+.st-n input { flex: 1; min-width: 0; font-size: 16px; }
 button.asof { background: none; border: 1px solid rgba(255,255,255,.45); color: #fff; border-radius: 6px; font: 600 12px var(--body); padding: 7px 10px; margin-top: 6px; display: block; }
 .busy { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
 .busy i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--navy); animation: spin .8s linear infinite; }
@@ -991,7 +993,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
             <div><span class="f-ic c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Overview</b><span>Status, Points and QP against your target, miles and credit card. Forecast to 31/12 with planned flights.</span><code>“Will I make my status this year?”</code></div>
             <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Optimise</b><span>One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.</span><code>“What else can I optimise?”</code></div>
             <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Book</b><span>Set a trip goal, search awards, compare miles and cash and find the best connection for Points.</span><code>“I need to go to Milan. What should I book?”</code></div>
-            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Trips</b><span>Your flights with benefits and lounges, plus the lounge search for any airport on the list.</span><code>“Which lounge can I use in Zurich?”</code></div>
+            <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Trips</b><span>Your flights with benefits, lounges and seat maps, plus the lounge search for any airport on the list.</span><code>“Which lounge can I use in Zurich?”</code></div>
             <div><span class="f-ic c6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.5z"/></svg></span><b>Update your balance</b><span>Under “Profile &amp; balance” via screenshot, by hand or with Claude.</span><code>/mmsetup</code></div>
           </div>
         </section>
@@ -1362,7 +1364,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.": "Eine Liste mit konkreten nächsten Schritten aus deinen Zahlen, sortiert nach Nutzen und Frist. Alle 57 Hebel hinter „Alle Hebel nachschlagen“.",
 "“What else can I optimise?”": "„Was kann ich noch optimieren?“",
 "Set a trip goal, search awards, compare miles and cash and find the best connection for Points.": "Wunschreise festlegen, Prämie suchen, Meilen oder bar vergleichen und die beste Verbindung für Points finden.",
-"Your flights with benefits and lounges, plus the lounge search for any airport on the list.": "Deine Flüge mit Vorteilen und Lounges, dazu die Lounge-Suche für alle Flughäfen der Liste.",
+"Your flights with benefits, lounges and seat maps, plus the lounge search for any airport on the list.": "Deine Flüge mit Vorteilen, Lounges und Sitzplänen, dazu die Lounge-Suche für alle Flughäfen der Liste.",
 "“Which lounge can I use in Zurich?”": "„In welche Lounge darf ich in Zürich?“",
 "“I need to go to Milan. What should I book?”": "„Ich muss nach Mailand. Was soll ich buchen?“",
 "Update your balance": "Kontostand aktualisieren",
@@ -2209,20 +2211,27 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       loungeRules(s, e, byVoucher, ew) +
       T("Checked on {0}. Opening hours can change.", "Geprüft am {0}. Öffnungszeiten können sich ändern.", d(LOU.checked)) + " " + extLink(LOU.access, T("Access rules", "Zugangsregeln")) + ' <button type="button" class="link" data-lsearch="' + esc(segs[0].from) + '">' + T("Search another airport", "Anderen Flughafen suchen") + "</button></p></details>";
   }
-  // Seat maps: a plain link to AeroLOPA. Its terms allow links with credit, but no framing, copying or automated access,
-  // so the cockpit shows no map itself and Claude never opens these pages. Airlines without a confirmed page use the airline list.
+  // Seat maps: plain links to AeroLOPA. Its terms allow links with credit, but no framing, copying or automated access,
+  // so the cockpit shows no map itself and Claude never opens these pages. The aircraft of one flight comes from the flight
+  // search there, which needs the flight number. Airlines without a page here use the airline list.
   var SEATMAP = { LH: "lh", "LH-City": "vl", LX: "lx", OS: "os", SN: "sn", EN: "en", OU: "ou", LO: "lo", AZ: "az", "4Y": "4y", EW: "ew", WK: "wk", UA: "ua", AC: "ac" };
+  var SEAT_OPEN = {}; // flight id -> opened or closed by the user
+  function flightNo(t) { var c = String(t || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return /^(?=.?[A-Z])[A-Z0-9]{2}\d{1,4}$/.test(c) ? c : ""; }
   function flightSeats(e, s) {
-    var air = (e.segments || []).map(function (g) { return g.airline; }).filter(function (a, i, l) { return AL[a] && l.indexOf(a) === i; });
-    if (!air.length) return "";
-    var known = air.filter(function (a) { return SEATMAP[a]; }), names = known.map(function (a) { return AL[a].name; });
-    var links = known.map(function (a) { return '<li><a href="https://www.aerolopa.com/' + SEATMAP[a] + '" target="_blank" rel="noopener">' + esc(T("{0} seat maps on AeroLOPA", "Sitzpläne von {0} bei AeroLOPA", AL[a].name)) + "</a></li>"; });
-    if (known.length < air.length) links.push("<li>" + extLink("https://www.aerolopa.com/airlines", T("All airlines on AeroLOPA", "Alle Airlines bei AeroLOPA")) + "</li>");
+    var raw = e.segments || [], rt = parseRoute(e.route); if (!raw.length) return "";
+    var nos = raw.map(function (g) { return flightNo(g.flight); }).filter(Boolean);
+    var items = raw.map(function (g, i) {
+      var no = flightNo(g.flight), from = g.from || (rt.length === raw.length + 1 ? rt[i] : ""), to = g.to || (rt.length === raw.length + 1 ? rt[i + 1] : ""), dt = g.date || (i ? "" : e.date), leg = from && to ? from + " → " + to : T("Leg {0}", "Teilstrecke {0}", i + 1);
+      var fleet = SEATMAP[g.airline] ? '<a href="https://www.aerolopa.com/' + SEATMAP[g.airline] + '" target="_blank" rel="noopener">' + esc(T("All {0} seat maps", "Alle Sitzpläne von {0}", AL[g.airline].name)) + "</a>" : extLink("https://www.aerolopa.com/airlines", T("All airlines", "Alle Airlines"));
+      return "<li><b>" + esc(leg) + "</b>" + (dt ? " · " + esc(d(dt)) : "") + '<div class="st-n"><input type="text" maxlength="8" autocomplete="off" autocapitalize="characters" data-seatno="' + esc(e.id) + '" data-leg="' + i + '" value="' + esc(no) + '" placeholder="' + T("Flight number, e.g. LH400", "Flugnummer, z. B. LH400") + '" aria-label="' + esc(T("Flight number {0}", "Flugnummer {0}", leg)) + '">' +
+        (no ? '<button type="button" class="mini" data-seatcopy="' + esc(no) + '">' + T("Copy", "Kopieren") + "</button>" : "") + "</div>" +
+        (no ? extLink("https://www.aerolopa.com/", T("Find this flight on AeroLOPA", "Diesen Flug bei AeroLOPA suchen")) + "<br>" : "") + fleet + "</li>";
+    });
     var free = statusOn(s, e.date) && (s.status === "SEN" || s.status === "HON");
-    return '<details class="fl-l fl-s"><summary>' + (names.length ? T("Seat map: {0}", "Sitzplan: {0}", esc(names.join(", "))) : T("Seat map", "Sitzplan")) + "</summary><ul>" + links.join("") + "</ul>" +
-      "<p>" + T("Choose the aircraft type from your booking there, such as A350-900. If there are several versions, compare the rows with the seat map in your booking.", "Wähle dort den Flugzeugtyp aus deiner Buchung, zum Beispiel A350-900. Gibt es mehrere Varianten, vergleiche die Reihen mit dem Sitzplan in deiner Buchung.") + "</p>" +
+    return '<details class="fl-l fl-s" data-seat="' + esc(e.id) + '"' + (SEAT_OPEN[e.id] ? " open" : "") + "><summary>" + (nos.length ? T("Seat map: {0}", "Sitzplan: {0}", esc(nos.join(", "))) : T("Seat map", "Sitzplan")) + "</summary><ul>" + items.join("") + "</ul>" +
+      "<p>" + (nos.length ? T("Enter the flight number and date there under “Find my flight”. You then see the aircraft planned for your flight. This may need a free account.", "Gib dort unter „Find my flight“ Flugnummer und Datum ein. Du siehst dann das Flugzeug, das für deinen Flug geplant ist. Dafür kann ein kostenloses Konto nötig sein.") : T("With the flight number you find the aircraft planned for your flight on AeroLOPA.", "Mit der Flugnummer findest du bei AeroLOPA das Flugzeug, das für deinen Flug geplant ist.")) + "</p>" +
       (free ? "<p>" + T("With your status, advance seat reservation is free, with a few exceptions.", "Mit deinem Status ist die Sitzplatzreservierung kostenlos, mit wenigen Ausnahmen.") + "</p>" : "") +
-      '<p class="note">' + T("AeroLOPA is an independent site. The airline can change the aircraft until departure.", "AeroLOPA ist eine unabhängige Seite. Die Airline kann das Flugzeug bis zum Abflug tauschen.") + "</p></details>";
+      '<p class="note">' + T("AeroLOPA is an independent site. The airline can change the aircraft until departure, so check again shortly before.", "AeroLOPA ist eine unabhängige Seite. Die Airline kann das Flugzeug bis zum Abflug tauschen, schau also kurz vorher noch einmal nach.") + "</p></details>";
   }
 
   // Who may join and what the fare must be
@@ -2319,7 +2328,16 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       var id = ev.target.getAttribute("data-vexp"), x = ev.target.value; if (!id || !x || x < "2020") return;
       mutate(function (s) { s.vouchers.forEach(function (v) { if (v.id === id) v.expires = x; }); });
     });
-    el("log").addEventListener("toggle", function (ev) { var id = ev.target.getAttribute("data-lounge"); if (id) LOUNGE_OPEN[id] = ev.target.open; }, true);
+    el("log").addEventListener("toggle", function (ev) { var id = ev.target.getAttribute("data-lounge"); if (id) LOUNGE_OPEN[id] = ev.target.open; id = ev.target.getAttribute("data-seat"); if (id) SEAT_OPEN[id] = ev.target.open; }, true);
+    el("log").addEventListener("change", function (ev) {
+      var x = ev.target, id = x.getAttribute("data-seatno"), no = flightNo(x.value); if (!id) return;
+      x.setCustomValidity(x.value.trim() && !no ? T("Please enter it like LH400.", "Bitte so eingeben: LH400.") : ""); if (!x.reportValidity()) return;
+      mutate(function (s) { s.entries.forEach(function (e) { var g = e.id === id && e.segments[+x.getAttribute("data-leg")]; if (g) { if (no) g.flight = no; else delete g.flight; } }); });
+    });
+    el("log").addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-seatcopy]"); if (!b) return; var fail = function () { b.textContent = T("Please copy manually", "Bitte manuell kopieren"); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(b.getAttribute("data-seatcopy")).then(function () { b.textContent = T("Copied", "Kopiert"); }, fail); else fail();
+    });
     el("vcList").addEventListener("click", function (ev) {
       var b = ev.target.closest("[data-vc]"); if (!b) return;
       var id = b.getAttribute("data-vid"), del = b.getAttribute("data-vc") === "del", before = JSON.stringify(state);
@@ -2980,7 +2998,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     return { dirs: dirs, hint: v && typeof v.hint === "string" ? v.hint : "", notes: notes };
   }
   function bookingEntry(x) {
-    var segs = x.legs.filter(function (g) { return AL[g.airline]; }).map(function (g) { return { from: g.from, to: g.to, airline: g.airline, region: g.region }; });
+    var segs = x.legs.filter(function (g) { return AL[g.airline]; }).map(function (g) { var o = { from: g.from, to: g.to, airline: g.airline, region: g.region }; if (flightNo(g.flight)) o.flight = flightNo(g.flight); if (g.date) o.date = g.date; return o; });
     var tk = x.ticket || (segs[0] || {}).airline || "LH";
     return { id: uid(), kind: "flight", date: x.date, route: x.route, cabin: x.cabin, segments: segs, ticketAirline: tk, fare: +x.fare || 0, co2: 0, green: x.green, mm: !!AL[tk].qp, milesOverride: null, state: x.date && x.date < today() ? "flown" : "planned" };
   }

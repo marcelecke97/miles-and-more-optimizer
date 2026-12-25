@@ -144,6 +144,8 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
  "ticketAirline":"LH","fare":0,"co2":0,"green":false,"mm":true,"milesOverride":null,"state":"planned"}
 ```
 
+- `flight` and `date` per segment (optional): flight number without space (`"flight":"LH400"`) and local departure date. Take them over if the booking shows them, never guess. The cockpit uses them for the seat map line.
+- AeroLOPA (seat maps) is only linked. Its terms forbid automated access: never open, search or read aerolopa.com for the user, give them the link.
 - `region`: `cont` within one Miles & More region, `inter` between regions.
 - Airline codes: LH, LH-City, LX, OS, SN, EN, OU, LO, AZ, 4Y, EW, LG, WK (with QP) and UA, AC, NH, CA, SQ, TK, TP, TG, SA-OTHER (Points only).
 - `fare`: fare excl. taxes, for a return on one ticket for one direction only. Unknown: 0.
