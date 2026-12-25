@@ -75,19 +75,29 @@ hr { border: 0; border-top: 1px solid var(--line); margin: var(--s4) 0; }
 .bsec { margin: var(--s4) 0 var(--s2); }
 
 /* Rows that open: the whole row is the target */
-details.more > summary, details.panel > summary, .acc > summary, .modal-sec > summary, .lg-i > summary, .fl-l > summary, .fl-b > summary, .st > summary, .flx > summary {
+details.more > summary, details.panel > summary, .modal-sec > summary, .lg-i > summary, .fl-l > summary, .fl-b > summary, .st > summary, .flx > summary {
   cursor: pointer; list-style: none; position: relative; min-height: 44px; padding: 10px 28px 10px 0; font-weight: 500; }
 summary::-webkit-details-marker { display: none; }
-details.more > summary::after, details.panel > summary::after, .acc > summary::after, .modal-sec > summary::after, .lg-i > summary::after, .fl-l > summary::after, .fl-b > summary::after, .st > summary::after, .flx > summary::after {
+details.more > summary::after, details.panel > summary::after, .modal-sec > summary::after, .lg-i > summary::after, .fl-l > summary::after, .fl-b > summary::after, .st > summary::after, .flx > summary::after {
   content: ""; position: absolute; right: 6px; top: 17px; width: 8px; height: 8px; border: solid var(--edge); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); }
 details[open] > summary::after { transform: rotate(225deg) !important; top: 21px !important; }
-details.card { padding: 0; }
-.view > details.card + .card { border-top: 1px solid var(--line); }
-.acc > summary { padding: var(--s4) 28px var(--s4) 0; display: grid; gap: 2px; font-weight: 400; }
-.acc > summary::after { top: 24px; }
-.acc[open] > summary::after { top: 28px !important; }
-.acc[open] { padding-bottom: var(--s5); }
-.acc h2 { font-size: var(--t-m); }
+/* Tools and details at the end of a page: one framed group, one row each, one open at a time */
+.tools h2 { margin-bottom: var(--s3); }
+.rows { border: 1px solid var(--line); border-radius: 16px; overflow: clip; }
+.row + .row { border-top: 1px solid var(--line); }
+.row { scroll-margin-top: var(--s2); }
+.row > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s3); align-items: center; position: relative; min-height: 64px; padding: 10px 44px 10px var(--s4); cursor: pointer; list-style: none; }
+.row > summary:has(.ri) { grid-template-columns: 24px minmax(0, 1fr) auto; }
+.row > summary::after { content: ""; position: absolute; right: 20px; top: calc(50% - 7px); width: 8px; height: 8px; border: solid var(--edge); border-width: 0 1.7px 1.7px 0; transform: rotate(45deg); }
+.row[open] > summary::after { top: calc(50% - 2px) !important; }
+.row > summary:focus-visible { outline-offset: -3px; border-radius: 16px; }
+.ri { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rt b { display: block; font-weight: 600; } .rt small { display: block; font-size: var(--t-s); line-height: 1.4; color: var(--muted); } .rt small:empty { display: none; } .rt .due { color: var(--warn); font-weight: 500; }
+.rn { font-style: normal; color: var(--muted); }
+.rb { padding: var(--s1) var(--s4) var(--s4); }
+.rows.slim { margin: var(--s4) 0; } .rows.slim .row > summary { min-height: 48px; } .rows.slim .rt b { font-weight: 500; }
+details.add > summary { display: inline-flex; align-items: center; margin-top: var(--s2); padding: 0 var(--s4); border-radius: var(--r); background: var(--fill); }
+details.add > summary::after { content: none; } details.add[open] > summary { margin-bottom: var(--s4); }
 details#addPanel > summary { display: inline-flex; padding: 0; margin: var(--s3) 0; }
 details#addPanel > summary::after { content: none; }
 .lg-i > summary small { display: block; font-weight: 400; font-size: var(--t-s); color: var(--muted); }
@@ -200,8 +210,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 .lg-r li, .fl-l li:has(> details) { padding: 0; }
 .bn p, .off-l p { max-width: 72ch; font-size: 14px; color: var(--muted); } .bn .done b { color: var(--good); }
 .off-l .of-n { color: var(--ink); } .off-l li.off { color: var(--muted); }
-.of-h { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .of-h b { margin-right: auto; }
-.vc li { display: flex; flex-wrap: wrap; gap: 6px var(--s2); align-items: center; } .vc li > b { flex: 1 1 180px; } .vc li.off { color: var(--muted); }
+.of-h b { display: block; } .off-l .of-m { font-size: var(--t-s); }
+.vc li > b, .vc li > .note { display: block; } .vc .row-actions { margin-top: var(--s2); } .vc .soon { color: var(--warn); font-weight: 500; } .vc li.off { color: var(--muted); }
 .sh li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); } .sh p { flex-basis: 100%; font-size: 14px; color: var(--muted); }
 .sh li.best b { font-size: var(--t-l); } .sh-card { margin: var(--s3) 0; font-size: 14px; }
 .wish .bar, #wishDash .bar, .xb .bar { margin: 10px 0; } .xb { margin-bottom: var(--s4); }
@@ -219,8 +229,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 .fl-body { padding: 0 0 var(--s4) 64px; } .fl-body > details { border-top: 1px solid var(--line); }
 .fl-b ul { margin: 0 0 var(--s3); padding-left: 18px; font-size: 14px; } .fl-l .note { margin: var(--s2) 0; } .fl-l li p { margin-top: 2px; font-size: 14px; }
 .fl .acts { display: flex; flex-wrap: wrap; gap: var(--s2); padding-top: var(--s3); border-top: 1px solid var(--line); }
-.st-n { margin: var(--s2) 0; } .arch { border-top: 1px solid var(--line); margin-top: var(--s3); }
-.arch summary h2 { font-size: var(--t-m); font-weight: 500; }
+.st-n { margin: var(--s2) 0; }
 
 /* Forms in steps */
 .fsteps { list-style: none; counter-reset: fs; margin: 0; padding: 0; display: grid; gap: var(--s5); }
@@ -234,10 +243,9 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 .gm button { display: block; padding: 10px var(--s4); text-align: left; white-space: normal; background: var(--fill); color: var(--ink); }
 .incl { margin: var(--s3) 0; display: grid; gap: 6px; justify-items: start; font-size: 14px; }
 .lvfilter { display: grid; gap: var(--s3); margin: var(--s2) 0 var(--s4); }
-.lvlist { display: grid; gap: 0 var(--s6); grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
-.lv { display: grid; gap: var(--s2); align-content: start; padding: var(--s4) 0; border-top: 1px solid var(--line); } .lv.off { opacity: .7; }
-.lv-h, .lv-f { display: flex; justify-content: space-between; gap: var(--s2); align-items: center; } .lv-h { align-items: baseline; } .lv-t { font-weight: 600; } .lv-w, .lv-m { font-size: 14px; } .lv-w { color: var(--muted); }
-.lv-m { display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--s3); } .lv-m b { display: block; font-size: var(--t-s); font-weight: 400; color: var(--muted); }
+.lv-m { display: grid; grid-template-columns: 1fr 1fr; gap: 6px var(--s3); margin: var(--s3) 0; font-size: 14px; } .lv-m b { display: block; font-size: var(--t-s); font-weight: 400; color: var(--muted); }
+.lv-f { display: flex; flex-wrap: wrap; gap: 6px var(--s2); align-items: center; margin-bottom: var(--s4); font-size: 14px; }
+.lv-off { opacity: .7; } .tickbtn.on i { border-color: var(--good); background: var(--good); color: var(--bg); } #lvAll { width: 100%; margin-top: var(--s3); }
 .stars { color: var(--ink); font-size: var(--t-s); letter-spacing: 1px; white-space: nowrap; } .stars .o { color: var(--line); }
 
 /* Credit card */
@@ -366,11 +374,12 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
         <section class="card" id="wishDash" hidden></section>
 
           <section class="card" id="benCard" aria-labelledby="h-ben">
-            <div class="card-h"><h2 id="h-ben">My benefits</h2><span class="card-sub" id="benSub"></span></div>
+            <div class="card-h"><h2 id="h-ben">My benefits</h2></div>
             <div id="benExtra"></div>
-            <h3 class="bsec">Vouchers</h3>
+            <div class="rows">
+            <details class="row" name="ben" id="benVc"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3.5a1.5 1.5 0 0 0 0 3V17H4v-3.5a1.5 1.5 0 0 0 0-3zM14 7.5v9"/></svg><span class="rt"><b>Vouchers</b><small id="vcSub"></small></span><i class="rn" id="vcN"></i></summary><div class="rb">
             <div id="vcList"></div>
-            <details class="more" id="vcAdd"><summary>+ Add a voucher</summary>
+            <details class="more add" id="vcAdd"><summary>+ Add a voucher</summary>
               <form id="vcForm" novalidate>
                 <div class="fields">
                   <label for="vcType">Type<select id="vcType"></select></label>
@@ -382,8 +391,10 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
                 <div class="row-actions"><button type="submit">Save voucher</button></div>
               </form>
             </details>
-            <details class="more" id="benStatus"><summary id="benStatusT"></summary><ul class="bn" id="benStatusL"></ul></details>
-            <details class="more" id="benCardD"><summary id="benCardT"></summary><ul class="bn" id="benCardL"></ul></details>
+            </div></details>
+            <details class="row" name="ben" id="benStatus"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.7-4 3.7 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.7 5.4-.7z"/></svg><span class="rt"><b>Status benefits</b><small id="benStatusT"></small></span><i class="rn" id="benStatusN"></i></summary><div class="rb"><ul class="bn" id="benStatusL"></ul></div></details>
+            <details class="row" name="ben" id="benCardD"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h4"/></svg><span class="rt"><b>Card benefits</b><small id="benCardT"></small></span><i class="rn" id="benCardN"></i></summary><div class="rb"><ul class="bn" id="benCardL"></ul></div></details>
+            </div>
           </section>
         </div></div>
 
@@ -397,8 +408,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           <details class="more" id="stepsMore" hidden><summary id="stepsMoreT"></summary><ol class="steplist" id="stepListMore"></ol></details>
           <details class="more" id="stepsLater" hidden><summary id="stepsLaterT"></summary><ul class="steplist plain" id="stepListLater"></ul></details>
         </section>
-        <details class="card tool acc" id="t-shop">
-          <summary><h2 id="h-shop">Purchase check</h2><span class="card-sub">Before you buy: which way earns the most miles?</span></summary>
+        <section class="card tools"><h2>Tools</h2><div class="rows">
+        <details class="row" name="do" id="t-shop"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span class="rt"><b>Purchase check</b><small>More miles when you shop</small></span></summary><div class="rb">
           <form id="shForm">
             <div class="fields">
               <label for="shQ">What are you buying?<input id="shQ" placeholder="hotel, Amazon, rental car" maxlength="60" autocomplete="off"></label>
@@ -407,9 +418,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           </form>
           <div class="chips" id="shCats" style="margin-top:10px"></div>
           <div class="tool-out" id="shOut" aria-live="polite"></div>
-        </details>
-        <details class="card acc" id="t-check">
-          <summary><h2 id="h-check">Monthly check</h2><span class="card-sub" id="chkSub"></span></summary>
+        </div></details>
+        <details class="row" name="do" id="t-check"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4"/></svg><span class="rt"><b>Monthly check</b><small id="chkSub"></small></span></summary><div class="rb">
           <ul class="chk" id="chkSum" hidden></ul>
           <h3 class="bsec">Current offers</h3>
           <p class="note" id="offNote"></p>
@@ -420,26 +430,24 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
             <textarea class="ask" id="chkText" readonly aria-label="Text for Claude" rows="5"></textarea>
             <div class="row-actions"><button type="button" id="chkCopy">Copy text</button></div>
           </details>
-        </details>
-        <details class="card acc" id="ccMore"><summary><h2 id="h-ccpath">Your credit card</h2><span class="card-sub">Miles exchange and the right card for you</span></summary>
+        </div></details>
+        <details class="row" name="do" id="ccMore"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15.5h4"/></svg><span class="rt"><b>Credit card</b><small id="ccSub"></small></span></summary><div class="rb">
             <div id="ccExch"></div>
             <ol class="ccpath" id="ccPath"></ol>
-          </details>
-        <details class="card acc" id="lvMore"><summary><h2 id="h-all">Look up all actions</h2><span class="card-sub">Every rated way to earn, save and redeem</span></summary>
+        </div></details>
+        <details class="row" name="do" id="lvMore"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></svg><span class="rt"><b>All tips</b><small id="lvSub"></small></span></summary><div class="rb">
       <div class="lvfilter" role="group" aria-label="Filter">
         <div class="chips" id="lvCats"></div>
         <div class="row-actions">
-          <label for="lvMin" class="inline"><span>Rating</span><select id="lvMin"><option value="1">all</option><option value="3">★★★ and up</option><option value="4">★★★★ and up</option><option value="5">★★★★★ only</option></select></label>
+          <label for="lvSort" class="inline"><span>Sort by</span><select id="lvSort"><option value="rating">Benefit</option><option value="effort">Effort</option></select></label>
           <label class="check" for="lvFit"><input type="checkbox" id="lvFit" checked> only matching</label>
-          <label for="lvSort" class="inline"><span>Sort by</span><select id="lvSort"><option value="rating">Rating</option><option value="effort">Effort</option><option value="cat">Category</option></select></label>
         </div>
       </div>
-      <div class="lvlist" id="lvList"></div>
-      <details class="panel arch" id="lvArchive">
-        <summary><h2 id="lvArchiveTitle">Completed</h2></summary>
-        <div class="lvlist" id="lvDone"></div>
-      </details>
-      </details>
+      <ol class="steplist" id="lvList"></ol>
+      <button type="button" class="sec" id="lvAll" hidden></button>
+      <details class="more" id="lvArchive"><summary id="lvArchiveTitle"></summary><ul class="steplist" id="lvDone"></ul></details>
+        </div></details>
+        </div></section>
       </section>
       <section class="view" data-view="fly" id="view-fly" hidden>
         <section class="card tool" id="t-wish" aria-labelledby="h-wish">
@@ -460,8 +468,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           </form>
           <div class="tool-out" id="wishOut"></div>
         </section>
-        <details class="card tool acc" id="t-award">
-          <summary><h2>Search award flights</h2><span class="card-sub">Find free seats for miles, up to 60 days ahead</span></summary>
+        <section class="card tools"><h2>Tools</h2><div class="rows">
+        <details class="row" name="fly" id="t-award"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span class="rt"><b>Search award flights</b><small>Free seats up to 60 days ahead</small></span></summary><div class="rb">
           <div class="fields">
             <label for="taFrom">From<input id="taFrom" value="FRA" maxlength="40" autocapitalize="characters"></label>
             <label for="taTo">To<input id="taTo" placeholder="JFK, NRT" maxlength="40" autocapitalize="characters"></label>
@@ -472,9 +480,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           </div>
           <div class="row-actions" style="margin-top:10px"><button type="button" id="taGo">Search</button><span class="note">Separate several airports with commas. Miles &amp; More awards only.</span></div>
           <div class="tool-out" id="taOut"></div>
-        </details>
-        <details class="card tool acc" id="t-cash">
-          <summary><h2>Miles or cash?</h2><span class="card-sub">Check whether an award is worth it</span></summary>
+        </div></details>
+        <details class="row" name="fly" id="t-cash"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg><span class="rt"><b>Miles or cash?</b><small>What your miles are worth</small></span></summary><div class="rb">
           <div class="fields">
             <label for="tcCash">Cash price (€)<input type="number" id="tcCash" min="0" inputmode="decimal" placeholder="2900"></label>
             <label for="tcMiles">Miles price<input type="number" id="tcMiles" min="0" inputmode="numeric" placeholder="70000"></label>
@@ -482,14 +489,14 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
             <label for="tcFare"><span>Fare excl. taxes (€) <button type="button" class="tip" data-tip="For the miles you miss out on when paying cash. Leave empty and I use 70% of the cash price.">i</button></span><input type="number" id="tcFare" min="0" inputmode="decimal" placeholder="optional"></label>
           </div>
           <div class="tool-out" id="tcOut"></div>
-        </details>
-        <details class="card tool acc" id="t-book">
-          <summary><h2>Paying cash: which connection?</h2><span class="card-sub">Compare Points, QP and miles</span></summary>
-          <p class="note">Compare up to three connections. Enter the route with all stops, e.g. HAM-MUC-JFK. Airline means the operating carrier.</p>
+        </div></details>
+        <details class="row" name="fly" id="t-book"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/></svg><span class="rt"><b>Compare connections</b><small>Which one earns the most Points</small></span></summary><div class="rb">
+          <p class="note">Enter up to three routes with all stops. Airline means the one that operates the flight.</p>
           <div class="bopts" id="tbOpts"></div>
           <div class="row-actions"><label for="tbCabin" class="inline"><span>Cabin</span><select id="tbCabin"><option value="Y">Economy</option><option value="W">Premium Economy</option><option value="J">Business</option><option value="F">First</option></select></label><label for="tbCo2" class="inline"><span>CO₂ package</span><select id="tbCo2"><option value="0">without</option><option value="40">+40 %</option><option value="80">+80 %</option></select></label></div>
           <div class="tool-out" id="tbOut"></div>
-        </details>
+        </div></details>
+        </div></section>
       </section>
       <section class="view" data-view="trav" id="view-trav" hidden>
         <section class="card" aria-labelledby="h-fl" id="flBook">
@@ -562,10 +569,9 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           <div class="row-actions"><button type="submit">Save entry</button></div>
         </form>
       </details>
-      <details class="panel arch" id="flArchive"><summary><h2 id="flArchTitle">Archive</h2></summary><p class="note">Credited entries. “Restore” takes the values back out of your balance.</p><div class="flights" id="logArch"></div></details>
     </section>
-        <details class="card tool acc" id="t-lounge">
-          <summary><h2 id="h-lounge">Lounge search</h2><span class="card-sub">Where may you go in, and where is it?</span></summary>
+        <section class="card tools"><h2>More</h2><div class="rows">
+        <details class="row" name="trav" id="t-lounge"><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M4 11.5a2 2 0 0 1 4 0V14h8v-2.5a2 2 0 0 1 4 0V18H4zM6 18v2M18 18v2"/></svg><span class="rt"><b>Lounge search</b><small>Where you can go in</small></span></summary><div class="rb">
           <form id="lgForm">
             <div class="fields">
               <label for="lgAt">Airport<input id="lgAt" list="lgPlaces" placeholder="Hamburg or HAM" maxlength="60" autocomplete="off"></label>
@@ -578,7 +584,9 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
             </div><p class="note" style="margin-top:8px">Your status comes from your profile. Airline means the operating carrier.</p></details>
           </form>
           <div class="tool-out" id="lgOut" aria-live="polite"></div>
-        </details>
+        </div></details>
+        <details class="row" name="trav" id="flArchive" hidden><summary><svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM5.5 9v10h13V9M10 13h4"/></svg><span class="rt"><b>Archive</b><small>Already in your balance</small></span><i class="rn" id="flArchN"></i></summary><div class="rb"><div class="flights" id="logArch"></div></div></details>
+        </div></section>
       </section>
     </div>
 
@@ -669,7 +677,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
           <div class="card-h"><h2>What this cockpit does</h2><span class="card-sub">and what you can ask Claude</span></div>
           <div class="feat">
             <div><span class="f-ic c1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Overview</b><span>Status, Points and QP against your target, miles and credit card. Forecast to 31/12 with planned flights.</span><code>“Will I make my status this year?”</code></div>
-            <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Optimise</b><span>One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.</span><code>“What else can I optimise?”</code></div>
+            <div><span class="f-ic c2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Optimise</b><span>One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions under “All tips”.</span><code>“What else can I optimise?”</code></div>
             <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Book</b><span>Set a trip goal, search awards, compare miles and cash and find the best connection for Points.</span><code>“I need to go to Milan. What should I book?”</code></div>
             <div><span class="f-ic c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-8-6 12-3-5z"/></svg></span><b>Trips</b><span>Your flights with benefits, lounges and seat maps, plus the lounge search for any airport on the list.</span><code>“Which lounge can I use in Zurich?”</code></div>
             <div><span class="f-ic c6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H5.2L4 17.5z"/></svg></span><b>Update your balance</b><span>Under “Profile &amp; balance” via screenshot, by hand or with Claude.</span><code>/mmsetup</code></div>
@@ -821,7 +829,6 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   var STATIC_DE = {
 "Lounge search": "Lounge-Suche",
 "Airport": "Flughafen",
-"Where may you go in, and where is it?": "Wo darfst du rein und wo ist sie?",
 "Hamburg or HAM": "Hamburg oder HAM",
 "Next flight goes": "Weiterflug",
 "anywhere": "egal wohin",
@@ -829,7 +836,20 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "outside Schengen": "außerhalb Schengen",
 "Your status comes from your profile. Airline means the operating carrier.": "Dein Status kommt aus deinem Profil. Airline heißt: wer die Maschine fliegt.",
 "Purchase check": "Einkaufs-Check",
-"Before you buy: which way earns the most miles?": "Vor dem Kauf: Welcher Weg bringt die meisten Meilen?",
+"Already in your balance": "Schon im Kontostand",
+"Where you can go in": "Wo du rein darfst",
+"Enter up to three routes with all stops. Airline means the one that operates the flight.": "Bis zu drei Strecken mit allen Umstiegen eintragen. Airline ist die, die den Flug durchführt.",
+"Which one earns the most Points": "Welche die meisten Points bringt",
+"Compare connections": "Verbindungen vergleichen",
+"What your miles are worth": "Was deine Meilen wert sind",
+"Free seats up to 60 days ahead": "Freie Plätze, 60 Tage voraus",
+"Card benefits": "Kartenvorteile",
+"Status benefits": "Statusvorteile",
+"Benefit": "Nutzen",
+"More": "Mehr",
+"Tools": "Werkzeuge",
+"All tips": "Alle Tipps",
+"More miles when you shop": "Mehr Meilen beim Einkaufen",
 "What are you buying?": "Was willst du kaufen?",
 "hotel, Amazon, rental car": "Hotel, Amazon, Mietwagen",
 "Amount (€)": "Betrag (€)",
@@ -852,15 +872,10 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "Language": "Sprache",
 "Account": "Konto",
 "Open": "Öffnen",
-"Miles exchange and the right card for you": "Kartentausch und die passende Karte",
-"Every rated way to earn, save and redeem": "Alle bewerteten Wege zum Sammeln, Sparen und Einlösen",
 "Miles buy flights. Points earn status.": "Meilen zahlen Flüge. Points bringen Status.",
 "Points and QP reset to zero every 1 January. The basics below are as of 15/11/2026.": "Points und QP starten jedes Jahr am 1. Januar bei null. Regeln Stand 15.11.2026.",
 "Book": "Buchen",
 "Trips": "Reisen",
-"Find free seats for miles, up to 60 days ahead": "Freie Plätze für Meilen finden, bis 60 Tage im Voraus",
-"Check whether an award is worth it": "Prüfen, ob sich die Prämie lohnt",
-"Compare Points, QP and miles": "Points, QP und Meilen vergleichen",
 "Data as of": "Datenstand",
 "No data yet": "Noch keine Daten",
 "Storage:": "Speicher:",
@@ -886,18 +901,10 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "Your next step": "Dein nächster Schritt",
 "Your next steps": "Deine nächsten Schritte",
 "sorted by benefit and deadline": "sortiert nach Nutzen und Frist",
-"Your credit card": "Deine Kreditkarte",
-"Look up all actions": "Alle Hebel nachschlagen",
-"Rating": "Bewertung",
 "all": "alle",
-"★★★ and up": "ab ★★★",
-"★★★★ and up": "ab ★★★★",
-"★★★★★ only": "nur ★★★★★",
 "only matching": "nur passende",
 "Sort by": "Sortierung",
 "Effort": "Aufwand",
-"Category": "Kategorie",
-"Completed": "Erledigt",
 "Search award flights": "Prämienflug suchen",
 "From": "Von",
 "To": "Nach",
@@ -913,8 +920,6 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "Miles price": "Meilenpreis",
 "Award surcharges (€)": "Zuzahlung bei Prämie (€)",
 "Fare excl. taxes (€)": "Flugpreis ohne Steuern (€)",
-"Paying cash: which connection?": "Bar buchen: welche Verbindung?",
-"Compare up to three connections. Enter the route with all stops, e.g. HAM-MUC-JFK. Airline means the operating carrier.": "Bis zu drei Verbindungen vergleichen. Strecke mit allen Umstiegen, z. B. HAM-MUC-JFK. Airline ist die durchführende.",
 "CO₂ package": "CO₂-Paket",
 "without": "ohne",
 "My flights": "Meine Flüge",
@@ -960,7 +965,6 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "Note": "Notiz",
 "Save entry": "Eintrag speichern",
 "Archive": "Archiv",
-"Credited entries. “Restore” takes the values back out of your balance.": "Gutgeschriebene Einträge. „Zurückholen“ nimmt die Werte wieder aus dem Kontostand.",
 "Help": "Hilfe",
 "only from Lufthansa Group and Miles & More airlines": "nur von Lufthansa Group und Miles & More Airlines",
 "Status thresholds": "Status-Schwellen",
@@ -1027,7 +1031,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "and what you can ask Claude": "und was du Claude fragen kannst",
 "Status, Points and QP against your target, miles and credit card. Forecast to 31/12 with planned flights.": "Status, Points und QP mit Ziel, Meilen und Kreditkarte. Prognose bis 31.12. mit geplanten Flügen.",
 "“Will I make my status this year?”": "„Reicht es dieses Jahr für meinen Status?“",
-"One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions behind “Look up all actions”.": "Eine Liste mit konkreten nächsten Schritten aus deinen Zahlen, sortiert nach Nutzen und Frist. Alle 57 Hebel hinter „Alle Hebel nachschlagen“.",
+"One list of concrete next steps from your own figures, sorted by benefit and deadline. All 57 actions under “All tips”.": "Eine Liste mit konkreten nächsten Schritten aus deinen Zahlen, sortiert nach Nutzen und Frist. Alle 57 Wege unter „Alle Tipps“.",
 "“What else can I optimise?”": "„Was kann ich noch optimieren?“",
 "Set a trip goal, search awards, compare miles and cash and find the best connection for Points.": "Wunschreise festlegen, Prämie suchen, Meilen oder bar vergleichen und die beste Verbindung für Points finden.",
 "Your flights with benefits, lounges and seat maps, plus the lounge search for any airport on the list.": "Deine Flüge mit Vorteilen, Lounges und Sitzplänen, dazu die Lounge-Suche für alle Flughäfen der Liste.",
@@ -1329,7 +1333,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     if (exchOK) {
       var dots = ""; for (var i = 0; i < 5; i++) dots += '<i class="' + (i < used ? "used" : (i < used + possible ? "ready" : "")) + '"></i>';
       var need = Math.max(0, 5000 - (cm % 5000 || (possible ? 5000 : cm)));
-      el("ccExch").innerHTML = '<div class="exch"><div class="exch-h"><b>' + T("Miles exchange {0}", "Kartentausch {0}", s.year) + '</b><span>' + T("{0} of 5 packages used", "{0} von 5 Paketen genutzt", used) + "</span></div><div class=\"exch-dots\">" + dots + '</div><div class="note">' + T("Per 5,000 card miles = 20 Points + 20 QP. ", "Je 5.000 Kartenmeilen = 20 Points + 20 QP. ") + (used ? T("Only one exchange per calendar year. Available again from 1 January.", "Nur ein Tausch pro Kalenderjahr. Ab 1. Januar wieder möglich.") : T("Only one exchange per calendar year, up to 5 packages at once. ", "Nur ein Tausch pro Kalenderjahr, bis 5 Pakete auf einmal. ") + (possible ? "" : T("{0} more card miles to the first package, roughly {1} of spend.", "Noch {0} Kartenmeilen bis zum ersten Paket, rund {1} Umsatz.", n(5000 - cm), eur((5000 - cm) * (k === "gold_business" ? 1 : 2)))))+ "</div></div>";
+      el("ccExch").innerHTML = '<div class="exch"><div class="exch-h"><b>' + T("Miles exchange {0}", "Kartentausch {0}", s.year) + '</b><span>' + T("{0} of 5 used", "{0} von 5 genutzt", used) + "</span></div><div class=\"exch-dots\">" + dots + '</div><div class="note">' + T("Per 5,000 card miles = 20 Points + 20 QP. ", "Je 5.000 Kartenmeilen = 20 Points + 20 QP. ") + (used ? T("Only one exchange per calendar year. Available again from 1 January.", "Nur ein Tausch pro Kalenderjahr. Ab 1. Januar wieder möglich.") : T("Only one exchange per calendar year, up to 5 packages at once. ", "Nur ein Tausch pro Kalenderjahr, bis 5 Pakete auf einmal. ") + (possible ? "" : T("{0} more card miles to the first package, roughly {1} of spend.", "Noch {0} Kartenmeilen bis zum ersten Paket, rund {1} Umsatz.", n(5000 - cm), eur((5000 - cm) * (k === "gold_business" ? 1 : 2)))))+ "</div></div>";
     } else el("ccExch").innerHTML = "";
     // path
     var steps = [];
@@ -1349,6 +1353,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
       step("HON", "HON Circle Card", [T("needs HON Circle", "braucht HON Circle"), "maybe"], "", T("With 6,000 HON Circle Points in a year.", "Mit 6.000 HON Circle Points im Jahr."));
     }
     el("ccPath").innerHTML = steps.join("");
+    el("ccSub").textContent = possible ? T(possible === 1 ? "1 exchange package ready" : "{0} exchange packages ready", possible === 1 ? "1 Tauschpaket bereit" : "{0} Tauschpakete bereit", possible) : k === "none" ? T("Which card suits you", "Welche Karte zu dir passt") : esc(vn(v));
   }
 
   var LEV = []; try { LEV = JSON.parse(document.getElementById("levers-data").textContent).levers || []; } catch (e) {}
@@ -1359,9 +1364,10 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   function lt(l, f) { return LANG === "de" && l.de && l.de[f] ? l.de[f] : l[f]; }
   function lfreq(f) { return LANG === "de" ? (LV_FREQ[f] || f) : f; }
   function leff(f) { return pr(LV_EFF[f] || [f, f]); }
-  var lvUi = { cat: "all", min: 1, fit: true, sort: "rating" };
+  var lvUi = { cat: "all", fit: true, sort: "rating" };
   try { Object.assign(lvUi, JSON.parse(localStorage.getItem("mm-lv-ui") || "{}")); } catch (e) {}
   if (!LV_CATS[lvUi.cat]) lvUi.cat = "all";
+  if (lvUi.sort !== "effort") lvUi.sort = "rating";
   function lvDone(l, s) {
     var dt = s.levers && s.levers.done[l.id]; if (!dt) return null;
     if (l.freq === "yearly" && dt.slice(0, 4) !== String(s.year)) return null;
@@ -1379,43 +1385,38 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   }
   var EFF = { low: 1, medium: 2, high: 3 };
   function stars(k) { var h = ""; for (var i = 1; i <= 5; i++) h += i <= k ? "★" : '<span class="o">★</span>'; return '<span class="stars" aria-label="' + T("{0} of 5", "{0} von 5", k) + '">' + h + "</span>"; }
-  function lvCard(l, s, fit, done) {
-    var tags = "";
-    if (done) tags += '<span class="pill ok">' + T("done {0}", "erledigt {0}", esc(d(done))) + "</span>";
-    else if (fit.expired) tags += '<span class="pill warn">' + T("expired", "abgelaufen") + '</span>';
-    else if (!fit.ok) tags += '<span class="pill">' + esc(fit.why.join(", ")) + "</span>";
-    else tags += '<span class="pill info">' + T("fits", "passt") + '</span>';
-    if (l.confidence && l.confidence !== "VERIFIED") tags += '<span class="pill warn" title="' + T("Single source or conflicting information", "Angabe aus einer Quelle oder widersprüchlich") + '">' + T("please check", "bitte prüfen") + '</span>';
-    var of = done ? null : offerFor(l.id); if (of && offerLive(of) && offerLight(of)) tags += lightPill(of);
-    if (l.until && !fit.expired) tags += '<span class="pill">' + T("until {0}", "bis {0}", esc(d(l.until))) + "</span>";
-    return '<div class="lv' + (!done && !fit.ok ? " off" : "") + '"><div class="lv-h"><div class="lv-t">' + esc(lt(l, "title")) + "</div>" + stars(l.rating) + "</div>" +
-      '<div class="lv-w">' + esc(lt(l, "what")) + "</div>" +
-      '<div class="lv-m"><div><b>' + T("Gain", "Bringt") + "</b>" + esc(lt(l, "gain")) + "</div><div><b>" + T("Cost", "Kostet") + "</b>" + esc(lt(l, "cost")) + "</div><div><b>" + T("Effort", "Aufwand") + "</b>" + esc(leff(l.effort)) + "</div><div><b>" + T("How often", "Wie oft") + "</b>" + esc(lfreq(l.freq)) + "</div></div>" +
-      '<div class="tagrow">' + tags + "</div>" +
-      '<div class="lv-f"><label class="check" for="lvc_' + l.id + '"><input type="checkbox" id="lvc_' + l.id + '" data-lv="' + l.id + '"' + (done ? " checked" : "") + "> " + (l.freq === "yearly" ? T("done this year", "dieses Jahr erledigt") : T("done", "erledigt")) + "</label>" +
-      '<a href="' + esc(l.source) + '" target="_blank" rel="noopener">' + T("Source", "Quelle") + '</a></div></div>';
+  var LV_OPEN = {}, lvAll = false; // tip id -> row opened by the user, whole list shown
+  // A tip looks and works like a step: the circle ticks it off, the row opens the details
+  function lvRow(l, s, fit, done) {
+    var of = done ? null : offerFor(l.id), t = done ? T("Not done after all", "Doch nicht erledigt") : l.freq === "yearly" ? T("Done this year", "Dieses Jahr erledigt") : T("Done", "Erledigt"), tags = "";
+    if (!done && !fit.ok) tags += '<span class="pill">' + (fit.expired ? T("expired", "abgelaufen") : esc(fit.why.join(", "))) + "</span>";
+    if (l.confidence && l.confidence !== "VERIFIED") tags += '<span class="pill warn" title="' + T("Single source or conflicting information", "Angabe aus einer Quelle oder widersprüchlich") + '">' + T("please check", "bitte prüfen") + "</span>";
+    if (of && offerLive(of) && offerLight(of)) tags += lightPill(of);
+    var sub = done ? T("done on {0}", "erledigt am {0}", esc(d(done))) : "<b>" + esc(lt(l, "gain")) + "</b>" + (l.until && !fit.expired ? " · " + T("until {0}", "bis {0}", esc(d(l.until))) : "");
+    return "<li" + (!done && !fit.ok ? ' class="lv-off"' : "") + '><button type="button" class="tickbtn' + (done ? " on" : "") + '" data-lv="' + l.id + '" aria-pressed="' + !!done + '" aria-label="' + esc(t + ": " + lt(l, "title")) + '" title="' + esc(t) + '"><i>' + CHECK + "</i></button>" +
+      '<details class="st" data-tip-id="' + l.id + '"' + (LV_OPEN[l.id] ? " open" : "") + "><summary>" + esc(lt(l, "title")) + '<span class="st-g">' + sub + '</span></summary><p class="st-w">' + esc(lt(l, "what")) + "</p>" +
+      '<div class="lv-m"><div><b>' + T("Benefit", "Nutzen") + "</b>" + stars(l.rating) + "</div><div><b>" + T("Effort", "Aufwand") + "</b>" + esc(leff(l.effort)) + "</div><div><b>" + T("Cost", "Kostet") + "</b>" + esc(lt(l, "cost")) + "</div><div><b>" + T("How often", "Wie oft") + "</b>" + esc(lfreq(l.freq)) + "</div></div>" +
+      '<div class="lv-f">' + tags + extLink(l.source, T("Source", "Quelle")) + "</div></details></li>";
   }
   function renderLevers2(s, fc) {
-    if (!LEV.length) { el("allLevers").hidden = true; return; }
-    var open = [], doneL = [], per = {};
+    if (!LEV.length) { el("lvMore").hidden = true; return; }
+    var open = [], doneL = [], fits = 0;
     LEV.forEach(function (l) {
       var fit = lvFit(l, s, fc), dn = lvDone(l, s);
-      per[l.cat] = per[l.cat] || { open: 0, done: 0 };
-      if (dn) { doneL.push([l, fit, dn]); per[l.cat].done++; return; }
-      if (fit.ok) per[l.cat].open++;
-      if (lvUi.cat !== "all" && l.cat !== lvUi.cat) return;
-      if (l.rating < lvUi.min) return;
-      if (lvUi.fit && !fit.ok) return;
-      open.push([l, fit, null]);
+      if (dn) { doneL.push([l, fit, dn]); return; }
+      if (fit.ok) fits++;
+      if ((lvUi.cat === "all" || l.cat === lvUi.cat) && (fit.ok || !lvUi.fit)) open.push([l, fit, null]);
     });
-    var srt = { rating: function (a, b) { return b[0].rating - a[0].rating || EFF[a[0].effort] - EFF[b[0].effort]; }, effort: function (a, b) { return EFF[a[0].effort] - EFF[b[0].effort] || b[0].rating - a[0].rating; }, cat: function (a, b) { return a[0].cat.localeCompare(b[0].cat) || b[0].rating - a[0].rating; } }[lvUi.sort];
+    var srt = { rating: function (a, b) { return b[0].rating - a[0].rating || EFF[a[0].effort] - EFF[b[0].effort]; }, effort: function (a, b) { return EFF[a[0].effort] - EFF[b[0].effort] || b[0].rating - a[0].rating; } }[lvUi.sort];
     open.sort(srt);
+    el("lvSub").textContent = T("{0} that fit you", "{0} passen zu dir", fits);
     el("lvCats").innerHTML = Object.keys(LV_CATS).map(function (k) { return '<button type="button" class="chipbtn" data-cat="' + k + '" aria-pressed="' + (lvUi.cat === k) + '">' + pr(LV_CATS[k]) + "</button>"; }).join("");
-    el("lvMin").value = String(lvUi.min); el("lvFit").checked = !!lvUi.fit; el("lvSort").value = lvUi.sort;
-    el("lvList").innerHTML = open.length ? open.map(function (x) { return lvCard(x[0], s, x[1], null); }).join("") : '<p class="empty">' + T("No open actions for this filter.", "Keine offenen Hebel für diesen Filter.") + '</p>';
+    el("lvFit").checked = !!lvUi.fit; el("lvSort").value = lvUi.sort;
+    el("lvList").innerHTML = (lvAll ? open : open.slice(0, 10)).map(function (x) { return lvRow(x[0], s, x[1], null); }).join("") || '<li class="empty">' + T("No open tips for this filter.", "Keine offenen Tipps für diesen Filter.") + "</li>";
+    el("lvAll").hidden = lvAll || open.length <= 10; el("lvAll").textContent = T("Show all {0}", "Alle {0} anzeigen", open.length);
     doneL.sort(function (a, b) { return b[2].localeCompare(a[2]); });
-    el("lvArchiveTitle").textContent = T("Done ({0})", "Erledigt ({0})", doneL.length);
-    el("lvDone").innerHTML = doneL.length ? doneL.map(function (x) { return lvCard(x[0], s, x[1], x[2]); }).join("") : '<p class="empty">' + T("Nothing ticked off yet.", "Noch nichts abgehakt.") + '</p>';
+    el("lvArchive").hidden = !doneL.length; el("lvArchiveTitle").textContent = T("Done ({0})", "Erledigt ({0})", doneL.length);
+    el("lvDone").innerHTML = doneL.map(function (x) { return lvRow(x[0], s, x[1], x[2]); }).join("");
   }
 
   // ---------- Monthly check and offers ----------
@@ -1457,8 +1458,8 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   }
   function offerLi(o) {
     var on = offerLive(o);
-    return "<li" + (on ? "" : ' class="off"') + '><div class="of-h"><b>' + esc(lt(o, "title")) + "</b>" + (on ? lightPill(o) : "") + '<span class="pill">' + (on ? T("until {0}", "bis {0}", d(o.until)) : T("ended {0}", "beendet {0}", d(o.until))) + "</span></div>" +
-      '<p class="of-n">' + (on ? "" : T("Last: ", "Zuletzt: ")) + esc(lt(o, "now")) + "</p><p>" + esc(lt(o, "compare")) + "</p><p>" + esc(lt(o, "advice")) + " " + extLink(o.source, T("Source", "Quelle")) + "</p></li>";
+    return '<li class="of-h' + (on ? "" : " off") + '"><b>' + esc(lt(o, "title")) + '</b><p class="of-m">' + (on ? T("until {0}", "bis {0}", d(o.until)) : T("ended {0}", "beendet {0}", d(o.until))) + '</p><p class="of-n">' + (on ? "" : T("Last: ", "Zuletzt: ")) + esc(lt(o, "now")) + (on ? " " + lightPill(o) : "") + "</p><p>" + esc(lt(o, on ? "advice" : "compare")) + " " + extLink(o.source, T("Source", "Quelle")) + "</p>" +
+      (on ? '<p>' + esc(lt(o, "compare")) + "</p>" : "") + "</li>";
   }
   function checkPrompt() {
     return T("Set up a scheduled task: on the 1st of every month at 8 am, run my Miles & More monthly check with the mm-status skill. Read my cockpit, check the current offers and save the result as the monthly check in my cockpit. Change nothing else. Answer in English.",
@@ -1476,16 +1477,16 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
       done: [T("Got it", "Verstanden"), markDone("mcheck-" + CHK.date)], cta: [T("To the monthly check", "Zum Monats-Check"), openCheck] }];
   }
   function renderCheck(s) {
-    el("chkSub").textContent = CHK ? T("last on {0}", "zuletzt am {0}", d(CHK.date)) : T("what changed, what is next", "was neu ist, was ansteht");
     var lines = CHK && Array.isArray(CHK.summary) ? CHK.summary.slice(0, 4).map(function (x) { return typeof x === "string" ? x : x && (LANG === "de" ? x.de || x.en : x.en || x.de); }).filter(Boolean) : [];
     el("chkSum").hidden = !lines.length; el("chkSum").innerHTML = lines.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
     var order = { good: 0, usual: 1, "": 2, weak: 3 }, main = [], rest = [];
     OFF.offers.forEach(function (o) { (offerLive(o) && offerFits(o, s) ? main : rest).push(o); });
     main.sort(function (a, b) { return order[offerLight(a)] - order[offerLight(b)]; });
+    el("chkSub").textContent = (main.length ? T(main.length === 1 ? "1 offer for you" : "{0} offers for you", main.length === 1 ? "1 Angebot für dich" : "{0} Angebote für dich", main.length) : T("No offer right now", "Gerade kein Angebot")) + (CHK ? T(", checked on {0}", ", geprüft am {0}", d(CHK.date)) : "");
     el("offNote").textContent = T("Checked on {0}, compared with earlier offers.", "Geprüft am {0}, verglichen mit früheren Angeboten.", d(OFF.checked));
-    el("offList").innerHTML = main.map(offerLi).join("") || '<li class="off"><p>' + T("No checked offer is running at the moment. The next monthly check looks for new ones.", "Gerade läuft kein geprüftes Angebot. Der nächste Monats-Check sucht nach neuen.") + "</p></li>";
-    el("offMore").hidden = !rest.length; el("offMoreT").textContent = T("Ended or not for you ({0})", "Beendet oder nicht für dich ({0})", rest.length); el("offRest").innerHTML = rest.map(offerLi).join("");
-    el("chkSetT").textContent = CHK ? T("Change the monthly check", "Monats-Check ändern") : T("Set up the monthly check", "Monats-Check einrichten");
+    el("offList").innerHTML = main.map(offerLi).join("") || '<li class="off"><p>' + T("Nothing running at the moment. The next check looks for new ones.", "Gerade läuft nichts. Der nächste Check sucht nach neuen.") + "</p></li>";
+    el("offMore").hidden = !rest.length; el("offMoreT").textContent = T("Ended or not for you ({0})", "Beendet oder unpassend ({0})", rest.length); el("offRest").innerHTML = rest.map(offerLi).join("");
+    el("chkSetT").textContent = CHK ? T("Change the schedule", "Zeitplan ändern") : T("Run it automatically", "Automatisch ausführen");
     el("chkText").value = checkPrompt();
   }
   function bindCheck() {
@@ -1746,7 +1747,6 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   function toActivate(s) { return (statusOn(s, today()) ? statusBenefits(s.status) : []).concat(cardBenefits(s)).filter(function (b) { return b.activate && !s.benefits.done[b.id]; }); }
   function renderBenefits(s, cur, fc) {
     var t0 = today(), has = statusOn(s, t0), key = cardKey(s), cb = cardBenefits(s), show = has ? s.status : (s.target || "FTL"), sb = statusBenefits(show);
-    el("benSub").textContent = has ? STATUS_NAMES[s.status] + (s.statusValidUntil ? T(" until {0}", " bis {0}", d(s.statusValidUntil)) : "") : T("without a status", "ohne Status");
     // Next Extra Benefit
     var hon = s.status === "HON", ex = has && BEN.extra[s.status], c = hon ? cur.tot.h : cur.tot.q, f = hon ? fc.tot.h : fc.tot.q, unit = hon ? "HON Circle Points" : "QP", nx = ex && ex.filter(function (x) { return x.at > c; })[0];
     el("benExtra").innerHTML = nx ? '<div class="xb"><b>' + T("Next Extra Benefit: {0}", "Nächstes Extra Benefit: {0}", esc(lt(nx, "title"))) + '</b><div class="bar"><div class="cur" style="width:' + Math.min(100, c / nx.at * 100).toFixed(1) + '%"></div></div><span class="note">' + T("{0} of {1} {2} in {3}.", "{0} von {1} {2} in {3}.", n(c), n(nx.at), unit, s.year) + " " +
@@ -1755,17 +1755,23 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     var ok = usable(s), old = s.vouchers.filter(function (v) { return ok.indexOf(v) < 0; });
     var row = function (v) {
       var dead = v.expires && v.expires < t0, soon = v.expires && dayDiff(t0, v.expires) <= 60, u = pr((VOUCHERS[v.type] || VOUCHERS.other).use), id = ' data-vid="' + esc(v.id) + '">';
-      return "<li" + (dead || !v.left ? ' class="off"' : "") + "><b>" + esc(vName(v)) + '</b><span class="pill info">' + (v.left ? T("{0} of {1} left", "noch {0} von {1}", v.left, v.qty) : T("used up", "aufgebraucht")) + '</span>' + (v.expires ? '<span class="pill' + (dead ? " bad" : soon && v.left ? " warn" : "") + '">' + (dead ? T("expired {0}", "abgelaufen {0}", d(v.expires)) : T("until {0}", "bis {0}", d(v.expires))) + "</span>" : v.left ? '<label class="inline">' + T("Valid until", "Gültig bis") + ' <input type="date" data-vexp="' + esc(v.id) + '"></label>' : "") +
-        (dead || !v.left ? "" : '<button type="button" class="mini" data-vc="use"' + id + T("Use 1", "1 einlösen") + "</button>") + '<button type="button" class="mini ghost" data-vc="del"' + id + T("Delete", "Löschen") + "</button>" + (u && !dead && v.left ? '<span class="note" style="flex-basis:100%">' + esc(u) + "</span>" : "") + "</li>";
+      return "<li" + (dead || !v.left ? ' class="off"' : "") + "><b>" + esc(vName(v)) + '</b><span class="note">' + (v.left ? T("{0} of {1} left", "noch {0} von {1}", v.left, v.qty) : T("used up", "aufgebraucht")) + (v.expires ? " · " + (soon && v.left && !dead ? '<span class="soon">' : "<span>") + (dead ? T("expired {0}", "abgelaufen {0}", d(v.expires)) : T("until {0}", "bis {0}", d(v.expires))) + "</span>" : "") + "</span>" +
+        (u && !dead && v.left ? '<span class="note">' + esc(u) + "</span>" : "") + '<div class="row-actions">' + (dead || !v.left ? "" : '<button type="button" class="mini" data-vc="use"' + id + T("Use 1", "1 einlösen") + "</button>") + '<button type="button" class="mini ghost" data-vc="del"' + id + T("Delete", "Löschen") + "</button>" +
+        (v.left && !v.expires ? '<label class="inline">' + T("Valid until", "Gültig bis") + ' <input type="date" data-vexp="' + esc(v.id) + '"></label>' : "") + "</div></li>";
     };
     var oldOpen = el("vcOld") && el("vcOld").open;
     el("vcList").innerHTML = (ok.length ? '<ul class="vc">' + ok.map(row).join("") + "</ul>" : '<p class="note">' + T("None entered yet. Add eVouchers or lounge vouchers and the cockpit reminds you before they expire.", "Noch keine eingetragen. Trag eVoucher oder Lounge-Gutscheine ein, dann erinnert dich das Cockpit vor dem Ablauf.") + "</p>") +
       (old.length ? '<details class="more" id="vcOld"' + (oldOpen ? " open" : "") + "><summary>" + T("Used or expired ({0})", "Eingelöst oder abgelaufen ({0})", old.length) + '</summary><ul class="vc">' + old.map(row).join("") + "</ul></details>" : "");
+    var next = ok.map(function (v) { return v.expires; }).filter(Boolean).sort()[0], left = ok.reduce(function (a, v) { return a + v.left; }, 0);
+    el("vcN").textContent = left || "";
+    el("vcSub").innerHTML = !left ? T("None entered yet", "Noch keine eingetragen") : next ? "<span" + (dayDiff(t0, next) <= 60 ? ' class="due"' : "") + ">" + T("Next expiry {0}", "Nächster Ablauf {0}", d(next)) + "</span>" : T("No expiry date entered", "Ohne Ablaufdatum");
     // Status and card
-    el("benStatusT").textContent = has ? T("With your status ({0})", "Mit deinem Status ({0})", sb.length) : T("With {0} you would get ({1})", "Mit {0} bekommst du ({1})", STATUS_NAMES[show], sb.length);
+    var setup = function (l) { var k = l.filter(function (b) { return b.activate && !s.benefits.done[b.id]; }).length; return k ? T("{0} still to set up", "{0} noch einzurichten", k) : ""; };
+    el("benStatusT").textContent = has ? setup(sb) || STATUS_NAMES[s.status] + (s.statusValidUntil ? T(" until {0}", " bis {0}", d(s.statusValidUntil)) : "") : T("What you get with {0}", "Das bekommst du mit {0}", STATUS_NAMES[show]);
+    el("benStatusN").textContent = sb.length;
     el("benStatusL").innerHTML = sb.map(function (b) { return benefitLi(b, s, has); }).join("");
     el("benCardD").hidden = !cb.length;
-    el("benCardT").textContent = T("With your credit card ({0})", "Mit deiner Kreditkarte ({0})", cb.length);
+    el("benCardT").textContent = setup(cb) || (CARD_VIS[key] ? vn(CARD_VIS[key]) : T("Your credit card", "Deine Kreditkarte")); el("benCardN").textContent = cb.length;
     el("benCardL").innerHTML = cb.map(function (b) { return benefitLi(b, s, true); }).join("");
   }
   // What the user has on a planned flight. The operating airline counts, limits by fare are named because the cockpit does not know the fare.
@@ -1979,7 +1985,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
       LG_TOUCHED = true; el("lgAt").value = cityOf(b.getAttribute("data-lsearch")); go("trav"); toolLounge(); el("t-lounge").open = true; el("t-lounge").scrollIntoView(); el("lgAt").focus({ preventScroll: true });
     });
   }
-  function openBenefits(id) { go("dash"); if (id) el(id).open = true; el(id || "benCard").scrollIntoView(); }
+  function openBenefits(id) { go("dash"); el(id || "benVc").open = true; el(id || "benVc").scrollIntoView(); }
   function benefitSteps(s) {
     var t0 = today(), L = [];
     usable(s).forEach(function (v) {
@@ -2090,6 +2096,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     var li = function (x) { return "<li>" + x + "</li>"; };
     return "<h3>" + T("Fastest way", "Schnellster Weg") + "</h3><ul>" + now.map(li).join("") + "</ul><h3>" + T("Over time", "Mit der Zeit") + (months > 1 ? T(": {0} miles a month until you travel", ": {0} Meilen im Monat bis zur Reise", n(c.gap / months)) : "") + "</h3><ul>" + time.map(li).join("") + "</ul>";
   }
+  function wishRow(title, body) { return '<details class="row" name="wish"><summary><span class="rt"><b>' + title + '</b></span></summary><div class="rb">' + body + "</div></details>"; }
   function renderWish(s) {
     var c = wishCalc(s), form = el("wishForm"), out = el("wishOut"), dash = el("wishDash");
     form.hidden = !!c && !wishEdit; el("wCancel").hidden = !c;
@@ -2101,11 +2108,11 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
       '<p><b>' + wishStatus(c) + "</b>" + (c.need ? "<br>" + T("Needed: {0}. You have: {1}.", "Nötig: {0}. Du hast: {1}.", n(c.need), n(c.have)) + (c.planned ? " " + (c.planned > 0 ? T("Planned flights and credits add {0}.", "Geplante Flüge und Gutschriften bringen {0}.", n(c.planned)) : T("Planned exchanges take {0}.", "Geplante Tauschaktionen kosten {0}.", n(-c.planned))) : "") : "") + "</p>" +
       (c.past ? "" : '<div class="row-actions">' + b("search", c.w.trip === "return" ? T("Search outbound award", "Prämie Hinflug suchen") : T("Search award", "Prämie suchen")) + (c.w.trip === "return" ? b("back", T("Return flight", "Rückflug"), "sec") : "") + '</div><p class="note">' +
         (c.open ? "" : T("Without Seats.aero Pro the search only covers the next 60 days. For your period it works from {0}. ", "Ohne Seats.aero Pro reicht die Suche nur 60 Tage voraus. Für deinen Zeitraum klappt sie ab dem {0}. ", d(c.opens)) + (c.need && !c.gap ? T("The cockpit reminds you then. ", "Dann erinnert dich das Cockpit. ") : "")) + extLink(AW.meta.search.url, T("Search at Miles & More", "Bei Miles & More suchen")) + "</p>") +
-      (c.gap && !c.past ? '<details class="more sub"><summary>' + T("Ways to close the gap", "So schließt du die Lücke") + "</summary>" + wishWays(c, s) + "</details>" : "") +
-      (c.need ? '<details class="more sub"><summary>' + T("How this is calculated", "So ist gerechnet") + "</summary>" +
+      (c.need ? '<div class="rows slim">' : "") + (c.gap && !c.past ? wishRow(T("Close the gap", "Lücke schließen"), wishWays(c, s)) : "") +
+      (c.need ? wishRow(T("About the miles price", "Zum Meilenpreis"),
       (c.need ? '<p class="note">' + (c.w.miles ? T("Calculated with your own price of {0} miles per person.", "Gerechnet mit deinem eigenen Preis von {0} Meilen je Person.", n(c.w.miles)) + (c.guide ? T(" Guide price: {0}.", " Richtwert: {0}.", n(c.guide)) : "")
         : T("Guide price from the fixed award chart for partner airlines ({0}). Lufthansa, SWISS and Austrian can be cheaper or more expensive, depending on the day.", "Richtwert aus der festen Prämientabelle für Partner-Airlines ({0}). Lufthansa, SWISS und Austrian können je nach Tag günstiger oder teurer sein.", esc(lt(AW.regions[awardRegion(c.w.to)], "name")))) + " " + extLink(AW.meta.source, T("Award chart", "Prämientabelle")) + " " + T("Taxes and surcharges come on top.", "Steuern und Zuschläge kommen dazu.") + "</p>" : "") +
-        (c.need && (c.w.cabin === "Y" || awardRegion(c.w.to) === "EUR") ? '<p class="note">' + T("Economy and flights within Europe often bring less than 1 cent per mile. Compare with the cash price before you book.", "Economy und Flüge in Europa bringen oft weniger als 1 Cent je Meile. Vergleiche vor dem Buchen mit dem Barpreis.") + "</p>" : "") + "</details>" : "") +
+        (c.need && (c.w.cabin === "Y" || awardRegion(c.w.to) === "EUR") ? '<p class="note">' + T("Economy and flights within Europe often bring less than 1 cent per mile. Compare with the cash price before you book.", "Economy und Flüge in Europa bringen oft weniger als 1 Cent je Meile. Vergleiche vor dem Buchen mit dem Barpreis.") + "</p>" : "")) + "</div>" : "") +
       '<div class="row-actions">' + b("edit", T("Change", "Ändern"), "mini") + b("booked", T("Booked", "Gebucht"), "mini") + b("del", T("Delete", "Löschen"), "mini ghost") + "</div></div>";
   }
   function openWish() { go("fly"); el("t-wish").scrollIntoView(); }
@@ -2242,11 +2249,11 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     var act = all.filter(function (e) { return e.state !== "credited"; }), arch = all.filter(function (e) { return e.state === "credited"; }).reverse();
     var cnt = { all: act.length, planned: 0, flown: 0, ground: 0 };
     act.forEach(function (e) { if (e.kind !== "flight") cnt.ground++; else cnt[e.state === "flown" ? "flown" : "planned"]++; });
-    el("flSub").textContent = T("{0} planned · {1} flown, not credited · {2} in archive", "{0} geplant · {1} geflogen, nicht gutgeschrieben · {2} im Archiv", cnt.planned, cnt.flown, arch.length);
+    el("flSub").textContent = T("{0} planned", "{0} geplant", cnt.planned) + (cnt.flown ? T(" · {0} waiting for credit", " · {0} warten auf Gutschrift", cnt.flown) : "");
     var list = act;
     el("log").innerHTML = list.length ? list.map(function (e) { return entryCard(e, s, fc); }).join("") : '<p class="empty">' + T("No planned or flown flights yet.", "Noch keine geplanten oder geflogenen Flüge.") + '</p>';
-    el("flArchTitle").textContent = T("Archive · credited ({0})", "Archiv · gutgeschrieben ({0})", arch.length);
-    el("logArch").innerHTML = arch.length ? arch.map(function (e) { return entryCard(e, s, fc); }).join("") : '<p class="empty">' + T("Nothing credited yet.", "Noch nichts gutgeschrieben.") + '</p>';
+    el("flArchive").hidden = !arch.length; el("flArchN").textContent = arch.length;
+    el("logArch").innerHTML = arch.map(function (e) { return entryCard(e, s, fc); }).join("");
   }
 
   // ---------- Forms ----------
@@ -2403,15 +2410,18 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     Array.prototype.forEach.call(document.querySelectorAll("[data-nav]"), function (b) { b.addEventListener("click", function () { go(b.getAttribute("data-nav")); }); });
     function saveUi() { try { localStorage.setItem("mm-lv-ui", JSON.stringify(lvUi)); } catch (e) {} render(); }
     el("lvCats").addEventListener("click", function (ev) { var b = ev.target.closest("[data-cat]"); if (!b) return; lvUi.cat = b.getAttribute("data-cat"); saveUi(); });
-    el("lvMin").addEventListener("change", function () { lvUi.min = +el("lvMin").value; saveUi(); });
     el("lvFit").addEventListener("change", function () { lvUi.fit = el("lvFit").checked; saveUi(); });
     el("lvSort").addEventListener("change", function () { lvUi.sort = el("lvSort").value; saveUi(); });
-    el("view-do").addEventListener("change", lvChange);
-    function lvChange(ev) {
-      var id = ev.target.getAttribute && ev.target.getAttribute("data-lv"); if (!id) return;
-      var on = ev.target.checked;
+    el("lvAll").onclick = function () { lvAll = true; render(); };
+    el("lvMore").addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-lv]"); if (!b) return;
+      var id = b.getAttribute("data-lv"), l = LEV.filter(function (x) { return x.id === id; })[0], on = !state.levers.done[id], before = JSON.stringify(state);
       mutate(function (s) { if (on) s.levers.done[id] = today(); else delete s.levers.done[id]; });
-    }
+      if (on) showUndo(T("Done: {0}", "Erledigt: {0}", lt(l, "title")), before);
+    });
+    el("lvMore").addEventListener("toggle", function (ev) { var id = ev.target.getAttribute("data-tip-id"); if (id) LV_OPEN[id] = ev.target.open; }, true);
+    // Opening a row closes the one above it: bring the opened row back into view
+    document.addEventListener("toggle", function (ev) { var t = ev.target; if (t.matches && t.matches(".row[open]") && t.getBoundingClientRect().top < 0) t.scrollIntoView(); }, true);
     function openProfile() { el("profileModal").hidden = false; document.body.classList.add("modal-open"); setTimeout(function () { el("pName").focus(); }, 30); }
     function closeModal() { el("profileModal").hidden = true; document.body.classList.remove("modal-open"); }
     document.addEventListener("click", function (ev) { if (ev.target.closest("[data-close-modal]")) closeModal(); });

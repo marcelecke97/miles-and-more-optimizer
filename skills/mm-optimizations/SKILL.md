@@ -50,7 +50,7 @@ Use `${CLAUDE_SKILL_DIR}/data/mm-shopping.json`: find the category, take its `wa
 If the user says they already do something or have done it:
 1. Name the matching `id` from the catalogue and let them confirm.
 2. claude.ai: `db_get` on `tracker/state`, then `db_write` with `levers.done.<id> = "<today's date>"`, everything else unchanged. Mind the version.
-3. Without artifact tools: point out that the tick can be set in the cockpit under “Optimise” → “Look up all actions”.
+3. Without artifact tools: point out that the tick can be set in the cockpit under “Optimise” → “All tips”.
 
 Tick nothing the user has not confirmed.
 

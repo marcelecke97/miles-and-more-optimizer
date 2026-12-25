@@ -13,11 +13,12 @@
 7. **Use colour for meaning.** Blue can be tapped or is progress. Green is reached or gained. Amber is due soon. Red is expired or urgent.
 8. **Separate with space and one line.**
 9. **Design for 390 px first.** Tap targets are 44 px high (chips 40), inputs use 16 px text so iPhones do not zoom.
-10. **Check the special cases.** Target reached, nothing to do, empty cockpit, German, dark mode.
+10. **Group what opens at the end of a page.** Use `.rows` with `.row`: icon, name of one to three words, one line of up to 30 characters. Live information beats a description. The rows of a group share a `name`, so only one is open.
+11. **Check the special cases.** Target reached, nothing to do, empty cockpit, German, dark mode.
 
 ## Don't
 
-1. No boxes inside boxes, no shadows, no coloured edges on cards.
+1. No boxes inside boxes (`.rows` is the only frame), no shadows, no coloured edges on cards.
 2. No figure twice in one view.
 3. No row of equal buttons. One primary, the rest quiet.
 4. No legend a reader has to decode. Label the bar itself.
@@ -25,7 +26,8 @@
 6. No settings in the header. Language and help are in the profile.
 7. No hidden key figures. Minimal means fewer elements, not less information.
 8. No text below 12 px, no capitals as labels, no second typeface.
-9. No decorative motion or pictures.
+9. No questions as names of rows, no counts in brackets. A count stands at the right.
+10. No decorative motion or pictures.
 
 ## Tokens
 

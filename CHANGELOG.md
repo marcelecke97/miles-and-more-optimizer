@@ -5,7 +5,10 @@
 - "Overview" opens with what is still missing for your status. The two bars show the account and your planned flights together, a full bar means target reached. They replace the rings and the separate forecast.
 - "Optimise": tick off a step with one tap on the circle. Tap the row for the reason and the other actions.
 - "Trips": one line per flight. Benefits, lounges, seat map and actions open on tap.
-- Purchase check, monthly check, credit card and lounge search are rows that open.
+- Everything that opens at the end of a page sits in one framed group: icon, short name, one line that says what is inside. One row is open at a time.
+- The line shows live information where there is some, e.g. "3 exchange packages ready" or the next voucher expiry.
+- "All tips" (before: "Look up all actions") works like the steps: tick at the left, details on tap. The first 10 are shown, the filter is shorter.
+- Vouchers, status benefits and card benefits are three equal rows. The archive only shows once something is credited.
 - Dark mode follows your device.
 - Language and help moved into the profile (person icon at the top right).
 - The number on "Optimise" now only counts steps due within 14 days.
