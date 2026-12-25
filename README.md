@@ -53,10 +53,10 @@ The plugin works fully without them. Connect them in Claude under **Customize â€
 | Connector | With it | Without it |
 |---|---|---|
 | **Gmail** | "Find my flights in Gmail" fills in your trips from the booking mails you pick | Paste the booking or send a screenshot |
-| **Google Calendar** | "Put my Miles & More deadlines in my calendar" enters voucher and status deadlines with reminders, on request also flights | The cockpit and the monthly check show the next deadlines |
+| **Google Calendar** | "Find my flights in my calendar" takes over flights from your main calendar. You add the cabin | Paste the booking or send a screenshot |
 | **Expedia** | Live flight prices split into fare and taxes, for a more accurate miles calculation | Claude looks up prices in the browser or uses the price you name |
 
-For a "Search Gmail" button in the cockpit (web and desktop app) write "Turn on Gmail in my cockpit". "Turn off Gmail in my cockpit" removes it again.
+You can also have the buttons "Search Gmail" and "Search calendar" in the cockpit (web and desktop app). Both are off by default. Write "Turn on Gmail in my cockpit" or "Turn on Google Calendar in my cockpit", and "Turn off ..." to remove them.
 
 ## What it looks like
 
@@ -131,7 +131,7 @@ Without artifacts, setup creates the cockpit as an HTML file that you open in th
 - Screenshots and figures you send are processed by Claude under the terms of your Claude account. The author of this plugin receives nothing.
 - An award search sends route, dates and cabin to Seats.aero. A price search via Expedia sends route and dates to Expedia. The cockpit loads its fonts from Google Fonts.
 - Gmail is only used if you ask for it. Claude searches for airline booking mails, opens only the ones you pick and takes over only the flights.
-- Google Calendar is only used if you ask for it. Claude checks the days in question for duplicates and shows you the entries before it writes them.
+- Google Calendar is only used if you ask for it. Claude searches your main calendar for flights and never changes an entry.
 - **Never give Claude your password, PIN or a 2FA code.** The plugin does not ask for them. The screenshot is the recommended way to take over your balance. If you use the browser instead, you log in yourself and Claude only reads.
 - The plugin books nothing, exchanges no miles and changes nothing in your Miles & More account.
 

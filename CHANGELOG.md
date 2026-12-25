@@ -4,7 +4,7 @@
 - New, optional: flights from Gmail. Write "Find my flights in Gmail" in the chat, pick the booking mails and confirm the flights. Claude only reads the mails you pick.
 - Optional button "Search Gmail" in the cockpit under "Trips" › "Paste booking", on the web and in the desktop app. It is off until you write "Turn on Gmail in my cockpit".
 - Flight prices from the optional Expedia connector are now split into fare and taxes. That makes the miles calculation more accurate.
-- New, optional: "Put my Miles & More deadlines in my calendar" enters voucher expiry, status end and other deadlines into Google Calendar, on request also planned flights. You see the list first and confirm it.
+- New, optional: flights from Google Calendar. Write "Find my flights in my calendar", or use the button "Search calendar" in the cockpit after "Turn on Google Calendar in my cockpit". Flights already in the cockpit are left out, connections are joined. The calendar is only read, never changed.
 - Without Gmail, Google Calendar and Expedia everything works as before. Nothing asks you to connect them.
 - Stored data stays valid.
 
