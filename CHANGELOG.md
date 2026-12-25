@@ -1,8 +1,9 @@
 # Changelog
 
 ## 3.14.0 (25/12/2026)
-- New under "Trips": each planned flight has a "Seat map" line. With the flight number you find the aircraft planned for your flight on AeroLOPA and pick your seat there.
+- New under "Trips": each planned flight has a "Seat map" line. The cockpit finds the aircraft planned for your flight from the flight number and links to its seat map on AeroLOPA.
 - Flights from a pasted booking, Gmail or Google Calendar bring their flight numbers along. For existing flights you can enter them in the seat map line.
+- The aircraft type comes from Seats.aero, free for flights in the next 60 days. Not every flight is known there, and it names the type, not the cabin version. On the phone Claude adds it in the chat.
 - AeroLOPA is an independent site and only linked. The cockpit copies no seat maps and Claude does not open the site.
 - Stored data stays valid.
 
