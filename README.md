@@ -17,7 +17,7 @@ A plugin for Claude that helps you get more out of Miles & More: plan your statu
 | **Claude** | **Claude Pro or higher** (Pro, Max, Team or Enterprise) | The free plan is not enough |
 | **Miles & More** | Your own free membership | A screenshot of your account is enough. Claude never needs your password |
 | **Award search** | [Seats.aero](https://seats.aero), free and without an account | **Only flights in the next 60 days.** Everything else works without Seats.aero |
-| **Gmail, Expedia** | Nothing, both are optional | [Extra convenience](#optional-connectors) if you already use them |
+| **Gmail, Google Calendar, Expedia** | Nothing, all three are optional | [Extra convenience](#optional-connectors) if you already use them |
 
 **Why Claude Pro?** The cockpit saves your figures inside Claude and connects to the award search. Claude offers [storage and connectors in artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts) from the Pro plan upwards. On Team and Enterprise an owner may have to allow plugins and connectors first. Set up the plugin on the web or in the desktop app.
 
@@ -53,6 +53,7 @@ The plugin works fully without them. Connect them in Claude under **Customize â€
 | Connector | With it | Without it |
 |---|---|---|
 | **Gmail** | "Find my flights in Gmail" fills in your trips from the booking mails you pick | Paste the booking or send a screenshot |
+| **Google Calendar** | "Put my Miles & More deadlines in my calendar" enters voucher and status deadlines with reminders, on request also flights | The cockpit and the monthly check show the next deadlines |
 | **Expedia** | Live flight prices split into fare and taxes, for a more accurate miles calculation | Claude looks up prices in the browser or uses the price you name |
 
 For a "Search Gmail" button in the cockpit (web and desktop app) write "Turn on Gmail in my cockpit". "Turn off Gmail in my cockpit" removes it again.
@@ -130,6 +131,7 @@ Without artifacts, setup creates the cockpit as an HTML file that you open in th
 - Screenshots and figures you send are processed by Claude under the terms of your Claude account. The author of this plugin receives nothing.
 - An award search sends route, dates and cabin to Seats.aero. A price search via Expedia sends route and dates to Expedia. The cockpit loads its fonts from Google Fonts.
 - Gmail is only used if you ask for it. Claude searches for airline booking mails, opens only the ones you pick and takes over only the flights.
+- Google Calendar is only used if you ask for it. Claude checks the days in question for duplicates and shows you the entries before it writes them.
 - **Never give Claude your password, PIN or a 2FA code.** The plugin does not ask for them. The screenshot is the recommended way to take over your balance. If you use the browser instead, you log in yourself and Claude only reads.
 - The plugin books nothing, exchanges no miles and changes nothing in your Miles & More account.
 

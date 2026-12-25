@@ -1,6 +1,6 @@
 ---
 name: mm-status
-description: Plan and secure Miles & More status - calculate Points and Qualifying Points, forecast to 31/12, gap to Frequent Traveller or Senator, cheapest ways to earn Points and QP, the monthly check (what changed, next deadline, current offers compared with earlier ones) and, from October, the year-end check with a dated to-do list. Use for "Will I make my status?", "How many Points am I missing?", "How do I earn QP efficiently?", "What do I need to do before year end?" ("Reicht das für meinen Status?", "Was muss ich vor Jahresende tun?") "Do my monthly check", "Is this promotion any good?" ("Mach meinen Monats-Check", "Lohnt sich die Aktion?") or for a scheduled monthly or year-end run.
+description: Plan and secure Miles & More status - calculate Points and Qualifying Points, forecast to 31/12, gap to Frequent Traveller or Senator, cheapest ways to earn Points and QP, the monthly check (what changed, next deadline, current offers compared with earlier ones) and, from October, the year-end check with a dated to-do list. Use for "Will I make my status?", "How many Points am I missing?", "How do I earn QP efficiently?", "What do I need to do before year end?" ("Reicht das für meinen Status?", "Was muss ich vor Jahresende tun?") "Do my monthly check", "Is this promotion any good?" ("Mach meinen Monats-Check", "Lohnt sich die Aktion?") or for a scheduled monthly or year-end run. Also puts Miles & More deadlines and flights into Google Calendar if the user wants that: "Put my deadlines in my calendar", "Trag meine Fristen in den Kalender ein".
 ---
 
 # Miles & More status
@@ -243,3 +243,19 @@ Only if the user asked for it (the text from the cockpit does) or agrees now. Wr
 ### Set up the schedule
 
 The cockpit has the text to copy under “Optimise” › “Monthly check”. Suggest the 1st of each month in the morning. If the scheduler has no monthly option, choose weekly on Monday, the check then works only in the first week. The user confirms the schedule themselves.
+
+## Deadlines and flights in Google Calendar (optional)
+
+Only if the user asks for it. Never suggest connecting a calendar, never run this in the monthly check or in any unattended run.
+
+1. Without Google Calendar tools in this chat: say so in one sentence and list the dates in the answer instead.
+2. Read the cockpit (`references/profile.md`) and collect what lies in the future:
+   - **Deadlines:** vouchers with `left` above 0 and an `expires` date, `statusValidUntil`, missing credit of a flown flight (6 months after the flight), and 31 December for the status goal only if it is still open. Leave out dates that are missing, never estimate one.
+   - **Flights:** `entries` with `state` `planned`, only if the user asks for flights too. The cockpit knows the day, not the time.
+3. **Avoid duplicates.** For each date call `list_events` for that day, with `eventType` `DEFAULT` and `FROM_GMAIL`. Google can add flights from Gmail by itself: leave out a flight that is already there. An entry starting with “Miles & More:” for the same thing is updated with `update_event`, not created again. Do not repeat other events from the calendar in the answer.
+4. Show one list of the new and changed entries with date and title and ask once: “Shall I enter these?” Write nothing before the yes.
+5. Create with `create_event`: `summary` starting with “Miles & More:”, e.g. “Miles & More: 2 eVouchers expire”, `allDay` true, `startTime` the day itself and `endTime` the day after, `availability` `AVAILABILITY_FREE`, `visibility` `private`, no attendees, no Meet link. Deadlines get `overrideReminders` with `popup` at 39780 and 9540 minutes, which is 9:00 four weeks and one week before. Flights get no extra reminder.
+6. No booking codes, card numbers or balances in title or description.
+7. Close with the number of entries. Mention that the calendar does not follow the cockpit by itself: after changes the user asks again.
+
+Only delete entries on request, only those starting with “Miles & More:”, and show them first.
