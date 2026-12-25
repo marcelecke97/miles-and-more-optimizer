@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miles &amp; More Cockpit</title>
-<meta name="mm-cockpit-version" content="3.12.0">
+<meta name="mm-cockpit-version" content="3.13.0">
 <meta name="claude:search" content="Personal cockpit for the Miles &amp; More frequent flyer programme. Shows status, Points, Qualifying Points and miles, suggests next steps and helps with flight booking. Four areas: Overview, Optimise, Book, Trips.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -442,6 +442,7 @@ button.mini:hover { border-color: var(--navy); }
 .bk .bk-leg span { display: block; white-space: nowrap; }
 .bk-leg small { display: block; font-weight: 400; color: var(--muted); }
 .bk-leg select, .bk .fields input, .bk .fields select { font-size: 14px; padding: 6px 8px; }
+.gm { display: grid; gap: 8px; } .gm button { text-align: left; white-space: normal; } .gm small { display: block; font-weight: 400; color: var(--muted); }
 .bk-warn { margin: 0; font-size: 13px; color: var(--warn); }
 .incl { margin: 12px 0; font-size: 14px; display: grid; gap: 6px; justify-items: start; }
 .incl:empty { display: none; }
@@ -812,7 +813,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         <form id="bookForm" novalidate>
           <p class="note">Paste the text of your booking confirmation or choose a screenshot. Claude reads route, date, airline and cabin. You confirm before anything is saved. Names, booking codes and payment details are not stored.</p>
           <textarea id="bkText" aria-label="Text of the booking confirmation" placeholder="Paste the booking confirmation here"></textarea>
-          <div class="row-actions"><button type="submit">Read booking</button><label class="filebtn sec"><input type="file" id="bkFile" accept="image/*" multiple>Choose screenshot</label></div>
+          <div class="row-actions"><button type="submit">Read booking</button><label class="filebtn sec"><input type="file" id="bkFile" accept="image/*" multiple>Choose screenshot</label><button type="button" class="sec" id="bkGmail" hidden>Search Gmail</button></div>
           <div class="tool-out" id="bkOut" aria-live="polite"></div>
         </form>
         <form id="flightForm" novalidate hidden>
@@ -1251,6 +1252,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "Read booking": "Buchung lesen",
 "Paste the text of your booking confirmation or choose a screenshot. Claude reads route, date, airline and cabin. You confirm before anything is saved. Names, booking codes and payment details are not stored.": "Füge den Text deiner Buchungsbestätigung ein oder wähle einen Screenshot. Claude liest Strecke, Datum, Airline und Kabine. Du bestätigst, bevor etwas gespeichert wird. Namen, Buchungscodes und Zahlungsdaten werden nicht gespeichert.",
 "Text of the booking confirmation": "Text der Buchungsbestätigung",
+"Search Gmail": "In Gmail suchen",
 "Paste the booking confirmation here": "Buchungsbestätigung hier einfügen",
 "Without flight": "Ohne Flug",
 "When and where?": "Wann und wohin?",
@@ -2865,8 +2867,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   var SAMPLE = null, MCP = null;
   function connectTools() {
     if (!window.claude || typeof window.claude.use !== "function") return;
-    window.claude.use("sample").then(function (x) { SAMPLE = x; renderToolsAvail(); });
-    window.claude.use("mcp").then(function (x) { MCP = x; renderToolsAvail(); });
+    window.claude.use("sample").then(function (x) { SAMPLE = x; renderToolsAvail(); checkGmail(); });
+    window.claude.use("mcp").then(function (x) { MCP = x; renderToolsAvail(); checkGmail(); });
   }
   function renderToolsAvail() {
     document.querySelectorAll("[data-needs]").forEach(function (b) { var need = b.getAttribute("data-needs"); b.disabled = need === "sample" ? !SAMPLE : !MCP; });
@@ -3031,6 +3033,10 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       el("bkCopy").onclick = function () { var b = this; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ask + (text ? "\n\n" + text : "")).then(function () { b.textContent = T("Copied", "Kopiert"); }, function () { b.textContent = T("Please copy manually", "Bitte manuell kopieren"); }); else b.textContent = T("Please copy manually", "Bitte manuell kopieren"); };
       return;
     }
+    readBooking(text, files);
+  }
+  function readBooking(text, files) {
+    var out = el("bkOut");
     busy(out, T("Claude is reading the booking …", "Claude liest die Buchung …"));
     SAMPLE.limits().then(function (lim) {
       if (files && !(lim && lim.images)) throw { message: T("Images are not supported in this view. Please paste the text.", "Bilder werden in dieser Ansicht nicht unterstützt. Bitte den Text einfügen.") };
@@ -3041,7 +3047,47 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       BK = b; renderBooking();
     }).catch(function (e) { errBox(out, e, T("Alternatively enter the flight under “By hand”.", "Alternativ trägst du den Flug unter „Von Hand“ ein.")); });
   }
+  // Optional: booking mails from Gmail. The button only shows if the user switched Gmail on for the cockpit (declaration) and the connector is there.
+  var GMAIL_QUERY = "from:(lufthansa.com OR swiss.com OR austrian.com OR brusselsairlines.com OR eurowings.com OR discover-airlines.com OR airdolomiti.eu OR ita-airways.com OR lot.com OR croatiaairlines.com OR luxair.lu OR united.com OR aircanada.com) subject:(buchung OR buchungsbestätigung OR reisebestätigung OR reiseplan OR einchecken OR booking OR reservation OR confirmation OR itinerary OR \"check-in\") newer_than:1y";
+  function checkGmail() {
+    if (!MCP || !SAMPLE || typeof MCP.listTools !== "function") return;
+    MCP.listTools("Gmail").then(function (r) {
+      var s = ((r && r.servers) || []).filter(function (x) { return x.server === "Gmail"; })[0], names = s ? (s.tools || []).map(function (x) { return x.name; }) : [];
+      el("bkGmail").hidden = !(names.indexOf("search_threads") >= 0 && names.indexOf("get_message") >= 0);
+    }).catch(function () {});
+  }
+  function mcpJson(res) {
+    var p = res && res.payload; if (p === undefined && res && res.content && res.content[0]) p = res.content[0].text;
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+    return p && typeof p === "object" ? p : {};
+  }
+  function gmailErr(out, e) {
+    var c = e && e.code, off = ["server_not_connected", "needs_reauth", "not_in_manifest", "server_not_found"].indexOf(c) >= 0, no = ["approval_required", "consent_required", "not_granted", "blocked_by_policy"].indexOf(c) >= 0;
+    errBox(out, off ? { message: T("Gmail is not connected in your Claude account.", "Gmail ist in deinem Claude-Konto nicht verbunden.") } : (no ? { message: T("Access to Gmail was not allowed.", "Der Zugriff auf Gmail wurde nicht erlaubt.") } : e), T("You can paste the booking or choose a screenshot instead.", "Du kannst die Buchung stattdessen einfügen oder einen Screenshot wählen."));
+  }
+  // Links, booking codes and long numbers (ticket, card) are not needed to read the flights
+  function mailText(t) {
+    return String(t || "").replace(/\]\([^)]*\)/g, "]").replace(/https?:\/\/\S+/g, "").replace(/((?:buchungscode|booking (?:code|reference)|reservation code)\W{0,12})[A-Z0-9]{6}\b/gi, "$1").replace(/[\d*]{8,}/g, "")
+      .replace(/[|\[\]#]+/g, " ").replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim().slice(0, 20000);
+  }
+  function toolGmail() {
+    var out = el("bkOut"); BK = null;
+    busy(out, T("Searching for booking mails in Gmail …", "Buchungsmails werden in Gmail gesucht …"));
+    MCP.callTool("Gmail", "search_threads", { query: GMAIL_QUERY, pageSize: 15, view: "THREAD_VIEW_SUMMARY" }).then(function (res) {
+      var list = (mcpJson(res).threads || []).map(function (t) { var m = (t.messages || [])[0] || {}; return { id: m.id, subject: String(m.subject || ""), date: String(m.date || "").slice(0, 10) }; }).filter(function (m) { return m.id; }).slice(0, 8);
+      if (!list.length) { out.innerHTML = '<div class="tool-err">' + T("No booking mail from an airline found in the last 12 months. Bookings via a travel agency often have another sender. Paste those instead.", "In den letzten 12 Monaten keine Buchungsmail einer Airline gefunden. Buchungen über ein Reisebüro haben oft einen anderen Absender. Füge sie stattdessen ein.") + "</div>"; return; }
+      out.innerHTML = '<p class="note">' + T("Choose a mail. Claude then reads only this one.", "Wähle eine Mail. Claude liest dann nur diese.") + '</p><div class="gm">' + list.map(function (m, i) { return '<button type="button" class="sec" data-mail="' + i + '"><small>' + esc(isoDate(m.date) ? d(m.date) : "") + "</small>" + esc(m.subject || T("No subject", "Kein Betreff")) + "</button>"; }).join("") + "</div>";
+      out.querySelectorAll("[data-mail]").forEach(function (b) { b.onclick = function () {
+        busy(out, T("Opening the mail …", "Mail wird geöffnet …"));
+        MCP.callTool("Gmail", "get_message", { messageId: list[+b.getAttribute("data-mail")].id, messageFormat: "PLAIN_TEXT" }).then(function (r) {
+          var t = mailText(mcpJson(r).plaintextBody); if (!t) throw { message: T("This mail has no readable text.", "Diese Mail hat keinen lesbaren Text.") };
+          readBooking(t, null);
+        }).catch(function (e) { gmailErr(out, e); });
+      }; });
+    }).catch(function (e) { gmailErr(out, e); });
+  }
   function bindBooking() {
+    el("bkGmail").onclick = toolGmail;
     el("bookForm").addEventListener("submit", function (ev) { ev.preventDefault(); toolBooking(null); });
     el("bkFile").addEventListener("change", function () { if (this.files && this.files.length) toolBooking(Array.prototype.slice.call(this.files)); this.value = ""; });
     el("bkText").addEventListener("paste", function (ev) { // a screenshot from the clipboard
