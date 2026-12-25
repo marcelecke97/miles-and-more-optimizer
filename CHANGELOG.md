@@ -9,7 +9,7 @@
 - The line shows live information where there is some, e.g. "3 exchange packages ready" or the next voucher expiry.
 - "All tips" (before: "Look up all actions") works like the steps: tick at the left, details on tap. The first 10 are shown, the filter is shorter.
 - Vouchers, status benefits and card benefits are three equal rows. The archive only shows once something is credited.
-- Dark mode follows your device.
+- Light or dark: follows your device, or choose it yourself in the profile under "Appearance".
 - Language and help moved into the profile (person icon at the top right).
 - The number on "Optimise" now only counts steps due within 14 days.
 - The design rules are in `docs/design-guide.md`.

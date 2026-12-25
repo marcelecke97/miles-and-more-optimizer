@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try { var mmTheme = localStorage.getItem("mm-theme"); if (mmTheme === "light" || mmTheme === "dark") document.documentElement.style.colorScheme = mmTheme; } catch (e) {} // before the first paint</script>
 <style>
 /* Design rules: docs/design-guide.md. In short: one statement, one action, the rest as rows.
    One filled surface per view (.nextcard), one accent for everything you can tap, colour otherwise only for a state. */
@@ -142,7 +143,7 @@ textarea { min-height: 120px; font-size: var(--t-m); }
 .cnum { margin-left: 2px; font-size: 12px; opacity: .7; }
 .tabs, .langsw { display: flex; gap: 2px; padding: 2px; border-radius: var(--r); background: var(--fill); }
 .tab, .langsw button { flex: 1; padding: 0 var(--s2); min-height: 40px; border-radius: 10px; background: none; color: var(--ink); font-weight: 500; font-size: 14px; }
-.langsw { width: 128px; flex: none; }
+.langsw { width: 128px; flex: none; } .langsw.w3 { width: 216px; }
 .pill { display: inline-block; padding: 2px 8px; border-radius: 6px; background: var(--fill); color: var(--ink); font-size: var(--t-s); white-space: nowrap; }
 .pill.ok { background: var(--good-soft); color: var(--good); } .pill.warn { background: var(--warn-soft); color: var(--warn); } .pill.bad { color: var(--bad); }
 .pill.light { display: inline-flex; align-items: center; gap: 6px; } .pill.light i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
@@ -750,6 +751,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
       <div class="danger-zone"><span>Delete everything and start over</span><button type="button" class="danger" id="btnReset">Clear everything</button></div>
     </details>
     <div class="set-row"><span>Language</span><div class="langsw" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div></div>
+    <div class="set-row"><span>Appearance</span><div class="langsw w3" role="group" aria-label="Appearance"><button type="button" data-theme-set="" aria-pressed="true">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div></div>
     <div class="set-row"><span>Help and basics</span><button type="button" class="sec" data-nav="guide" data-close-modal>Open</button></div>
     <div class="row-actions" style="margin-top:14px"><button type="button" data-close-modal>Done</button><button type="button" class="sec" id="openRecap" hidden>View review</button></div>
   </div>
@@ -836,6 +838,9 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
 "outside Schengen": "außerhalb Schengen",
 "Your status comes from your profile. Airline means the operating carrier.": "Dein Status kommt aus deinem Profil. Airline heißt: wer die Maschine fliegt.",
 "Purchase check": "Einkaufs-Check",
+"Appearance": "Darstellung",
+"Light": "Hell",
+"Dark": "Dunkel",
 "Already in your balance": "Schon im Kontostand",
 "Where you can go in": "Wo du rein darfst",
 "Enter up to three routes with all stops. Airline means the one that operates the flight.": "Bis zu drei Strecken mit allen Umstiegen eintragen. Airline ist die, die den Flug durchführt.",
@@ -1126,7 +1131,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
   }
   function blank() {
     return { version: 2, year: new Date().getFullYear(), status: "BASE", statusValidUntil: "", target: "FTL",
-      profile: { name: "", home: "", card: "", cardNew: false, cardExchangeUsed: 0, cardPlan: "", lang: "" }, levers: { done: {} }, steps: { later: {}, done: {} }, benefits: { done: {} }, vouchers: [], wish: null,
+      profile: { name: "", home: "", card: "", cardNew: false, cardExchangeUsed: 0, cardPlan: "", lang: "", theme: "" }, levers: { done: {} }, steps: { later: {}, done: {} }, benefits: { done: {} }, vouchers: [], wish: null,
       baseline: { p: 0, q: 0, h: 0 }, miles: 0, cardMiles: 0, entries: [], history: [], started: false, source: "", asOf: { points: "", miles: "" } };
   }
   function migrate(o) {
@@ -1246,7 +1251,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     var s = state, empty = isEmpty(s);
     el("onboarding").hidden = !empty; el("main").classList.toggle("is-empty", empty);
     el("topYear").textContent = empty ? T("No data yet", "Noch keine Daten") : (s.profile.name ? s.profile.name + " · " : "") + T("Qualification year {0}", "Qualifikationsjahr {0}", s.year);
-    syncProfile(); if (el("openRecap")) el("openRecap").hidden = !(s.history && s.history.length);
+    applyTheme(); syncProfile(); if (el("openRecap")) el("openRecap").hidden = !(s.history && s.history.length);
     renderWish(s); fillLounge(s); toolLounge();
     if (empty) return;
     renderShop(s);
@@ -2443,7 +2448,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     };
     el("btnReset").onclick = function () {
       var b = el("btnReset");
-      if (b.dataset.armed) { delete b.dataset.armed; b.textContent = T("Clear everything", "Alles leeren"); mutate(function (s) { var lg = s.profile.lang; Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, blank()); s.profile.lang = lg; }); el("ioMsg").textContent = T("All data cleared.", "Alle Daten geleert."); }
+      if (b.dataset.armed) { delete b.dataset.armed; b.textContent = T("Clear everything", "Alles leeren"); mutate(function (s) { var lg = s.profile.lang, th = s.profile.theme; Object.keys(s).forEach(function (k) { delete s[k]; }); Object.assign(s, blank()); s.profile.lang = lg; s.profile.theme = th; }); el("ioMsg").textContent = T("All data cleared.", "Alle Daten geleert."); }
       else { b.dataset.armed = "1"; b.textContent = T("Really clear? Tap again", "Wirklich leeren? Nochmal tippen"); }
     };
   }
@@ -3001,6 +3006,13 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     var rows = Array.prototype.map.call(el("tbOpts").children, function (r) { return [r.querySelector(".tbR").value, r.querySelector(".tbA").value, r.querySelector(".tbP").value]; });
     el("tbOpts").innerHTML = ""; rows.forEach(function (r) { tbRow(r[0], r[1], r[2]); });
   }
+  // Light, dark or as the device is set. The inline value also wins over a theme set by the page around the cockpit
+  function applyTheme() {
+    var t = state && ["light", "dark"].indexOf(state.profile.theme) >= 0 ? state.profile.theme : "";
+    document.documentElement.style.colorScheme = t;
+    try { if (t) localStorage.setItem("mm-theme", t); else localStorage.removeItem("mm-theme"); } catch (e) {}
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-set]"), function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-theme-set") === t)); });
+  }
   function setLang(l, persist) {
     LANG = l === "de" ? "de" : "en";
     try { localStorage.setItem("mm-lang", LANG); } catch (e) {}
@@ -3014,6 +3026,7 @@ code { padding: 2px 6px; border-radius: 6px; background: var(--fill); font: 14px
     collectStatic(); applyStatic();
     el("appVersion").textContent = document.querySelector('meta[name="mm-cockpit-version"]').content;
     document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-lang]"); if (b) setLang(b.getAttribute("data-lang"), true); });
+    document.addEventListener("click", function (ev) { var b = ev.target.closest && ev.target.closest("[data-theme-set]"); if (b) mutate(function (s) { s.profile.theme = b.getAttribute("data-theme-set"); }); });
     fillSelects(); fillVoucherTypes(); bind(); bindTools(); bindYear(); render(); previewFlight(); previewGround();
     var v0 = "dash"; try { v0 = localStorage.getItem("mm-view") || "dash"; } catch (e) {}
     go(v0, true);

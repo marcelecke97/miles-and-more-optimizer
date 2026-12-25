@@ -23,7 +23,7 @@
 3. No row of equal buttons. One primary, the rest quiet.
 4. No legend a reader has to decode. Label the bar itself.
 5. No badge for things that can wait. The number in the tab bar only counts steps due within 14 days.
-6. No settings in the header. Language and help are in the profile.
+6. No settings in the header. Language, appearance and help are in the profile.
 7. No hidden key figures. Minimal means fewer elements, not less information.
 8. No text below 12 px, no capitals as labels, no second typeface.
 9. No questions as names of rows, no counts in brackets. A count stands at the right.
