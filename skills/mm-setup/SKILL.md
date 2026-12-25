@@ -15,7 +15,7 @@ Goal: a finished cockpit with the user's real figures in a few minutes. **Never 
 
 **Only an update to a new version?** With `/mmupdate`, or if the user only wants the new cockpit version, follow the section “Update only” and nothing else. No questions about balance, card, airport or flights.
 
-**Only a booking to add?** If the user sends a booking confirmation for the cockpit, skip the setup and go straight to “Add a booking” in section 6. The same applies to “Find my flights in Gmail” (“Bookings from Gmail”), “Find my flights in my calendar” (“Flights from Google Calendar”) and switching either on or off for the cockpit (“Buttons in the cockpit”). If the user has no cockpit yet, say so and offer the setup.
+**Only a booking to add?** If the user sends a booking confirmation for the cockpit, skip the setup and go straight to “Add a booking” in section 6. The same applies to “Find my flights in Gmail” (“Bookings from Gmail”), “Find my flights in my calendar” (“Flights from Google Calendar”) adding an aircraft (“Aircraft for the seat map”) and switching Gmail or the calendar on or off for the cockpit (“Buttons in the cockpit”). If the user has no cockpit yet, say so and offer the setup.
 
 Pace rules:
 - Start immediately. The cockpit is created without asking first.
@@ -144,6 +144,9 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
  "ticketAirline":"LH","fare":0,"co2":0,"green":false,"mm":true,"milesOverride":null,"state":"planned"}
 ```
 
+- `flight` and `date` per segment (optional): flight number without space (`"flight":"LH400"`) and local departure date. Take them over if the booking shows them, never guess. The cockpit uses them for the seat map line.
+- `aircraft` and `aircraftAt` per segment (optional): aircraft type exactly as Seats.aero names it (`"Airbus A350-900"`) and the day it was looked up. See “Aircraft for the seat map”.
+- AeroLOPA (seat maps) is only linked. Its terms forbid automated access: never open, search or read aerolopa.com for the user, give them the link.
 - `region`: `cont` within one Miles & More region, `inter` between regions.
 - Airline codes: LH, LH-City, LX, OS, SN, EN, OU, LO, AZ, 4Y, EW, LG, WK (with QP) and UA, AC, NH, CA, SQ, TK, TP, TG, SA-OTHER (Points only).
 - `fare`: fare excl. taxes, for a return on one ticket for one direction only. Unknown: 0.
@@ -166,6 +169,12 @@ Before writing, show the flights as a short list and get confirmation. Do not cr
 4. Read the state with `db_get`, check for duplicates and show the flights with Points and QP. For flights in the past, ask whether they are already in the balance. If so, do not add them.
 5. After the confirmation, append the entries to `entries` with `db_write` (merge, with `ifVersion`, keep all existing entries) and set `updatedAt`. If the cockpit is open somewhere, ask the user to reload it, otherwise the open page may overwrite the new flight.
 6. Close with one sentence on the new forecast.
+
+**Aircraft for the seat map** (when adding a booking, or for “Add the aircraft for LH400 to my Miles & More cockpit”, “Trag das Flugzeug für LH400 in mein Miles & More Cockpit ein”):
+1. Only with Seats.aero tools in this chat and for legs with a flight number departing within the next 60 days. Otherwise leave it out, never guess a type.
+2. `get_flights` with origin, destination, the date as start and end and `max_stops` 0, further pages with `offset`. Take only a hit with the same flight number and date. With several hits the lowest `minutes_old` counts.
+3. Write `aircraft` and `aircraftAt` (today) into the segment, together with the booking or with `db_write` as in step 5 above. The request to add it is the confirmation.
+4. Say that Seats.aero names the type, not the cabin version, and that the airline can still change the aircraft.
 
 **Bookings from Gmail** (optional, only if the user asks for it or chose it in section 2):
 1. Without Gmail tools in this chat: say so in one sentence and offer text or screenshot instead. Everything works without Gmail.

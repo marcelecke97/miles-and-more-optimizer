@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.14.0 (25/12/2026)
+- New under "Trips": each planned flight has a "Seat map" line. The cockpit finds the aircraft planned for your flight from the flight number and links to its seat map on AeroLOPA.
+- Flights from a pasted booking, Gmail or Google Calendar bring their flight numbers along. For existing flights you can enter them in the seat map line.
+- The aircraft type comes from Seats.aero, free for flights in the next 60 days. Not every flight is known there, and it names the type, not the cabin version. On the phone Claude adds it in the chat.
+- AeroLOPA is an independent site and only linked. The cockpit copies no seat maps and Claude does not open the site.
+- Stored data stays valid.
+
 ## 3.13.0 (25/12/2026)
 - New, optional: flights from Gmail. Write "Find my flights in Gmail" in the chat, pick the booking mails and confirm the flights. Claude only reads the mails you pick.
 - Optional button "Search Gmail" in the cockpit under "Trips" › "Paste booking", on the web and in the desktop app. It is off until you write "Turn on Gmail in my cockpit".
