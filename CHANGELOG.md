@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.15.0 (25/12/2026)
+- New design, made for the phone first: one statement, one action, everything else as calm rows.
+- "Overview" opens with what is still missing for your status. The two bars show the account and your planned flights together, a full bar means target reached. They replace the rings and the separate forecast.
+- "Optimise": tick off a step with one tap on the circle. Tap the row for the reason and the other actions.
+- "Trips": one line per flight. Benefits, lounges, seat map and actions open on tap.
+- Everything that opens at the end of a page sits in one framed group: icon, short name, one line that says what is inside. One row is open at a time.
+- The line shows live information where there is some, e.g. "3 exchange packages ready" or the next voucher expiry.
+- "All tips" (before: "Look up all actions") works like the steps: tick at the left, details on tap. The first 10 are shown, the filter is shorter.
+- Vouchers, status benefits and card benefits are three equal rows. The archive only shows once something is credited.
+- Light or dark: follows your device, or choose it yourself in the profile under "Appearance".
+- Language and help moved into the profile (person icon at the top right).
+- The number on "Optimise" now only counts steps due within 14 days.
+- The design rules are in `docs/design-guide.md`.
+- Stored data stays valid.
+
 ## 3.14.0 (25/12/2026)
 - New under "Trips": each planned flight has a "Seat map" line. The cockpit finds the aircraft planned for your flight from the flight number and links to its seat map on AeroLOPA.
 - Flights from a pasted booking, Gmail or Google Calendar bring their flight numbers along. For existing flights you can enter them in the seat map line.

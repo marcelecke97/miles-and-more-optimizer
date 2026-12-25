@@ -62,7 +62,7 @@ You can also have the buttons "Search Gmail" and "Search calendar" in the cockpi
 
 **Optimise** turns your figures into a list of concrete steps, sorted by benefit and deadline.
 
-![List of next steps with gain, deadline and the buttons Done, Later and Why](docs/images/optimise.png)
+![List of next steps with gain and deadline, a circle to tick each one off](docs/images/optimise.png)
 
 It works on the phone too.
 
@@ -89,7 +89,7 @@ In the Claude smartphone app the cockpit cannot ask Claude or search awards by i
 | "I have to go to Milan, the company pays. What should I book?" | Connections compared by Points, QP and miles |
 | "Do my monthly check" | What changed, the next deadline and which offers are good |
 
-You can write in English or German. The cockpit has an **EN | DE** toggle.
+You can write in English or German. You switch the cockpit between **EN | DE** in your profile (person icon at the top right).
 
 ## Update
 
@@ -98,7 +98,7 @@ The plugin and your cockpit are separate, so an update has two steps:
 1. Get the new plugin version: select **Check for updates** on the marketplace in **Customize › Plugins**, or turn on **Sync automatically**.
 2. Open a new chat and type **`/mmupdate`**. Your data stays.
 
-The cockpit shows its version under "?" at the bottom.
+The cockpit shows its version in the help, at the bottom: person icon › **Help and basics**.
 
 <details>
 <summary>Install from a ZIP file</summary>
