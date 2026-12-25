@@ -24,9 +24,11 @@ Seats.aero only returns awards. For cash prices use this order:
 
 | Source | Use for | Watch out |
 |---|---|---|
-| Expedia connector (`search_flights`) | Fast, live, many connections. Shows prices and stops | Total price incl. taxes. The fare excl. taxes is missing, so mark miles as an estimate. Check the operating airline per segment (codeshare = possibly no QP). Set `user_locale` and `user_location` to the user's home airport so euros come back |
+| Expedia connector (`search_flights`), optional | Fast, live, many connections. Shows stops, the operating airline per segment, and fare (`base_price`) and taxes (`total_taxes`) separately | Use `base_price` as the fare excl. taxes, converted to euros. It is not documented whether airline surcharges sit in the fare or in the taxes, so call the miles “at least about”. `total_taxes` of 0 (seen with Eurowings) means there is no breakdown: estimate the taxes as below. To see Lufthansa, set `airline_code` to `LH`, the default list is sorted by price. Check the operating airline per segment (codeshare = possibly no QP). Prices may come back in USD: convert as in section 1. If a call fails with `user_locale` or `user_location`, repeat it once without them |
 | lufthansa.com via the browser (Claude in Chrome) | Final price with breakdown into fare, surcharges, taxes | Read only, never book |
 | Google Flights via the browser | Price trend over many days | No breakdown |
+
+**No connector is required.** If Expedia is not connected, go on with the next source without asking the user to connect it. If none is available, ask for the price or work with the price the user names.
 
 A miles calculation needs the fare excl. taxes. Without a breakdown, estimate the taxes (Europe €50 to €120, long-haul €150 to €400) and say so.
 

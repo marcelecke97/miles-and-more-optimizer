@@ -17,6 +17,7 @@ A plugin for Claude that helps you get more out of Miles & More: plan your statu
 | **Claude** | **Claude Pro or higher** (Pro, Max, Team or Enterprise) | The free plan is not enough |
 | **Miles & More** | Your own free membership | A screenshot of your account is enough. Claude never needs your password |
 | **Award search** | [Seats.aero](https://seats.aero), free and without an account | **Only flights in the next 60 days.** Everything else works without Seats.aero |
+| **Gmail, Google Calendar, Expedia** | Nothing, all three are optional | [Extra convenience](#optional-connectors) if you already use them |
 
 **Why Claude Pro?** The cockpit saves your figures inside Claude and connects to the award search. Claude offers [storage and connectors in artifacts](https://support.claude.com/en/articles/17153992-what-are-artifacts) from the Pro plan upwards. On Team and Enterprise an owner may have to allow plugins and connectors first. Set up the plugin on the web or in the desktop app.
 
@@ -44,6 +45,18 @@ Source: [Seats.aero, Free vs. Pro](https://docs.seats.aero/article/119-free-vs-p
 4. Open a new chat and type **`/mmsetup`**.
 
 Claude creates your cockpit, reads your balance from a screenshot and asks the rest in one round.
+
+### Optional connectors
+
+The plugin works fully without them. Connect them in Claude under **Customize › Connectors** if you like. They cost nothing extra.
+
+| Connector | With it | Without it |
+|---|---|---|
+| **Gmail** | "Find my flights in Gmail" fills in your trips from the booking mails you pick | Paste the booking or send a screenshot |
+| **Google Calendar** | "Find my flights in my calendar" takes over flights from your main calendar. You add the cabin | Paste the booking or send a screenshot |
+| **Expedia** | Live flight prices split into fare and taxes, for a more accurate miles calculation | Claude looks up prices in the browser or uses the price you name |
+
+You can also have the buttons "Search Gmail" and "Search calendar" in the cockpit (web and desktop app). Both are off by default. Write "Turn on Gmail in my cockpit" or "Turn on Google Calendar in my cockpit", and "Turn off ..." to remove them.
 
 ## What it looks like
 
@@ -116,7 +129,9 @@ Without artifacts, setup creates the cockpit as an HTML file that you open in th
 - The cockpit is an artifact in your own Claude account. It is private unless you share it.
 - It stores what you confirm: first name, home airport, status, Points, miles, type of credit card, flights and vouchers. No card numbers and no service card numbers.
 - Screenshots and figures you send are processed by Claude under the terms of your Claude account. The author of this plugin receives nothing.
-- An award search sends route, dates and cabin to Seats.aero. The cockpit loads its fonts from Google Fonts.
+- An award search sends route, dates and cabin to Seats.aero. A price search via Expedia sends route and dates to Expedia. The cockpit loads its fonts from Google Fonts.
+- Gmail is only used if you ask for it. Claude searches for airline booking mails, opens only the ones you pick and takes over only the flights.
+- Google Calendar is only used if you ask for it. Claude searches your main calendar for flights and never changes an entry.
 - **Never give Claude your password, PIN or a 2FA code.** The plugin does not ask for them. The screenshot is the recommended way to take over your balance. If you use the browser instead, you log in yourself and Claude only reads.
 - The plugin books nothing, exchanges no miles and changes nothing in your Miles & More account.
 

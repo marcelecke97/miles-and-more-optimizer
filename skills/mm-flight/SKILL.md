@@ -35,7 +35,7 @@ On business trips the employer often pays the ticket. Then the fare is not the u
    - Eurowings direct from the home airport (factor 5, QP yes, PlanetBlu possible)
    - Star Alliance partners (Points only, no QP)
    - Train with a flight number as feeder (Lufthansa Express Rail to FRA or MUC, only if on the flight ticket with an LH flight number)
-   Fetch cash prices live, in the order from `references/output.md`: Expedia connector for a quick overview (total prices, connections), lufthansa.com in the browser for the breakdown into fare and taxes. With Expedia check the operating airline per segment. Mark estimated values as assumptions.
+   Fetch cash prices live, in the order from `references/output.md`: Expedia connector, if connected, for connections, fare and taxes, lufthansa.com in the browser for the binding breakdown. Without either, use the price the user names. With Expedia check the operating airline per segment. Mark estimated values as assumptions.
 
 2. **Calculate per option:**
    - Count segments, each continental or intercontinental. A connection doubles the segments and with them Points and QP.
@@ -95,7 +95,7 @@ Miles = (fare + airline surcharges, excl. taxes/fees) × factor
 
 Example with status: €1,000 fare base on LH = 6,000 miles, without status 4,000.
 
-If only the total price is known, subtract taxes roughly and mark it as an assumption (Europe often €50 to €120, long-haul €150 to €400).
+The Expedia connector, if connected, shows fare and taxes separately (limits in `${CLAUDE_SKILL_DIR}/references/output.md`). If only the total price is known, subtract taxes roughly and mark it as an assumption (Europe often €50 to €120, long-haul €150 to €400).
 
 **Ticket issued by a partner airline** (e.g. united.com): distance-based, a percentage of the flight distance per booking class. Point to the Miles & More mileage calculator on miles-and-more.com and do not invent percentages.
 
