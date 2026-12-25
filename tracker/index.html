@@ -502,6 +502,7 @@ details.more.sub[open] > summary { margin-bottom: 8px; }
 .fl-l li p { margin: 3px 0 0; }
 .fl-l .note { margin: 8px 0 4px; }
 .fl-l a { display: inline-block; padding: 3px 0; }
+.fl-s p { margin: 8px 0 0; }
 button.asof { background: none; border: 1px solid rgba(255,255,255,.45); color: #fff; border-radius: 6px; font: 600 12px var(--body); padding: 7px 10px; margin-top: 6px; display: block; }
 .busy { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13.5px; }
 .busy i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--navy); animation: spin .8s linear infinite; }
@@ -2206,6 +2207,22 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       loungeRules(s, e, byVoucher, ew) +
       T("Checked on {0}. Opening hours can change.", "Geprüft am {0}. Öffnungszeiten können sich ändern.", d(LOU.checked)) + " " + extLink(LOU.access, T("Access rules", "Zugangsregeln")) + ' <button type="button" class="link" data-lsearch="' + esc(segs[0].from) + '">' + T("Search another airport", "Anderen Flughafen suchen") + "</button></p></details>";
   }
+  // Seat maps: a plain link to AeroLOPA. Its terms allow links with credit, but no framing, copying or automated access,
+  // so the cockpit shows no map itself and Claude never opens these pages. Airlines without a confirmed page use the airline list.
+  var SEATMAP = { LH: "lh", "LH-City": "vl", LX: "lx", OS: "os", SN: "sn", EN: "en", OU: "ou", LO: "lo", AZ: "az", "4Y": "4y", EW: "ew", WK: "wk", UA: "ua", AC: "ac" };
+  function flightSeats(e, s) {
+    var air = (e.segments || []).map(function (g) { return g.airline; }).filter(function (a, i, l) { return AL[a] && l.indexOf(a) === i; });
+    if (!air.length) return "";
+    var known = air.filter(function (a) { return SEATMAP[a]; }), names = known.map(function (a) { return AL[a].name; });
+    var links = known.map(function (a) { return '<li><a href="https://www.aerolopa.com/' + SEATMAP[a] + '" target="_blank" rel="noopener">' + esc(T("{0} seat maps on AeroLOPA", "Sitzpläne von {0} bei AeroLOPA", AL[a].name)) + "</a></li>"; });
+    if (known.length < air.length) links.push("<li>" + extLink("https://www.aerolopa.com/airlines", T("All airlines on AeroLOPA", "Alle Airlines bei AeroLOPA")) + "</li>");
+    var free = statusOn(s, e.date) && (s.status === "SEN" || s.status === "HON");
+    return '<details class="fl-l fl-s"><summary>' + (names.length ? T("Seat map: {0}", "Sitzplan: {0}", esc(names.join(", "))) : T("Seat map", "Sitzplan")) + "</summary><ul>" + links.join("") + "</ul>" +
+      "<p>" + T("Choose the aircraft type from your booking there, such as A350-900. If there are several versions, compare the rows with the seat map in your booking.", "Wähle dort den Flugzeugtyp aus deiner Buchung, zum Beispiel A350-900. Gibt es mehrere Varianten, vergleiche die Reihen mit dem Sitzplan in deiner Buchung.") + "</p>" +
+      (free ? "<p>" + T("With your status, advance seat reservation is free, with a few exceptions.", "Mit deinem Status ist die Sitzplatzreservierung kostenlos, mit wenigen Ausnahmen.") + "</p>" : "") +
+      '<p class="note">' + T("AeroLOPA is an independent site. The airline can change the aircraft until departure.", "AeroLOPA ist eine unabhängige Seite. Die Airline kann das Flugzeug bis zum Abflug tauschen.") + "</p></details>";
+  }
+
   // Who may join and what the fare must be
   function loungeRules(s, e, byVoucher, ew) {
     return (byVoucher ? T("With your lounge voucher, one per visit. ", "Mit deinem Lounge-Gutschein, einer je Besuch. ") : "") + (ew ? T("Eurowings: not with the BASIC fare. ", "Eurowings: nicht im BASIC-Tarif. ") : "") +
@@ -2508,7 +2525,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       '<button class="mini ghost" type="button" data-act="del" data-id="' + e.id + '">' + T("Delete", "Löschen") + '</button>';
     return '<div class="fl ' + e.state + '"><div class="date">' + esc(dShort(e.date)) + "<small>" + (e.date ? e.date.slice(0, 4) : "") + (other ? T(" · other year", " · anderes Jahr") : "") + "</small></div>" +
       '<div><div class="route">' + esc(title) + ' <span class="stp ' + pill[1] + '">' + pr(pill[0]) + '</span></div><div class="meta">' + esc(meta) + "</div></div>" +
-      '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + T(" miles", " Meilen") + "</div>" + (e.state === "planned" && e.kind === "flight" ? flightBenefits(e, s) + flightLounges(e, s) : "") +
+      '<div class="nums"><b>' + n(r.p) + "</b> P · <b>" + n(r.q) + "</b> QP<br>" + n(r.m) + T(" miles", " Meilen") + "</div>" + (e.state === "planned" && e.kind === "flight" ? flightBenefits(e, s) + flightLounges(e, s) + flightSeats(e, s) : "") +
       '<div class="acts">' + acts + "</div></div>";
   }
   function renderLog(s, fc) {
