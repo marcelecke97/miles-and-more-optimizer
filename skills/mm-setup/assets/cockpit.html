@@ -815,7 +815,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         <form id="bookForm" novalidate>
           <p class="note">Paste the text of your booking confirmation or choose a screenshot. Claude reads route, date, airline and cabin. You confirm before anything is saved. Names, booking codes and payment details are not stored.</p>
           <textarea id="bkText" aria-label="Text of the booking confirmation" placeholder="Paste the booking confirmation here"></textarea>
-          <div class="row-actions"><button type="submit">Read booking</button><label class="filebtn sec"><input type="file" id="bkFile" accept="image/*" multiple>Choose screenshot</label><button type="button" class="sec" id="bkGmail" hidden>Search Gmail</button></div>
+          <div class="row-actions"><button type="submit">Read booking</button><label class="filebtn sec"><input type="file" id="bkFile" accept="image/*" multiple>Choose screenshot</label><button type="button" class="sec" id="bkGmail" hidden>Search Gmail</button><button type="button" class="sec" id="bkCal" hidden>Search calendar</button></div>
           <div class="tool-out" id="bkOut" aria-live="polite"></div>
         </form>
         <form id="flightForm" novalidate hidden>
@@ -1255,6 +1255,7 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
 "Paste the text of your booking confirmation or choose a screenshot. Claude reads route, date, airline and cabin. You confirm before anything is saved. Names, booking codes and payment details are not stored.": "Füge den Text deiner Buchungsbestätigung ein oder wähle einen Screenshot. Claude liest Strecke, Datum, Airline und Kabine. Du bestätigst, bevor etwas gespeichert wird. Namen, Buchungscodes und Zahlungsdaten werden nicht gespeichert.",
 "Text of the booking confirmation": "Text der Buchungsbestätigung",
 "Search Gmail": "In Gmail suchen",
+"Search calendar": "In Kalender suchen",
 "Paste the booking confirmation here": "Buchungsbestätigung hier einfügen",
 "Without flight": "Ohne Flug",
 "When and where?": "Wann und wohin?",
@@ -2885,8 +2886,8 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
   var SAMPLE = null, MCP = null;
   function connectTools() {
     if (!window.claude || typeof window.claude.use !== "function") return;
-    window.claude.use("sample").then(function (x) { SAMPLE = x; renderToolsAvail(); checkGmail(); });
-    window.claude.use("mcp").then(function (x) { MCP = x; renderToolsAvail(); checkGmail(); });
+    window.claude.use("sample").then(function (x) { SAMPLE = x; renderToolsAvail(); checkSources(); });
+    window.claude.use("mcp").then(function (x) { MCP = x; renderToolsAvail(); checkSources(); });
   }
   function renderToolsAvail() {
     document.querySelectorAll("[data-needs]").forEach(function (b) { var need = b.getAttribute("data-needs"); b.disabled = need === "sample" ? !SAMPLE : !MCP; });
@@ -3065,13 +3066,17 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
       BK = b; renderBooking();
     }).catch(function (e) { errBox(out, e, T("Alternatively enter the flight under “By hand”.", "Alternativ trägst du den Flug unter „Von Hand“ ein.")); });
   }
-  // Optional: booking mails from Gmail. The button only shows if the user switched Gmail on for the cockpit (declaration) and the connector is there.
+  // Optional sources: Gmail and Google Calendar. A button only shows if the user switched the source on for the cockpit (declaration) and the connector is there. Both are only read.
   var GMAIL_QUERY = "from:(lufthansa.com OR swiss.com OR austrian.com OR brusselsairlines.com OR eurowings.com OR discover-airlines.com OR airdolomiti.eu OR ita-airways.com OR lot.com OR croatiaairlines.com OR luxair.lu OR united.com OR aircanada.com) subject:(buchung OR buchungsbestätigung OR reisebestätigung OR reiseplan OR einchecken OR booking OR reservation OR confirmation OR itinerary OR \"check-in\") newer_than:1y";
-  function checkGmail() {
-    if (!MCP || !SAMPLE || typeof MCP.listTools !== "function") return;
-    MCP.listTools("Gmail").then(function (r) {
-      var s = ((r && r.servers) || []).filter(function (x) { return x.server === "Gmail"; })[0], names = s ? (s.tools || []).map(function (x) { return x.name; }) : [];
-      el("bkGmail").hidden = !(names.indexOf("search_threads") >= 0 && names.indexOf("get_message") >= 0);
+  function checkSources() {
+    if (!MCP || typeof MCP.listTools !== "function") return;
+    if (SAMPLE) sourceButton("bkGmail", "Gmail", ["search_threads", "get_message"]);
+    sourceButton("bkCal", "Google Calendar", ["list_events"]);
+  }
+  function sourceButton(id, server, need) {
+    MCP.listTools(server).then(function (r) {
+      var s = ((r && r.servers) || []).filter(function (x) { return x.server === server; })[0], names = s ? (s.tools || []).map(function (x) { return x.name; }) : [];
+      el(id).hidden = !need.every(function (x) { return names.indexOf(x) >= 0; });
     }).catch(function () {});
   }
   function mcpJson(res) {
@@ -3079,9 +3084,9 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
     if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
     return p && typeof p === "object" ? p : {};
   }
-  function gmailErr(out, e) {
+  function sourceErr(out, e, name) {
     var c = e && e.code, off = ["server_not_connected", "needs_reauth", "not_in_manifest", "server_not_found"].indexOf(c) >= 0, no = ["approval_required", "consent_required", "not_granted", "blocked_by_policy"].indexOf(c) >= 0;
-    errBox(out, off ? { message: T("Gmail is not connected in your Claude account.", "Gmail ist in deinem Claude-Konto nicht verbunden.") } : (no ? { message: T("Access to Gmail was not allowed.", "Der Zugriff auf Gmail wurde nicht erlaubt.") } : e), T("You can paste the booking or choose a screenshot instead.", "Du kannst die Buchung stattdessen einfügen oder einen Screenshot wählen."));
+    errBox(out, off ? { message: T("{0} is not connected in your Claude account.", "{0} ist in deinem Claude-Konto nicht verbunden.", name) } : (no ? { message: T("Access to {0} was not allowed.", "Der Zugriff auf {0} wurde nicht erlaubt.", name) } : e), T("You can paste the booking or choose a screenshot instead.", "Du kannst die Buchung stattdessen einfügen oder einen Screenshot wählen."));
   }
   // Links, booking codes and long numbers (ticket, card) are not needed to read the flights
   function mailText(t) {
@@ -3100,12 +3105,71 @@ textarea.ask { min-height: 80px; font: 14px var(--body); margin-bottom: 8px; }
         MCP.callTool("Gmail", "get_message", { messageId: list[+b.getAttribute("data-mail")].id, messageFormat: "PLAIN_TEXT" }).then(function (r) {
           var t = mailText(mcpJson(r).plaintextBody); if (!t) throw { message: T("This mail has no readable text.", "Diese Mail hat keinen lesbaren Text.") };
           readBooking(t, null);
-        }).catch(function (e) { gmailErr(out, e); });
+        }).catch(function (e) { sourceErr(out, e, "Gmail"); });
       }; });
-    }).catch(function (e) { gmailErr(out, e); });
+    }).catch(function (e) { sourceErr(out, e, "Gmail"); });
+  }
+  // Calendar entries carry an instant plus the zone of the airport. What counts is the local departure date.
+  function localStart(t) {
+    var iso = String(t && t.dateTime || ""), ms = Date.parse(iso), z = String(t && t.timeZone || ""), m = z.match(/^(?:GMT|UTC)([+-])(\d{1,2}):?(\d{2})?$/);
+    if (isNaN(ms)) return "";
+    if (m) return new Date(ms + (m[1] === "-" ? -1 : 1) * (+m[2] * 60 + (+m[3] || 0)) * 6e4).toISOString().slice(0, 16);
+    try { return new Date(ms).toLocaleString("sv-SE", { timeZone: z }).slice(0, 16).replace(" ", "T"); } catch (e) { return iso.slice(0, 16); }
+  }
+  function inCockpit(leg) {
+    return state.entries.some(function (e) {
+      if (e.kind !== "flight" || !e.date) return false; var r = parseRoute(e.route);
+      return e.date <= leg.date && leg.date <= addDays(e.date, 2) && r.some(function (c, i) { return c === leg.from && r[i + 1] === leg.to; });
+    });
+  }
+  // Flights with number and both airport codes in the title are read directly, others ("Flight to Munich (LH 2067)") go to Claude as `rest`
+  function parseCalendar(events) {
+    var seen = {}, legs = [], rest = [], known = 0;
+    events.forEach(function (ev) {
+      var t = String(ev && ev.summary || ""), f = t.toUpperCase().match(/\b([A-Z]{2}|[A-Z]\d|\d[A-Z])\s?(\d{1,4})\b/), at = localStart(ev && ev.start); if (!f || !at || ev.status === "cancelled") return;
+      var c = t.match(/\b([A-Z]{3})\b\s*(?:nach|to|→|➝|->|–|-|\/)\s*\b([A-Z]{3})\b/), num = f[1] + (+f[2]), key = num + at.slice(0, 10); if (seen[key]) return;
+      var line = "- " + at.replace("T", " ") + " local departure: " + t.slice(0, 120) + (ev.location ? ", from " + String(ev.location).replace(/\s+/g, " ").slice(0, 80) : "");
+      if (c) {
+        seen[key] = 1;
+        // Lufthansa flight numbers from 5000 are mostly operated by another airline: the user has to choose it
+        var leg = { from: c[1], to: c[2], date: at.slice(0, 10), flight: num, airline: f[1] === "LH" && +f[2] >= 5000 ? "" : f[1], cabin: null, region: regionOf(c[1], c[2]).region, a: Date.parse(ev.start.dateTime), b: Date.parse(ev.end && ev.end.dateTime || ev.start.dateTime), line: line };
+        if (inCockpit(leg)) known++; else legs.push(leg);
+      } else if (/(?:flug|flight)\s+(?:nach|to)\b/i.test(t)) { seen[key] = 1; rest.push(line); }
+    });
+    legs.sort(function (x, y) { return x.a - y.a; });
+    var dirs = [];
+    legs.forEach(function (g) {
+      var p = dirs[dirs.length - 1], l = p && p[p.length - 1];
+      if (l && l.to === g.from && g.a - l.b < 864e5 && !p.some(function (x) { return x.from === g.to; })) p.push(g); else dirs.push([g]);
+    });
+    dirs = dirs.filter(function (p) { if (p.every(function (g) { return regionOf(g.from, g.to).sure; })) return true; p.forEach(function (g) { rest.push(g.line); }); return false; });
+    return { dirs: dirs.map(function (p) { return { legs: p }; }), rest: rest, known: known };
+  }
+  function toolCalendar() {
+    var out = el("bkOut"), from = addDays(today(), -30) + "T00:00:00", to = addDays(today(), 365) + "T00:00:00"; BK = null;
+    busy(out, T("Searching for flights in Google Calendar …", "Flüge werden in Google Kalender gesucht …"));
+    Promise.all(["Flug", "Flight"].map(function (q) { return MCP.callTool("Google Calendar", "list_events", { fullText: q, startTime: from, endTime: to, orderBy: "startTime", pageSize: 100 }); })).then(function (rs) {
+      var all = []; rs.forEach(function (r) { all = all.concat(mcpJson(r).events || []); });
+      var c = parseCalendar(all);
+      if (!c.rest.length) return c;
+      if (!SAMPLE) { c.lost = true; return c; }
+      busy(out, T("Claude is reading the calendar entries …", "Claude liest die Kalendereinträge …"));
+      return SAMPLE.json(bookingPrompt("Calendar entries, one flight each:\n" + c.rest.slice(0, 30).join("\n")), { modelTier: "default" }).then(function (v) {
+        (v && Array.isArray(v.directions) ? v.directions : []).forEach(function (x) {
+          if (!x || !Array.isArray(x.legs) || !x.legs.length) return;
+          if (x.legs.every(function (g) { return g && isoDate(g.date) && inCockpit(g); })) c.known++; else c.dirs.push(x);
+        });
+        return c;
+      }, function () { c.lost = true; return c; });
+    }).then(function (c) {
+      var more = c.dirs.length > 12, lost = c.lost ? " " + T("Some entries could not be read. Paste those bookings instead.", "Einige Einträge waren nicht lesbar. Füge diese Buchungen stattdessen ein.") : "";
+      var b = parseBooking({ directions: c.dirs.slice(0, 12), hint: T("The calendar shows neither the cabin nor always the operating airline. Please check both.", "Der Kalender nennt keine Kabine und nicht immer die durchführende Airline. Bitte beides prüfen.") + (more ? " " + T("There are more flights. Search again after adding these.", "Es gibt weitere Flüge. Suche nach dem Eintragen noch einmal.") : "") + lost });
+      if (!b.dirs.length) { out.innerHTML = '<div class="' + (c.known && !c.lost ? "tool-ok" : "tool-err") + '">' + esc((c.known ? T("All flights found are already in the cockpit.", "Alle gefundenen Flüge stehen schon im Cockpit.") : T("No flight found in your main calendar, from 30 days ago to 12 months ahead.", "Keinen Flug in deinem Hauptkalender gefunden, von vor 30 Tagen bis in 12 Monaten.")) + lost) + "</div>"; return; }
+      BK = b; renderBooking();
+    }).catch(function (e) { sourceErr(out, e, T("Google Calendar", "Google Kalender")); });
   }
   function bindBooking() {
-    el("bkGmail").onclick = toolGmail;
+    el("bkGmail").onclick = toolGmail; el("bkCal").onclick = toolCalendar;
     el("bookForm").addEventListener("submit", function (ev) { ev.preventDefault(); toolBooking(null); });
     el("bkFile").addEventListener("change", function () { if (this.files && this.files.length) toolBooking(Array.prototype.slice.call(this.files)); this.value = ""; });
     el("bkText").addEventListener("paste", function (ev) { // a screenshot from the clipboard
