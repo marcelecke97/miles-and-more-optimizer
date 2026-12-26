@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.16.0 (26/12/2026)
+- Seat map: connecting flights are looked up too. Before, a second leg without its own date was skipped without a message.
+- If Seats.aero has no data for your day, the cockpit shows the usual aircraft of this flight in the days around it, marked as "Usually".
+- The link goes straight to the seat map of the aircraft for more types, e.g. nearly the whole SWISS fleet.
+- New under "Trips": "Seat map search" for any flight and any airline. Nothing is saved and your status figures stay the same.
+- Stored data stays valid.
+
 ## 3.15.0 (25/12/2026)
 - New design, made for the phone first: one statement, one action, everything else as calm rows.
 - "Overview" opens with what is still missing for your status. The two bars show the account and your planned flights together, a full bar means target reached. They replace the rings and the separate forecast.

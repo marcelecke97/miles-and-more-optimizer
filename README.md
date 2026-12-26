@@ -73,7 +73,7 @@ It works on the phone too.
 - **Overview:** status, Points, Qualifying Points (QP), miles, credit card, benefits, vouchers and your most important next step.
 - **Optimise:** all steps, a purchase check that shows the best way to earn miles, a monthly check and 57 rated actions to look up.
 - **Book:** trip goal, award search, miles or cash, and a comparison of connections by Points.
-- **Trips:** your flights with benefits, lounges and a link to the seat map on [AeroLOPA](https://www.aerolopa.com). Paste a booking confirmation and Claude fills in the flights. The lounge search covers 55 airports.
+- **Trips:** your flights with benefits, lounges and a link to the seat map on [AeroLOPA](https://www.aerolopa.com). Paste a booking confirmation and Claude fills in the flights. The lounge search covers 55 airports, the seat map search any airline.
 
 In the Claude smartphone app the cockpit cannot ask Claude or search awards by itself. It gives you a sentence to copy into the chat instead.
 

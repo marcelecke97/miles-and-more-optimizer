@@ -145,7 +145,7 @@ State in the document `tracker/state`. Values are placeholders, only confirmed o
 ```
 
 - `flight` and `date` per segment (optional): flight number without space (`"flight":"LH400"`) and local departure date. Take them over if the booking shows them, never guess. The cockpit uses them for the seat map line.
-- `aircraft` and `aircraftAt` per segment (optional): aircraft type exactly as Seats.aero names it (`"Airbus A350-900"`) and the day it was looked up. See “Aircraft for the seat map”.
+- `aircraft` and `aircraftAt` per segment (optional): aircraft type exactly as Seats.aero names it (`"Airbus A350-900"`) and the day it was looked up. `aircraftUsual: true` marks a type taken from the days around the flight. See “Aircraft for the seat map”.
 - AeroLOPA (seat maps) is only linked. Its terms forbid automated access: never open, search or read aerolopa.com for the user, give them the link.
 - `region`: `cont` within one Miles & More region, `inter` between regions.
 - Airline codes: LH, LH-City, LX, OS, SN, EN, OU, LO, AZ, 4Y, EW, LG, WK (with QP) and UA, AC, NH, CA, SQ, TK, TP, TG, SA-OTHER (Points only).
@@ -172,7 +172,7 @@ Before writing, show the flights as a short list and get confirmation. Do not cr
 
 **Aircraft for the seat map** (when adding a booking, or for “Add the aircraft for LH400 to my Miles & More cockpit”, “Trag das Flugzeug für LH400 in mein Miles & More Cockpit ein”):
 1. Only with Seats.aero tools in this chat and for legs with a flight number departing within the next 60 days. Otherwise leave it out, never guess a type.
-2. `get_flights` with origin, destination, the date as start and end and `max_stops` 0, further pages with `offset`. Take only a hit with the same flight number and date. With several hits the lowest `minutes_old` counts.
+2. `get_flights` with origin, destination, the date as start and end and `max_stops` 0, further pages with `offset`. Take only a hit with the same flight number and date. With several hits the lowest `minutes_old` counts. A connecting leg without its own date departs on the day of the first leg or the day after: try both. No hit for the day: search 7 days before to 7 days after, take the most frequent type of this flight number and add `aircraftUsual: true`. Still no hit: leave the type out and say so.
 3. Write `aircraft` and `aircraftAt` (today) into the segment, together with the booking or with `db_write` as in step 5 above. The request to add it is the confirmation.
 4. Say that Seats.aero names the type, not the cabin version, and that the airline can still change the aircraft.
 
